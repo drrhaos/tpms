@@ -15,6 +15,8 @@ import com.tpms.app.di.UiBreadcrumbEntryPoint
 import com.tpms.app.ui.embedded.LocalEmbeddedWindow
 import com.tpms.app.ui.debug.DebugScreen
 import com.tpms.app.ui.onboarding.OnboardingScreen
+import com.tpms.app.ui.settings.AlertSoundScreen
+import com.tpms.app.ui.settings.SensorCorrectionScreen
 import com.tpms.app.ui.settings.SensorsScreen
 import com.tpms.app.ui.settings.ServiceMenuScreen
 import com.tpms.app.ui.settings.SettingsScreen
@@ -77,11 +79,21 @@ fun TpmsNavHost(navHostViewModel: NavHostViewModel = hiltViewModel()) {
                 onBack = { navController.popBackStack() },
                 onOpenSensors = { navController.navigate("settings/sensors") },
                 onOpenSystemCheck = { navController.navigate("settings/system") },
+                onOpenAlertSound = { navController.navigate("settings/sound") },
                 onOpenServiceMenu = { navController.navigate("settings/service") }
             )
         }
         composable("settings/sensors") {
-            SensorsScreen(onBack = { navController.popBackStack() })
+            SensorsScreen(
+                onBack = { navController.popBackStack() },
+                onOpenCorrection = { navController.navigate("settings/sensors/correction") }
+            )
+        }
+        composable("settings/sensors/correction") {
+            SensorCorrectionScreen(onBack = { navController.popBackStack() })
+        }
+        composable("settings/sound") {
+            AlertSoundScreen(onBack = { navController.popBackStack() })
         }
         composable("settings/system") {
             SystemCheckScreen(onBack = { navController.popBackStack() })

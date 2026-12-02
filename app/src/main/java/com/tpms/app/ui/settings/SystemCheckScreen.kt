@@ -124,21 +124,25 @@ fun SystemCheckScreen(
                 )
                 SettingsCheckRow(
                     label = stringResource(R.string.settings_teyes_auto_run_awake),
+                    description = stringResource(R.string.settings_teyes_auto_run_awake_hint),
                     checked = checklist.autoRunAwake,
                     onCheckedChange = { viewModel.setTeyesChecklistItem("auto_run_awake", it) }
                 )
                 SettingsCheckRow(
                     label = stringResource(R.string.settings_teyes_battery),
+                    description = stringResource(R.string.settings_teyes_battery_hint),
                     checked = checklist.batteryUnrestricted,
                     onCheckedChange = { viewModel.setTeyesChecklistItem("battery", it) }
                 )
                 SettingsCheckRow(
                     label = stringResource(R.string.settings_teyes_lock),
+                    description = stringResource(R.string.settings_teyes_lock_hint),
                     checked = checklist.lockInRecents,
                     onCheckedChange = { viewModel.setTeyesChecklistItem("lock", it) }
                 )
                 SettingsCheckRow(
                     label = stringResource(R.string.settings_teyes_boot),
+                    description = stringResource(R.string.settings_teyes_boot_hint),
                     checked = checklist.bootCompleted,
                     onCheckedChange = { viewModel.setTeyesChecklistItem("boot", it) }
                 )

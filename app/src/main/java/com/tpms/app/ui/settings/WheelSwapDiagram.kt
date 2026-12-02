@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.Icon
@@ -25,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -49,6 +49,7 @@ import com.tpms.app.ui.localizedLabel
 import com.tpms.app.ui.theme.StatusColors
 import com.tpms.app.ui.theme.TpmsColors
 import com.tpms.app.ui.wheelPositionLabel
+import kotlin.math.atan2
 import kotlin.math.min
 
 /** Top view, nose up, in dp from the diagram's centre. */
@@ -64,8 +65,14 @@ private const val SWAP_BUTTON = 36f
 /** The swaps of a tyre rotation: along each side and across each axle. */
 private val SWAPS = listOf("FL" to "RL", "FR" to "RR", "FL" to "FR", "RL" to "RR")
 
-/** The cross rotation's two diagonals, swapped together by the button in the middle. */
+/** The two diagonals of a cross rotation, each swapped on its own. */
 private val CROSS = listOf("FL" to "RR", "FR" to "RL")
+
+/**
+ * Where along a diagonal (0 = first wheel, 1 = second) its button sits: in the lower half, so the two
+ * buttons stay apart instead of meeting where the diagonals cross, and clear of the other buttons.
+ */
+private const val CROSS_BUTTON_AT = 0.7f
 
 private fun hubOf(slot: String) = when (slot) {
     "FL" -> Offset(-TRACK, -AXLE)
@@ -76,15 +83,14 @@ private fun hubOf(slot: String) = when (slot) {
 
 /**
  * Tyre rotation on a plain top view of the car: each wheel shows its sensor and pressure, and a
- * double arrow between two wheels swaps their sensors ([onSwap]); the dashed diagonals' button in
- * the middle swaps both diagonals at once ([onSwapCross]). Tapping again swaps back.
+ * double arrow between two wheels swaps their sensors ([onSwap]), the dashed diagonals too, each on
+ * its own. Tapping again swaps back.
  */
 @Composable
 fun WheelSwapDiagram(
     wheels: Map<String, TireSensor>,
     unit: PressureUnit,
     onSwap: (String, String) -> Unit,
-    onSwapCross: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     BoxWithConstraints(modifier.fillMaxWidth().height(300.dp)) {
@@ -115,22 +121,28 @@ fun WheelSwapDiagram(
                 val inset = if (pa.x == pb.x) (TYRE_H / 2f + 6f).dp.toPx() else (TYRE_W / 2f + 6f).dp.toPx()
                 drawDoubleArrow(pa, pb, inset, arrowColor)
             }
-            // Diagonals: dashed and fainter, so the four plain swaps still read first.
+            // Diagonals: dashed, so they stay apart from the side and axle arrows where they cross.
             CROSS.forEach { (a, b) ->
                 drawDoubleArrow(
                     c + hubOf(a) * density, c + hubOf(b) * density, (TYRE_H / 2f + 4f).dp.toPx(),
-                    arrowColor.copy(alpha = 0.6f), dashed = true
+                    arrowColor, dashed = true
                 )
             }
         }
 
-        SwapButton(
-            centre = centre,
-            icon = Icons.Filled.Shuffle,
-            description = stringResource(R.string.settings_wheels_swap_cross_action),
-            color = arrowColor,
-            onClick = onSwapCross
-        )
+        CROSS.forEach { (a, b) ->
+            val from = hubOf(a)
+            val to = hubOf(b)
+            val d = to - from
+            SwapButton(
+                centre = centre + from + d * CROSS_BUTTON_AT,
+                icon = Icons.Filled.SwapHoriz,
+                iconRotation = Math.toDegrees(atan2(d.y, d.x).toDouble()).toFloat(),
+                description = stringResource(R.string.settings_wheels_swap_action, wheelPositionLabel(a), wheelPositionLabel(b)),
+                color = arrowColor,
+                onClick = { onSwap(a, b) }
+            )
+        }
 
         SWAPS.forEach { (a, b) ->
             val mid = centre + (hubOf(a) + hubOf(b)) / 2f
@@ -168,7 +180,14 @@ private const val LABEL_HEIGHT = 54f
 
 /** Round button centred on [centre] (dp from the diagram's top-left). */
 @Composable
-private fun SwapButton(centre: Offset, icon: ImageVector, description: String, color: Color, onClick: () -> Unit) {
+private fun SwapButton(
+    centre: Offset,
+    icon: ImageVector,
+    description: String,
+    color: Color,
+    onClick: () -> Unit,
+    iconRotation: Float = 0f
+) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -180,7 +199,7 @@ private fun SwapButton(centre: Offset, icon: ImageVector, description: String, c
             .clickable(onClick = onClick)
             .semantics { contentDescription = description }
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = color, modifier = Modifier.size(22.dp))
+        Icon(imageVector = icon, contentDescription = null, tint = color, modifier = Modifier.size(22.dp).rotate(iconRotation))
     }
 }
 

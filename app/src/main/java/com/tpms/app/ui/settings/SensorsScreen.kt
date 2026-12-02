@@ -26,13 +26,15 @@ import com.tpms.app.ui.wheelPositionLabel
 
 /**
  * Which sensor sits on which wheel. On top, the car with double arrows: one tap swaps two wheels'
- * sensors, as after a tyre rotation. Below, per wheel: "Auto" keeps the receiver's own placement; a
- * sensor is picked from a list showing its live pressure, so the user can find it by letting air
- * out of one tyre.
+ * sensors, as after a tyre rotation ([WheelSwapDiagram]). Below, per wheel its live pressure, with the
+ * sensor id and whether the receiver placed it or the user did in small print; a tap picks "detect automatically" or a sensor from a list showing live pressures,
+ * so the user can find it by letting air out of one tyre. The rarely needed reading correction is
+ * a separate screen ([SensorCorrectionScreen]).
  */
 @Composable
 fun SensorsScreen(
     onBack: () -> Unit,
+    onOpenCorrection: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
     val pressureUnit by viewModel.pressureUnit.collectAsState()
@@ -40,7 +42,6 @@ fun SensorsScreen(
     val mappableSensors by viewModel.mappableSensors.collectAsState()
     val wheelAssignment by viewModel.wheelAssignment.collectAsState()
     val showSpareWheel by viewModel.showSpareWheel.collectAsState()
-    val pressureOffsets by viewModel.pressureOffsets.collectAsState()
     val message by viewModel.message.collectAsState()
 
     SettingsPage(
@@ -53,12 +54,11 @@ fun SensorsScreen(
             WheelSwapDiagram(
                 wheels = wheelAssignment,
                 unit = pressureUnit,
-                onSwap = viewModel::swapWheels,
-                onSwapCross = viewModel::swapWheelsCross
+                onSwap = viewModel::swapWheels
             )
         }
         settingsSection(
-            title = null,
+            title = R.string.settings_sensor_mapping_title,
             footer = R.string.settings_sensors_footer
         ) {
             if (mappableSensors.isEmpty()) {
@@ -88,24 +88,52 @@ fun SensorsScreen(
                 onCheckedChange = viewModel::setShowSpareWheel
             )
         }
+        settingsSection(title = null) {
+            SettingsNavigationRow(
+                label = stringResource(R.string.settings_sensor_calibration),
+                description = stringResource(R.string.settings_sensor_correction_hint),
+                onClick = onOpenCorrection
+            )
+        }
+    }
+}
+
+/**
+ * Per-sensor reading correction against an accurate gauge: one stepper per placed wheel with what the
+ * sensor reports and what will be shown. The offset belongs to the sensor and moves with it.
+ */
+@Composable
+fun SensorCorrectionScreen(
+    onBack: () -> Unit,
+    viewModel: SettingsViewModel = hiltViewModel()
+) {
+    val pressureUnit by viewModel.pressureUnit.collectAsState()
+    val wheelAssignment by viewModel.wheelAssignment.collectAsState()
+    val showSpareWheel by viewModel.showSpareWheel.collectAsState()
+    val pressureOffsets by viewModel.pressureOffsets.collectAsState()
+
+    SettingsPage(title = stringResource(R.string.settings_sensor_calibration), onBack = onBack) {
         val calibratable = WheelLayout.allSlots(showSpareWheel).mapNotNull { slot ->
             wheelAssignment[slot]?.let { slot to it }
         }
-        if (calibratable.isNotEmpty()) {
-            settingsSection(
-                title = R.string.settings_sensor_calibration,
-                footer = R.string.settings_sensor_calibration_footer
-            ) {
-                calibratable.forEachIndexed { index, (slot, sensor) ->
-                    if (index > 0) SettingsGroupDivider()
-                    PressureOffsetRow(
-                        slot = slot,
-                        sensor = sensor,
-                        offsetKpa = pressureOffsets[sensor.id] ?: 0f,
-                        unit = pressureUnit,
-                        onStep = { up -> viewModel.stepPressureOffset(sensor.id, up) }
-                    )
-                }
+        settingsSection(title = null, footer = R.string.settings_sensor_calibration_footer) {
+            if (calibratable.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.settings_no_sensors),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
+                )
+            }
+            calibratable.forEachIndexed { index, (slot, sensor) ->
+                if (index > 0) SettingsGroupDivider()
+                PressureOffsetRow(
+                    slot = slot,
+                    sensor = sensor,
+                    offsetKpa = pressureOffsets[sensor.id] ?: 0f,
+                    unit = pressureUnit,
+                    onStep = { up -> viewModel.stepPressureOffset(sensor.id, up) }
+                )
             }
         }
     }
@@ -127,13 +155,12 @@ private fun PressureOffsetRow(
     val description = if (raw.isFinite()) {
         stringResource(
             R.string.settings_sensor_calibration_preview,
-            sensor.id,
             PressureCalibration.format(raw, unit),
             PressureCalibration.format(raw + offsetKpa, unit),
             unit.localizedLabel()
         )
     } else {
-        sensor.id
+        null
     }
     SettingsStepperRow(
         label = wheelPositionLabel(slot),
@@ -154,13 +181,14 @@ private fun WheelMappingRow(
     onSelect: (String) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val auto = stringResource(R.string.settings_auto)
-    val value = if (mappedId.isBlank()) {
-        placed?.let { "$auto · ${it.id}" } ?: auto
-    } else {
-        mappedId
+    // The wheel and its pressure first; which sensor (and why) small underneath.
+    val shown = if (mappedId.isBlank()) placed else sensors[mappedId]
+    val value = shown?.let { sensorSummary(it, unit) } ?: stringResource(R.string.settings_sensor_none)
+    val description = when {
+        mappedId.isNotBlank() -> stringResource(R.string.settings_sensor_manual_desc, mappedId)
+        placed != null -> stringResource(R.string.settings_sensor_auto_desc, placed.id)
+        else -> stringResource(R.string.settings_sensor_auto_empty)
     }
-    val description = (sensors[mappedId] ?: placed.takeIf { mappedId.isBlank() })?.let { sensorSummary(it, unit) }
 
     Box {
         SettingsNavigationRow(
@@ -171,7 +199,7 @@ private fun WheelMappingRow(
         )
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
-                text = { Text(auto) },
+                text = { Text(stringResource(R.string.settings_sensor_auto_option)) },
                 onClick = {
                     expanded = false
                     onSelect("")
@@ -179,7 +207,7 @@ private fun WheelMappingRow(
             )
             sensors.values.forEach { sensor ->
                 DropdownMenuItem(
-                    text = { Text("${sensor.id} · ${sensorSummary(sensor, unit)}") },
+                    text = { Text(stringResource(R.string.settings_sensor_option, sensorSummary(sensor, unit), sensor.id)) },
                     onClick = {
                         expanded = false
                         onSelect(sensor.id)

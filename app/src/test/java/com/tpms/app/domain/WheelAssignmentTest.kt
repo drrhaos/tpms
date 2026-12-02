@@ -289,15 +289,12 @@ class WheelAssignmentTest {
     }
 
     @Test
-    fun swapCross_exchangesBothDiagonals() {
+    fun swap_diagonalLeavesTheOtherDiagonalAlone() {
         val sensors = seen(aa55("FL"), aa55("FR"), aa55("RL"), aa55("RR"))
-        val wheels = WheelAssignment.assign(sensors, emptyMap(), showSpareWheel = false)
 
-        val entries = WheelAssignment.swapCross(sensors, emptyMap(), wheels)
-        val after = WheelAssignment.assign(sensors, entries, showSpareWheel = false).ids()
+        val (entries, wheels) = swapAndAssign(sensors, emptyMap(), "FL", "RR")
 
-        assertEquals(mapOf("FL" to "RR", "FR" to "RL", "RL" to "FR", "RR" to "FL"), after)
-        val back = WheelAssignment.swapCross(sensors, entries, WheelAssignment.assign(sensors, entries, false))
-        assertEquals(mapOf("FL" to "", "RR" to "", "FR" to "", "RL" to ""), back)
+        assertEquals(mapOf("FL" to "RR", "RR" to "FL"), entries)
+        assertEquals(mapOf("FL" to "RR", "FR" to "FR", "RL" to "RL", "RR" to "FL"), wheels)
     }
 }

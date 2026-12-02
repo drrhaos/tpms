@@ -197,25 +197,41 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { settingsStore.setTargetPressureKpa(next) }
     }
 
-    /** "Accept current pressures as the norm" (BMW / Mercedes reset): only from live data. */
+    private val _calibrationProposalKpa = MutableStateFlow<Float?>(null)
+
+    /** The norm "accept current pressures" would set, waiting for the user's confirmation; null = no dialog. */
+    val calibrationProposalKpa: StateFlow<Float?> = _calibrationProposalKpa.asStateFlow()
+
+    /**
+     * "Accept current pressures as the norm" (BMW / Mercedes reset): only from live data. A fit
+     * result is only proposed ([calibrationProposalKpa]), so a stray tap changes nothing.
+     */
     fun acceptCurrentPressures() {
         val live = repository.connectionSnapshot().hasLiveSession
         val result = if (live) PressureTarget.calibrate(repository.wheels.value) else PressureTarget.Calibration.MissingWheel
-        _message.value = when (result) {
-            is PressureTarget.Calibration.Accepted -> {
-                _targetPressureKpa.value = result.targetKpa
-                viewModelScope.launch { settingsStore.setTargetPressureKpa(result.targetKpa) }
-                val unit = pressureUnit.value
-                context.getString(
-                    R.string.settings_calibrate_done,
-                    unit.formatFromKpa(result.targetKpa),
-                    context.getString(unitLabelRes(unit))
-                )
-            }
-            PressureTarget.Calibration.MissingWheel -> context.getString(R.string.settings_calibrate_missing)
-            PressureTarget.Calibration.TooLow -> context.getString(R.string.settings_calibrate_too_low)
-            PressureTarget.Calibration.Uneven -> context.getString(R.string.settings_calibrate_uneven)
+        when (result) {
+            is PressureTarget.Calibration.Accepted -> _calibrationProposalKpa.value = result.targetKpa
+            PressureTarget.Calibration.MissingWheel -> _message.value = context.getString(R.string.settings_calibrate_missing)
+            PressureTarget.Calibration.TooLow -> _message.value = context.getString(R.string.settings_calibrate_too_low)
+            PressureTarget.Calibration.Uneven -> _message.value = context.getString(R.string.settings_calibrate_uneven)
         }
+    }
+
+    fun confirmCalibration() {
+        val target = _calibrationProposalKpa.value ?: return
+        _calibrationProposalKpa.value = null
+        _targetPressureKpa.value = target
+        viewModelScope.launch { settingsStore.setTargetPressureKpa(target) }
+        val unit = pressureUnit.value
+        _message.value = context.getString(
+            R.string.settings_calibrate_done,
+            unit.formatFromKpa(target),
+            context.getString(unitLabelRes(unit))
+        )
+    }
+
+    fun dismissCalibration() {
+        _calibrationProposalKpa.value = null
     }
 
     private fun unitLabelRes(unit: PressureUnit): Int = when (unit) {
@@ -241,13 +257,6 @@ class SettingsViewModel @Inject constructor(
             wheelPositionLabel(context, a),
             wheelPositionLabel(context, b)
         )
-    }
-
-    /** Cross rotation (FL ↔ RR, FR ↔ RL) in one write; a second tap swaps back. */
-    fun swapWheelsCross() {
-        val entries = WheelAssignment.swapCross(mappableSensors.value, wheelMapping.value, wheelAssignment.value)
-        viewModelScope.launch { settingsStore.setWheelMappings(entries) }
-        _message.value = context.getString(R.string.settings_wheels_swapped_cross)
     }
 
     /** One stepper click of [sensorId]'s calibration offset; applies from the sensor's next reading. */

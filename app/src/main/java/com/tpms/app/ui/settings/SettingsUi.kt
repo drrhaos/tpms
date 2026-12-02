@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,14 +38,19 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -114,15 +120,17 @@ fun SettingsPage(
 fun LazyListScope.settingsSection(
     @StringRes title: Int?,
     @StringRes footer: Int? = null,
+    footerText: (@Composable () -> String)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     item {
         Column(modifier = Modifier.padding(top = if (title != null) 12.dp else 0.dp)) {
             title?.let { SettingsSectionHeader(stringResource(it)) }
             SettingsGroup(content = content)
-            footer?.let {
+            val footerString = footerText?.invoke() ?: footer?.let { stringResource(it) }
+            footerString?.let {
                 Text(
-                    text = stringResource(it),
+                    text = it,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp)
@@ -409,5 +417,82 @@ fun SettingsCheckRow(
             colors = CheckboxDefaults.colors(checkedColor = MaterialTheme.colorScheme.primary)
         )
         RowText(label, description, Modifier.weight(1f).padding(start = 4.dp, top = 8.dp, bottom = 8.dp))
+    }
+}
+
+/**
+ * A choice among several values that would not fit side by side: the row shows the current one,
+ * a tap opens a dialog with one big radio line per option.
+ */
+@Composable
+fun <T> SettingsChoiceRow(
+    label: String,
+    options: List<T>,
+    selected: T,
+    optionLabel: @Composable (T) -> String,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    description: String? = null
+) {
+    var open by remember { mutableStateOf(false) }
+    SettingsNavigationRow(
+        label = label,
+        description = description,
+        value = optionLabel(selected),
+        onClick = { open = true },
+        modifier = modifier
+    )
+    if (open) {
+        AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text(label) },
+            text = {
+                Column {
+                    options.forEach { option ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable {
+                                    open = false
+                                    onSelect(option)
+                                }
+                                .padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(selected = option == selected, onClick = null)
+                            Text(
+                                text = optionLabel(option),
+                                style = MaterialTheme.typography.bodyLarge,
+                                modifier = Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp)
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { open = false }) { Text(stringResource(android.R.string.cancel)) }
+            }
+        )
+    }
+}
+
+/** One option of a pick-by-ear list: a radio mark, the option, and what a tap does. */
+@Composable
+fun SettingsRadioRow(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    description: String? = null
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(start = 4.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(12.dp))
+        RowText(label, description, Modifier.weight(1f).padding(top = 8.dp, bottom = 8.dp))
     }
 }

@@ -1,13 +1,16 @@
 package com.tpms.app.ui.settings
 
+import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -24,22 +27,27 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.tpms.app.R
 import com.tpms.app.data.settings.AppLanguage
+import com.tpms.app.domain.AlertPresentation
 import com.tpms.app.domain.AlertSoundRoute
+import com.tpms.app.domain.PressureTarget
 import com.tpms.app.domain.WheelLayout
+import com.tpms.app.domain.model.AlertLevel
 import com.tpms.app.domain.model.PressureUnit
 import com.tpms.app.domain.model.WidgetThemeMode
 import com.tpms.app.startup.SetupStatus
 import com.tpms.app.ui.localizedLabel
 
 /**
- * What a driver may want to change: the recommended pressure, units, sensors, alerts and display.
- * Head unit permissions live in the system check, engineering knobs in the hidden service menu.
+ * What a driver may want to change, in plain words: the recommended pressure (with the limits it gives
+ * spelled out), sensors, the alert signal and display. Picking the sound stream lives behind "Can't hear
+ * the signal?", head unit permissions in the system check, engineering knobs in the hidden service menu.
  */
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
     onOpenSensors: () -> Unit,
     onOpenSystemCheck: () -> Unit,
+    onOpenAlertSound: () -> Unit,
     onOpenServiceMenu: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
@@ -56,8 +64,29 @@ fun SettingsScreen(
     val setupStatus by viewModel.setupStatus.collectAsState()
     val serviceMenuUnlocked by viewModel.serviceMenuUnlocked.collectAsState()
     val message by viewModel.message.collectAsState()
+    val calibrationProposal by viewModel.calibrationProposalKpa.collectAsState()
 
     RefreshSetupStatusOnResume(viewModel)
+
+    calibrationProposal?.let { proposed ->
+        AlertDialog(
+            onDismissRequest = viewModel::dismissCalibration,
+            title = {
+                Text(stringResource(R.string.settings_calibrate_confirm_title, pressureWithUnit(proposed, pressureUnit)))
+            },
+            text = { Text(stringResource(R.string.settings_calibrate_confirm_text)) },
+            confirmButton = {
+                TextButton(onClick = viewModel::confirmCalibration) {
+                    Text(stringResource(R.string.settings_calibrate_confirm_ok))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismissCalibration) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            }
+        )
+    }
 
     val problems = setupStatus.problemCount()
 
@@ -72,11 +101,12 @@ fun SettingsScreen(
 
         settingsSection(
             title = R.string.settings_section_tyres,
-            footer = R.string.settings_target_footer
+            footerText = { targetLimitsText(targetKpa, pressureUnit) }
         ) {
             SettingsStepperRow(
                 label = stringResource(R.string.settings_target_pressure),
-                value = "${pressureUnit.formatFromKpa(targetKpa)} ${pressureUnit.localizedLabel()}",
+                description = stringResource(R.string.settings_target_pressure_hint),
+                value = pressureWithUnit(targetKpa, pressureUnit),
                 onDecrease = { viewModel.stepTargetPressure(up = false) },
                 onIncrease = { viewModel.stepTargetPressure(up = true) }
             )
@@ -99,36 +129,21 @@ fun SettingsScreen(
         settingsSection(title = null) {
             val placed = WheelLayout.ORDER.count { it in wheelAssignment }
             SettingsNavigationRow(
-                label = stringResource(R.string.settings_sensors),
+                label = stringResource(R.string.settings_sensors_row),
+                description = stringResource(R.string.settings_sensors_row_hint),
                 value = stringResource(R.string.settings_sensors_value, placed, WheelLayout.ORDER.size),
                 onClick = onOpenSensors
             )
         }
 
         settingsSection(title = R.string.settings_section_alerts) {
-            SettingsNavigationRow(
-                label = stringResource(R.string.settings_alert_sound_configure),
-                description = stringResource(R.string.settings_alert_sound_configure_hint),
-                onClick = viewModel::openAlertChannelSettings
-            )
-            SettingsGroupDivider()
-            SettingsSegmentedRow(
-                label = stringResource(R.string.settings_alert_sound_route),
-                description = stringResource(R.string.settings_alert_sound_route_hint),
-                options = AlertSoundRoute.entries,
-                selected = alertSoundRoute,
-                optionLabel = { stringResource(alertSoundRouteLabel(it)) },
-                onSelect = viewModel::setAlertSoundRoute
-            )
-            SettingsGroupDivider()
             val testFailed = stringResource(R.string.settings_alert_test_failed)
-            val context = androidx.compose.ui.platform.LocalContext.current
             SettingsNavigationRow(
                 label = stringResource(R.string.settings_alert_test_fault),
                 description = stringResource(R.string.settings_alert_test_fault_hint),
                 onClick = {
-                    if (!viewModel.postTestAlert(com.tpms.app.domain.model.AlertLevel.FAULT)) {
-                        android.widget.Toast.makeText(context, testFailed, android.widget.Toast.LENGTH_LONG).show()
+                    if (!viewModel.postTestAlert(AlertLevel.FAULT)) {
+                        Toast.makeText(context, testFailed, Toast.LENGTH_LONG).show()
                     }
                 }
             )
@@ -137,17 +152,30 @@ fun SettingsScreen(
                 label = stringResource(R.string.settings_alert_test_attention),
                 description = stringResource(R.string.settings_alert_test_attention_hint),
                 onClick = {
-                    if (!viewModel.postTestAlert(com.tpms.app.domain.model.AlertLevel.ATTENTION)) {
-                        android.widget.Toast.makeText(context, testFailed, android.widget.Toast.LENGTH_LONG).show()
+                    if (!viewModel.postTestAlert(AlertLevel.ATTENTION)) {
+                        Toast.makeText(context, testFailed, Toast.LENGTH_LONG).show()
                     }
                 }
             )
             SettingsGroupDivider()
-            SettingsSegmentedRow(
+            SettingsNavigationRow(
+                label = stringResource(R.string.settings_alert_sound_help),
+                description = stringResource(
+                    R.string.settings_alert_sound_help_hint,
+                    stringResource(alertSoundRouteLabel(alertSoundRoute))
+                ),
+                onClick = onOpenAlertSound
+            )
+            SettingsGroupDivider()
+            SettingsChoiceRow(
                 label = stringResource(R.string.settings_alert_reminder),
-                options = com.tpms.app.domain.AlertPresentation.REMINDER_CHOICES_MS,
+                description = stringResource(R.string.settings_alert_reminder_hint),
+                options = AlertPresentation.REMINDER_CHOICES_MS,
                 selected = alertReminderMs,
-                optionLabel = { stringResource(R.string.settings_alert_reminder_minutes, (it / 60_000L).toInt()) },
+                optionLabel = {
+                    val minutes = (it / 60_000L).toInt()
+                    pluralStringResource(R.plurals.settings_alert_reminder_after, minutes, minutes)
+                },
                 onSelect = viewModel::setAlertReminderMs
             )
             SettingsGroupDivider()
@@ -238,6 +266,22 @@ private fun LazyListScope.systemSection(problems: Int, onOpenSystemCheck: () -> 
             onClick = onOpenSystemCheck
         )
     }
+}
+
+@Composable
+private fun pressureWithUnit(kpa: Float, unit: PressureUnit): String =
+    "${unit.formatFromKpa(kpa)} ${unit.localizedLabel()}"
+
+/** The limits the recommended pressure gives, in the user's unit: no percentages to work out. */
+@Composable
+private fun targetLimitsText(targetKpa: Float, unit: PressureUnit): String {
+    val limits = PressureTarget.thresholds(targetKpa)
+    return stringResource(
+        R.string.settings_target_limits,
+        pressureWithUnit(limits.lowPressureKpa, unit),
+        pressureWithUnit(limits.highPressureKpa, unit),
+        pressureWithUnit(limits.criticalLowPressureKpa, unit)
+    )
 }
 
 /** What the system check flags; the main settings page shows the count. */
