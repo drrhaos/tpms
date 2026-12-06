@@ -11,10 +11,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.tpms.app.R
+import com.tpms.app.startup.HeadUnitSteps
 
 /**
  * Everything monitoring needs from the system: checks the app can read (service, battery,
- * notifications) and, on Teyes, the head unit steps the user confirms by hand.
+ * notifications) and, on a recognised head unit, its own steps the user confirms by hand
+ * ([HeadUnitSteps]; FrontApp on a Teyes).
  */
 @Composable
 fun SystemCheckScreen(
@@ -23,6 +25,7 @@ fun SystemCheckScreen(
 ) {
     val setupStatus by viewModel.setupStatus.collectAsState()
     val checklist by viewModel.teyesChecklist.collectAsState()
+    val stepsDone by viewModel.headUnitStepsDone.collectAsState()
     val killedInSleep by viewModel.killedInSleep.collectAsState()
 
     RefreshSetupStatusOnResume(viewModel)
@@ -94,21 +97,27 @@ fun SystemCheckScreen(
             )
         }
 
-        if (setupStatus.isTeyesDevice) {
+        if (setupStatus.headUnitSteps) {
+            val profile = viewModel.headUnitProfile
             settingsSection(
-                title = R.string.settings_teyes_permissions,
+                title = profile.stepsTitleRes(),
                 footer = R.string.settings_teyes_auto_run_hint
             ) {
                 SettingsNavigationRow(
-                    label = stringResource(R.string.settings_open_teyes_settings),
-                    description = stringResource(R.string.settings_teyes_checklist_hint),
-                    onClick = viewModel::openTeyesSettings
+                    label = stringResource(profile.openSettingsRes()),
+                    description = stringResource(
+                        if (profile.isFyt) R.string.settings_teyes_checklist_hint else R.string.head_unit_steps_hint
+                    ),
+                    onClick = viewModel::openHeadUnitSettings
                 )
                 if (killedInSleep) {
                     Text(
                         text = stringResource(
-                            if (checklist.autoRunAwake) R.string.settings_teyes_killed_in_sleep
-                            else R.string.settings_teyes_killed_in_sleep_auto_run
+                            when {
+                                !profile.isFyt -> R.string.head_unit_killed_in_sleep
+                                checklist.autoRunAwake -> R.string.settings_teyes_killed_in_sleep
+                                else -> R.string.settings_teyes_killed_in_sleep_auto_run
+                            }
                         ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
@@ -116,38 +125,19 @@ fun SystemCheckScreen(
                     )
                 }
                 SettingsGroupDivider()
-                SettingsCheckRow(
-                    label = stringResource(R.string.settings_teyes_auto_start),
-                    description = stringResource(R.string.settings_teyes_auto_start_hint),
-                    checked = checklist.autoStart,
-                    onCheckedChange = { viewModel.setTeyesChecklistItem("auto_start", it) }
-                )
-                SettingsCheckRow(
-                    label = stringResource(R.string.settings_teyes_auto_run_awake),
-                    description = stringResource(R.string.settings_teyes_auto_run_awake_hint),
-                    checked = checklist.autoRunAwake,
-                    onCheckedChange = { viewModel.setTeyesChecklistItem("auto_run_awake", it) }
-                )
-                SettingsCheckRow(
-                    label = stringResource(R.string.settings_teyes_battery),
-                    description = stringResource(R.string.settings_teyes_battery_hint),
-                    checked = checklist.batteryUnrestricted,
-                    onCheckedChange = { viewModel.setTeyesChecklistItem("battery", it) }
-                )
-                SettingsCheckRow(
-                    label = stringResource(R.string.settings_teyes_lock),
-                    description = stringResource(R.string.settings_teyes_lock_hint),
-                    checked = checklist.lockInRecents,
-                    onCheckedChange = { viewModel.setTeyesChecklistItem("lock", it) }
-                )
-                SettingsCheckRow(
-                    label = stringResource(R.string.settings_teyes_boot),
-                    description = stringResource(R.string.settings_teyes_boot_hint),
-                    checked = checklist.bootCompleted,
-                    onCheckedChange = { viewModel.setTeyesChecklistItem("boot", it) }
-                )
+                HeadUnitSteps.forProfile(profile).forEachIndexed { index, step ->
+                    SettingsCheckRow(
+                        label = stringResource(R.string.head_unit_step_number, index + 1, stringResource(step.titleRes())),
+                        description = stringResource(step.hintRes()),
+                        checked = step.key in stepsDone,
+                        onCheckedChange = { viewModel.setHeadUnitStep(step, it) }
+                    )
+                }
             }
+        }
 
+        // FrontApp for Teyes only works with the Teyes launcher: other FYT units pin the widget themselves.
+        if (setupStatus.isTeyesDevice) {
             settingsSection(
                 title = R.string.settings_teyes_home_title,
                 footer = R.string.settings_teyes_frontapp_hint

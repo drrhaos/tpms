@@ -7,19 +7,19 @@ import org.junit.Test
 class AlertSoundRouteTest {
 
     @Test
-    fun teyesDefaultsToMedia() {
-        assertEquals(AlertSoundRoute.MEDIA, AlertSoundRoute.effective(null, teyesHeadUnit = true))
+    fun fytDefaultsToMedia() {
+        assertEquals(AlertSoundRoute.MEDIA, AlertSoundRoute.effective(null, fytHeadUnit = true))
     }
 
     @Test
     fun otherDevicesDefaultToAlarm() {
-        assertEquals(AlertSoundRoute.ALARM, AlertSoundRoute.effective(null, teyesHeadUnit = false))
+        assertEquals(AlertSoundRoute.ALARM, AlertSoundRoute.effective(null, fytHeadUnit = false))
     }
 
     @Test
     fun userChoiceWins() {
-        assertEquals(AlertSoundRoute.NAVIGATION, AlertSoundRoute.effective(AlertSoundRoute.NAVIGATION, teyesHeadUnit = true))
-        assertEquals(AlertSoundRoute.ALARM, AlertSoundRoute.effective(AlertSoundRoute.ALARM, teyesHeadUnit = true))
+        assertEquals(AlertSoundRoute.NAVIGATION, AlertSoundRoute.effective(AlertSoundRoute.NAVIGATION, fytHeadUnit = true))
+        assertEquals(AlertSoundRoute.ALARM, AlertSoundRoute.effective(AlertSoundRoute.ALARM, fytHeadUnit = true))
     }
 
     @Test

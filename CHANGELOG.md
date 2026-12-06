@@ -41,6 +41,9 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 - Settings → Alerts → "Test alert"; System check verifies the alert channel sound. Widgets show the clock time of the data instead of "N min ago".
 
 ### USB and background work
+- FYT head units of any brand (Joying, Mekede, FunRover, Ekiy, Isudar, NaviFly, ...) are recognised as FYT and no longer taken for a Teyes: they get the auto-start-after-sleep steps and the head unit checklist, without FrontApp for Teyes (which only works with the Teyes launcher); the alert sound defaults to the media stream on all of them.
+- Other head unit platforms are recognised — MediaTek/Autochips (Reglink), Qualcomm HCT, Microntek MTCD (Rockchip), Allwinner — and MediaTek DuraSpeed on any device; each gets its own numbered steps with menu paths in onboarding and the System check (quick boot off, after-sleep whitelist, BootControl, launcher auto start, USB "use by default").
+- Head unit detection works on Android 11+ too: the head unit packages are declared for package visibility; the diagnostic report names the detected platform, its signals and the default home screen.
 - Recovery from stuck USB readers and silent dongles (reopen, process restart, fault in the header).
 - Wake on screen-on with suspend detection; diagnosis of a service killed during head-unit sleep.
 - USB permission requested once per dongle appearance (with a grace period), quiet "no permission" notification; USB attach through an invisible trampoline activity.

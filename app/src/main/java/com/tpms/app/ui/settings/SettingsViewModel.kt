@@ -36,6 +36,8 @@ import com.tpms.app.service.AlertCoordinator
 import com.tpms.app.service.AlertSoundPlayer
 import com.tpms.app.service.FloatingOverlayController
 import com.tpms.app.service.TpmsMonitorService
+import com.tpms.app.startup.HeadUnitProfile
+import com.tpms.app.startup.HeadUnitStep
 import com.tpms.app.startup.HeadUnitSupport
 import com.tpms.app.startup.SetupStatus
 import com.tpms.app.startup.SetupStatusProvider
@@ -74,6 +76,12 @@ class SettingsViewModel @Inject constructor(
 ) : ViewModel() {
 
     val isTeyesDevice: Boolean get() = headUnitSupport.isTeyesHeadUnit()
+
+    /** The detected head unit: which steps the system check asks for ([HeadUnitSteps]). */
+    val headUnitProfile: HeadUnitProfile get() = headUnitSupport.profile
+
+    /** Keys of the ticked head unit steps. */
+    val headUnitStepsDone: StateFlow<Set<String>> = settingsStore.headUnitStepsDone
 
     val pressureUnit: StateFlow<PressureUnit> = settingsStore.pressureUnit
 
@@ -295,7 +303,7 @@ class SettingsViewModel @Inject constructor(
 
     /** The stream of the alert signals, the device's default until the user picks one. */
     val alertSoundRoute: StateFlow<AlertSoundRoute> = settingsStore.alertSoundRoute
-        .map { AlertSoundRoute.effective(it, headUnitSupport.isTeyesHeadUnit()) }
+        .map { AlertSoundRoute.effective(it, headUnitSupport.profile.prefersMediaStream) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, alertSoundPlayer.route())
 
     /** Stores [route] and plays the fault signal on it at once, so the user hears whether it works. */
@@ -376,8 +384,15 @@ class SettingsViewModel @Inject constructor(
     fun openAppDetails() = TeyesPermissionHelper.openAppDetails(context)
     fun openBatterySettings() = TeyesPermissionHelper.openBatteryOptimization(context)
     fun openNotificationSettings() = TeyesPermissionHelper.openNotificationSettings(context)
-    fun openTeyesSettings() = TeyesPermissionHelper.openTeyesSettings(context)
+    fun openHeadUnitSettings() = TeyesPermissionHelper.openHeadUnitSettings(context, headUnitProfile)
     fun openFrontAppStore() = TeyesPermissionHelper.openFrontApp(context)
+
+    fun setHeadUnitStep(step: HeadUnitStep, checked: Boolean) {
+        viewModelScope.launch {
+            settingsStore.setHeadUnitStep(step, checked)
+            refreshRuntimeSetupStatus()
+        }
+    }
 
     fun setTeyesChecklistItem(key: String, checked: Boolean) {
         viewModelScope.launch {

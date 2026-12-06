@@ -56,7 +56,7 @@ class AlertSoundPlayer @Inject constructor(
 
     /** The stream the signals go to now. */
     fun route(): AlertSoundRoute =
-        AlertSoundRoute.effective(settingsStore.alertSoundRoute.value, headUnitSupport.isTeyesHeadUnit())
+        AlertSoundRoute.effective(settingsStore.alertSoundRoute.value, headUnitSupport.profile.prefersMediaStream)
 
     /**
      * Plays [sound] once on [route] (the chosen one unless a test asks for another); false if neither

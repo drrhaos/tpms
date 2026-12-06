@@ -32,6 +32,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.tpms.app.R
+import com.tpms.app.startup.HeadUnitStep
+import com.tpms.app.ui.settings.hintRes
+import com.tpms.app.ui.settings.titleRes
 
 @Composable
 fun OnboardingScreen(
@@ -39,7 +42,8 @@ fun OnboardingScreen(
     viewModel: OnboardingViewModel = hiltViewModel()
 ) {
     val step by viewModel.step.collectAsState()
-    val showTeyesSteps = viewModel.showTeyesSteps
+    val showHeadUnitSteps = viewModel.showHeadUnitSteps
+    val isTeyes = viewModel.isTeyes
 
     Scaffold { padding ->
         Column(
@@ -52,7 +56,11 @@ fun OnboardingScreen(
         ) {
             Text(
                 text = stringResource(
-                    if (showTeyesSteps) R.string.onboarding_title_teyes else R.string.onboarding_title
+                    when {
+                        isTeyes -> R.string.onboarding_title_teyes
+                        showHeadUnitSteps -> R.string.onboarding_title_head_unit
+                        else -> R.string.onboarding_title
+                    }
                 ),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
@@ -61,7 +69,9 @@ fun OnboardingScreen(
                 text = when (step) {
                     OnboardingSteps.USB -> stringResource(R.string.onboarding_step_usb)
                     OnboardingSteps.PERMISSIONS -> stringResource(R.string.onboarding_step_notifications)
-                    OnboardingSteps.TEYES_PERMISSIONS -> stringResource(R.string.onboarding_step_teyes)
+                    OnboardingSteps.TEYES_PERMISSIONS -> stringResource(
+                        if (isTeyes) R.string.onboarding_step_teyes else R.string.onboarding_step_head_unit
+                    )
                     else -> stringResource(R.string.onboarding_step_widget)
                 },
                 style = MaterialTheme.typography.bodyLarge
@@ -93,30 +103,41 @@ fun OnboardingScreen(
                     primaryLabel = stringResource(R.string.onboarding_open_notifications),
                     onPrimary = { viewModel.openNotifications() },
                     secondaryLabel = stringResource(
-                        if (showTeyesSteps) R.string.onboarding_next else R.string.onboarding_finish
+                        if (showHeadUnitSteps) R.string.onboarding_next else R.string.onboarding_finish
                     ),
                     onSecondary = {
-                        if (showTeyesSteps) viewModel.nextStep() else viewModel.complete(onComplete)
+                        if (showHeadUnitSteps) viewModel.nextStep() else viewModel.complete(onComplete)
                     }
                 )
                 }
                 OnboardingSteps.TEYES_PERMISSIONS -> {
-                    val checklist by viewModel.teyesChecklist.collectAsState()
+                    val done by viewModel.headUnitStepsDone.collectAsState()
                     AutoStartAfterSleepCard(
-                        autoStartDone = checklist.autoStart,
-                        autoRunAwakeDone = checklist.autoRunAwake,
-                        onOpenSettings = { viewModel.openTeyesSettings() },
-                        onAutoStartChange = { viewModel.setAutoStartDone(it) },
-                        onAutoRunAwakeChange = { viewModel.setAutoRunAwakeDone(it) }
+                        explanation = stringResource(
+                            if (viewModel.isFyt) R.string.onboarding_autostart_explanation
+                            else R.string.onboarding_autostart_explanation_generic
+                        ),
+                        steps = viewModel.headUnitSteps,
+                        done = done,
+                        openSettingsLabel = stringResource(
+                            if (isTeyes) R.string.onboarding_open_teyes_settings else R.string.open_head_unit_settings
+                        ),
+                        onOpenSettings = { viewModel.openHeadUnitSettings() },
+                        onStepChange = { step, checked -> viewModel.setHeadUnitStep(step, checked) }
                     )
-                    Text(
-                        text = stringResource(R.string.onboarding_teyes_more),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    // On FYT the card asks only for auto start; the other steps wait for the system check.
+                    if (viewModel.isFyt) {
+                        Text(
+                            text = stringResource(R.string.onboarding_teyes_more),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    // Without FrontApp (a FYT that is not a Teyes) this is the last step.
+                    val last = viewModel.isLastStep(step)
                     OnboardingPrimaryAction(
-                        label = stringResource(R.string.onboarding_next),
-                        onClick = { viewModel.nextStep() }
+                        label = stringResource(if (last) R.string.onboarding_finish else R.string.onboarding_next),
+                        onClick = { if (last) viewModel.complete(onComplete) else viewModel.nextStep() }
                     )
                 }
                 else -> OnboardingStepActions(
@@ -137,16 +158,18 @@ fun OnboardingScreen(
 }
 
 /**
- * First and highlighted Teyes item: without FYT auto start the process is killed in sleep.
- * Which of the two FYT settings prevents that differs between firmwares, so both are asked for.
+ * First and highlighted head unit item: the firmware closes the app in sleep unless these steps are
+ * done. On FYT the two auto start options (which one works depends on the firmware), elsewhere all of
+ * the platform's steps ([com.tpms.app.startup.HeadUnitSteps.forOnboarding]).
  */
 @Composable
 private fun AutoStartAfterSleepCard(
-    autoStartDone: Boolean,
-    autoRunAwakeDone: Boolean,
+    explanation: String,
+    steps: List<HeadUnitStep>,
+    done: Set<String>,
+    openSettingsLabel: String,
     onOpenSettings: () -> Unit,
-    onAutoStartChange: (Boolean) -> Unit,
-    onAutoRunAwakeChange: (Boolean) -> Unit
+    onStepChange: (HeadUnitStep, Boolean) -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -165,22 +188,20 @@ private fun AutoStartAfterSleepCard(
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = stringResource(R.string.onboarding_autostart_explanation),
+                text = explanation,
                 style = MaterialTheme.typography.bodyMedium
             )
             Button(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.onboarding_open_teyes_settings))
+                Text(openSettingsLabel)
             }
-            ManualCheckRow(
-                label = stringResource(R.string.settings_teyes_auto_start),
-                checked = autoStartDone,
-                onCheckedChange = onAutoStartChange
-            )
-            ManualCheckRow(
-                label = stringResource(R.string.settings_teyes_auto_run_awake),
-                checked = autoRunAwakeDone,
-                onCheckedChange = onAutoRunAwakeChange
-            )
+            steps.forEachIndexed { index, step ->
+                ManualCheckRow(
+                    label = stringResource(R.string.head_unit_step_number, index + 1, stringResource(step.titleRes())),
+                    checked = step.key in done,
+                    onCheckedChange = { onStepChange(step, it) },
+                    description = stringResource(step.hintRes())
+                )
+            }
         }
     }
 }
@@ -189,7 +210,8 @@ private fun AutoStartAfterSleepCard(
 private fun ManualCheckRow(
     label: String,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
+    description: String? = null
 ) {
     Row(
         modifier = Modifier
@@ -203,10 +225,18 @@ private fun ManualCheckRow(
     ) {
         Checkbox(checked = checked, onCheckedChange = null)
         Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyLarge
-        )
+        Column {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge
+            )
+            description?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        }
     }
 }
 

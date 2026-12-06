@@ -6,6 +6,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.DisplayMetrics
 import com.tpms.app.data.usb.UsbDebugLog
+import com.tpms.app.startup.HeadUnitDetector
+import com.tpms.app.startup.HeadUnitSignalReader
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -57,6 +59,7 @@ class SystemDiagnostics @Inject constructor(
         listOf(
             appInfo(),
             deviceInfo(),
+            headUnitInfo(),
             androidInfo(),
             displayInfo(),
             memoryInfo(),
@@ -81,6 +84,11 @@ class SystemDiagnostics @Inject constructor(
     private fun deviceInfo(): String =
         "Device: ${Build.MANUFACTURER} ${Build.BRAND} ${Build.MODEL} " +
             "(device=${Build.DEVICE}, product=${Build.PRODUCT})"
+
+    private fun headUnitInfo(): String = runCatching {
+        val signals = HeadUnitSignalReader.read(context)
+        HeadUnitDetector.describe(signals, HeadUnitDetector.detect(signals), HeadUnitSignalReader.homePackage(context))
+    }.getOrElse { "Head unit: unavailable (${it.message})" }
 
     private fun androidInfo(): String {
         val patch = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

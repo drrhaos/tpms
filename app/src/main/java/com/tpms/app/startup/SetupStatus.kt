@@ -13,7 +13,13 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 data class SetupStatus(
+    /** A Teyes: FrontApp for Teyes is how TPMS gets onto its launcher. */
     val isTeyesDevice: Boolean,
+    /**
+     * Something closes background apps in sleep (a recognised head unit platform or DuraSpeed): its
+     * own steps ([HeadUnitSteps]) are shown and count as a problem until all are ticked.
+     */
+    val headUnitSteps: Boolean = isTeyesDevice,
     val checklist: TeyesChecklist,
     val checklistComplete: Boolean,
     val batteryUnrestricted: Boolean,
@@ -35,7 +41,7 @@ data class SetupStatus(
             !alertChannelLoud ||
             !alertWindowAllowed ||
             !alarmVolumeOn ||
-            (isTeyesDevice && !checklistComplete)
+            (headUnitSteps && !checklistComplete)
 
     val showFrontAppHint: Boolean = isTeyesDevice && !checklist.frontAppHome
 }
@@ -47,11 +53,13 @@ class SetupStatusProvider @Inject constructor(
 ) {
     fun current(context: Context): SetupStatus {
         val checklist = settingsStore.teyesChecklist.value
-        val route = AlertSoundRoute.effective(settingsStore.alertSoundRoute.value, headUnitSupport.isTeyesHeadUnit())
+        val profile = headUnitSupport.profile
+        val route = AlertSoundRoute.effective(settingsStore.alertSoundRoute.value, profile.prefersMediaStream)
         return SetupStatus(
-            isTeyesDevice = headUnitSupport.isTeyesHeadUnit(),
+            isTeyesDevice = profile.usesFrontApp,
+            headUnitSteps = profile.hasHeadUnitSteps,
             checklist = checklist,
-            checklistComplete = settingsStore.isTeyesChecklistComplete(),
+            checklistComplete = HeadUnitSteps.isComplete(profile, settingsStore.headUnitStepsDone.value),
             batteryUnrestricted = isBatteryUnrestricted(context),
             notificationsEnabled = areNotificationsEnabled(context),
             alertChannelLoud = NotificationHelper.isAlertChannelLoud(context),

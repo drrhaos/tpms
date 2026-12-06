@@ -289,7 +289,7 @@ fun SetupStatus.problemCount(): Int = listOf(
     !serviceRunning,
     !batteryUnrestricted,
     !notificationsEnabled,
-    isTeyesDevice && !checklistComplete
+    headUnitSteps && !checklistComplete
 ).count { it }
 
 @Composable

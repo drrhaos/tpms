@@ -81,4 +81,21 @@ class SetupStatusTest {
         assertTrue(status.showFrontAppHint)
         assertFalse(status.needsAttention)
     }
+
+    @Test
+    fun fytWithoutTeyes_needsItsStepsButNoFrontApp() {
+        val status = SetupStatus(
+            isTeyesDevice = false,
+            headUnitSteps = true,
+            checklist = TeyesChecklist(),
+            checklistComplete = false,
+            batteryUnrestricted = true,
+            notificationsEnabled = true,
+            alertChannelLoud = true,
+            serviceRunning = true,
+            widgetActive = false
+        )
+        assertTrue("FYT closes apps in sleep: its auto start steps count", status.needsAttention)
+        assertFalse("FrontApp for Teyes is no use on another launcher", status.showFrontAppHint)
+    }
 }

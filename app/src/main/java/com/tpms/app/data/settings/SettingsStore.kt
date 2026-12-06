@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.tpms.app.domain.AlertPresentation
 import com.tpms.app.domain.AlertSoundRoute
@@ -20,6 +21,7 @@ import com.tpms.app.domain.model.DongleProtocolMode
 import com.tpms.app.domain.model.PressureUnit
 import com.tpms.app.domain.model.SettingsUiMode
 import com.tpms.app.domain.model.WidgetThemeMode
+import com.tpms.app.startup.HeadUnitStep
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -85,6 +87,14 @@ class SettingsStore @Inject constructor(
 
     private val _teyesChecklist = MutableStateFlow(TeyesChecklist())
     val teyesChecklist = _teyesChecklist.asStateFlow()
+
+    private val _headUnitStepsDone = MutableStateFlow<Set<String>>(emptySet())
+
+    /**
+     * Keys of the ticked head unit steps ([HeadUnitStep]): the FYT ones from the old `teyes_*` flags,
+     * the others from `head_unit_steps_done`.
+     */
+    val headUnitStepsDone: StateFlow<Set<String>> = _headUnitStepsDone.asStateFlow()
 
     private val _settingsUiMode = MutableStateFlow(SettingsUiMode.USER)
     val settingsUiMode = _settingsUiMode.asStateFlow()
@@ -166,6 +176,8 @@ class SettingsStore @Inject constructor(
                     autoRunAwake = prefs[KEY_TEYES_AUTO_RUN_AWAKE] ?: false,
                     frontAppHome = prefs[KEY_TEYES_FRONTAPP_HOME] ?: false
                 )
+                _headUnitStepsDone.value = fytStepsDone(_teyesChecklist.value) +
+                    (prefs[KEY_HEAD_UNIT_STEPS_DONE] ?: emptySet())
 
                 _settingsUiMode.value = SettingsUiMode.fromName(prefs[KEY_SETTINGS_UI_MODE])
                 _onboardingComplete.value = prefs[KEY_ONBOARDING_COMPLETE] ?: false
@@ -235,6 +247,26 @@ class SettingsStore @Inject constructor(
             if (clamped == 0f) offsets.remove(sensorId) else offsets[sensorId] = clamped
             prefs[KEY_PRESSURE_OFFSETS] = PressureCalibration.encode(offsets)
         }
+    }
+
+    /** Ticks or unticks a head unit step: FYT steps in their old flags, the others in one set. */
+    suspend fun setHeadUnitStep(step: HeadUnitStep, checked: Boolean) {
+        if (step.fytFlag) {
+            setTeyesChecklistItem(step.key, checked)
+            return
+        }
+        context.settingsDataStore.edit { prefs ->
+            val done = prefs[KEY_HEAD_UNIT_STEPS_DONE] ?: emptySet()
+            prefs[KEY_HEAD_UNIT_STEPS_DONE] = if (checked) done + step.key else done - step.key
+        }
+    }
+
+    private fun fytStepsDone(checklist: TeyesChecklist): Set<String> = buildSet {
+        if (checklist.autoStart) add(HeadUnitStep.FYT_AUTO_START.key)
+        if (checklist.autoRunAwake) add(HeadUnitStep.FYT_AUTO_RUN_AWAKE.key)
+        if (checklist.batteryUnrestricted) add(HeadUnitStep.FYT_BATTERY.key)
+        if (checklist.lockInRecents) add(HeadUnitStep.FYT_LOCK.key)
+        if (checklist.bootCompleted) add(HeadUnitStep.FYT_BOOT.key)
     }
 
     suspend fun setTeyesChecklistItem(key: String, checked: Boolean) {
@@ -339,15 +371,6 @@ class SettingsStore @Inject constructor(
         }
     }
 
-    fun isTeyesChecklistComplete(): Boolean {
-        val checklist = _teyesChecklist.value
-        return checklist.autoStart &&
-            checklist.batteryUnrestricted &&
-            checklist.lockInRecents &&
-            checklist.bootCompleted &&
-            checklist.autoRunAwake
-    }
-
     companion object {
         private val KEY_SETTINGS_UI_MODE = stringPreferencesKey("settings_ui_mode")
 
@@ -368,6 +391,7 @@ class SettingsStore @Inject constructor(
         private val KEY_TEYES_BOOT = booleanPreferencesKey("teyes_boot")
         private val KEY_TEYES_AUTO_RUN_AWAKE = booleanPreferencesKey("teyes_auto_run_awake")
         private val KEY_TEYES_FRONTAPP_HOME = booleanPreferencesKey("teyes_frontapp_home")
+        private val KEY_HEAD_UNIT_STEPS_DONE = stringSetPreferencesKey("head_unit_steps_done")
         private val KEY_ONBOARDING_COMPLETE = booleanPreferencesKey("onboarding_complete")
         private val KEY_SILENT_STARTUP = booleanPreferencesKey("silent_startup")
         private val KEY_FLOATING_OVERLAY = booleanPreferencesKey("floating_overlay")

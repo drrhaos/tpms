@@ -10,7 +10,10 @@ import android.provider.Settings
 import android.widget.Toast
 import com.tpms.app.R
 import com.tpms.app.TpmsApplication
-import com.tpms.app.startup.TeyesDeviceDetector
+import com.tpms.app.startup.HeadUnitDetection
+import com.tpms.app.startup.HeadUnitDetector
+import com.tpms.app.startup.HeadUnitPlatform
+import com.tpms.app.startup.HeadUnitProfile
 
 object TeyesPermissionHelper {
 
@@ -28,12 +31,12 @@ object TeyesPermissionHelper {
             data = Uri.fromParts("package", context.packageName, null)
         }
         if (tryStart(context, intent)) return
-        if (TeyesDeviceDetector.isLikelyTeyesHeadUnit(context) && openTeyesSettings(context)) return
+        if (HeadUnitDetection.profile(context).isFyt && openTeyesSettings(context)) return
         showManualHint(context, R.string.settings_teyes_manual_app)
     }
 
     fun openBatteryOptimization(context: Context) {
-        if (TeyesDeviceDetector.isLikelyTeyesHeadUnit(context)) {
+        if (HeadUnitDetection.profile(context).isFyt) {
             if (openTeyesSettings(context)) return
         }
         val packageUri = Uri.parse("package:${context.packageName}")
@@ -48,7 +51,7 @@ object TeyesPermissionHelper {
     }
 
     fun openNotificationSettings(context: Context) {
-        if (TeyesDeviceDetector.isLikelyTeyesHeadUnit(context) && openTeyesSettings(context)) return
+        if (HeadUnitDetection.profile(context).isFyt && openTeyesSettings(context)) return
         val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
                 putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
@@ -102,6 +105,18 @@ object TeyesPermissionHelper {
                 Uri.parse("https://play.google.com/store/apps/details?id=$FRONTAPP_PACKAGE")
             )
         )
+    }
+
+    /**
+     * Where the head unit's own steps are done: the FYT menu, Microntek's BootControl when installed,
+     * otherwise the system settings.
+     */
+    fun openHeadUnitSettings(context: Context, profile: HeadUnitProfile): Boolean {
+        if (profile.isFyt) return openTeyesSettings(context)
+        if (profile.platform == HeadUnitPlatform.MTCD) {
+            packageLaunchIntent(context, HeadUnitDetector.MICRONTEK_BOOT_CONTROL)?.let { if (tryStart(context, it)) return true }
+        }
+        return tryStart(context, Intent(Settings.ACTION_SETTINGS))
     }
 
     /** FYT/Teyes system settings (autostart, apps, general). */

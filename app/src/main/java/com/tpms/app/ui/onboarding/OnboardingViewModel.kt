@@ -4,9 +4,10 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tpms.app.data.settings.SettingsStore
-import com.tpms.app.data.settings.TeyesChecklist
 import com.tpms.app.service.TpmsMonitorService
 import com.tpms.app.service.UsbPermissionRequester
+import com.tpms.app.startup.HeadUnitStep
+import com.tpms.app.startup.HeadUnitSteps
 import com.tpms.app.startup.HeadUnitSupport
 import com.tpms.app.ui.settings.TeyesPermissionHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -23,7 +24,15 @@ object OnboardingSteps {
     const val TEYES_PERMISSIONS = 2
     const val TEYES_WIDGET = 3
 
-    fun lastStep(teyes: Boolean): Int = if (teyes) TEYES_WIDGET else PERMISSIONS
+    /**
+     * The head unit's steps (auto start after sleep) on any FYT; the FrontApp step only on a Teyes,
+     * whose launcher takes apps through FrontApp for Teyes alone.
+     */
+    fun lastStep(headUnitSteps: Boolean, frontApp: Boolean): Int = when {
+        headUnitSteps && frontApp -> TEYES_WIDGET
+        headUnitSteps -> TEYES_PERMISSIONS
+        else -> PERMISSIONS
+    }
 }
 
 @HiltViewModel
@@ -34,14 +43,29 @@ class OnboardingViewModel @Inject constructor(
     headUnitSupport: HeadUnitSupport
 ) : ViewModel() {
 
-    val showTeyesSteps: Boolean = headUnitSupport.isTeyesHeadUnit()
+    private val profile = headUnitSupport.profile
 
-    private val lastStep: Int = OnboardingSteps.lastStep(showTeyesSteps)
+    /** Steps of a head unit (or DuraSpeed) that closes apps in sleep. */
+    val showHeadUnitSteps: Boolean = profile.hasHeadUnitSteps
+
+    /** A Teyes: its own wording, and the FrontApp step at the end. */
+    val isTeyes: Boolean = profile.isTeyes
+
+    /** On FYT its own explanation and the hint about the remaining steps; elsewhere the generic ones. */
+    val isFyt: Boolean = profile.isFyt
+
+    /** The head unit steps asked for in onboarding ([HeadUnitSteps.forOnboarding]). */
+    val headUnitSteps: List<HeadUnitStep> = HeadUnitSteps.forOnboarding(profile)
+
+    private val lastStep: Int = OnboardingSteps.lastStep(showHeadUnitSteps, profile.usesFrontApp)
+
+    /** Whether [step] is the last one: its button finishes the setup. */
+    fun isLastStep(step: Int): Boolean = step >= lastStep
 
     private val _step = MutableStateFlow(OnboardingSteps.USB)
     val step: StateFlow<Int> = _step.asStateFlow()
 
-    val teyesChecklist: StateFlow<TeyesChecklist> = settingsStore.teyesChecklist
+    val headUnitStepsDone: StateFlow<Set<String>> = settingsStore.headUnitStepsDone
 
     fun nextStep() {
         _step.value = (_step.value + 1).coerceAtMost(lastStep)
@@ -63,25 +87,18 @@ class OnboardingViewModel @Inject constructor(
         TeyesPermissionHelper.openOverlaySettings(context)
     }
 
-    fun openTeyesSettings() {
-        TeyesPermissionHelper.openTeyesSettings(context)
+    fun openHeadUnitSettings() {
+        TeyesPermissionHelper.openHeadUnitSettings(context, profile)
     }
 
     fun openFrontApp() {
         TeyesPermissionHelper.openFrontApp(context)
     }
 
-    /** Manual mark: the user confirms that FYT auto start after sleep is enabled. */
-    fun setAutoStartDone(done: Boolean) {
+    /** Manual mark: the user confirms a head unit step done in its own settings. */
+    fun setHeadUnitStep(step: HeadUnitStep, done: Boolean) {
         viewModelScope.launch {
-            settingsStore.setTeyesChecklistItem("auto_start", done)
-        }
-    }
-
-    /** Manual mark: the user confirms that FYT "Auto run when device awake" includes TPMS Monitor. */
-    fun setAutoRunAwakeDone(done: Boolean) {
-        viewModelScope.launch {
-            settingsStore.setTeyesChecklistItem("auto_run_awake", done)
+            settingsStore.setHeadUnitStep(step, done)
         }
     }
 

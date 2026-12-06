@@ -52,12 +52,20 @@ class BootReceiver : BroadcastReceiver() {
     companion object {
         private const val TAG = "BootReceiver"
 
-        /** FYT/Teyes ACC and quick-boot broadcasts; only logged to see which ones the hardware sends. */
+        /**
+         * Head unit ACC / wake / quick-boot broadcasts; only logged to see which ones the hardware sends
+         * (a live process wakes on SCREEN_ON anyway; a force-stopped one gets none of them).
+         * FYT/Teyes, MTK, Microntek MTCD, PX3 (research teyes-acc-broadcasts).
+         */
         val ACC_ACTIONS = setOf(
             "com.fyt.boot.ACCON",
             "com.glsx.boot.ACCON",
             "android.intent.action.ACTION_MT_COMMAND_SLEEP_OUT",
-            "android.intent.action.QUICKBOOT_POWERON"
+            "android.intent.action.QUICKBOOT_POWERON",
+            "android.intent.action.ACTION_BOOT_IPO",
+            "com.microntek.startApp",
+            "com.cayboy.action.ACC_ON",
+            "com.carboy.action.ACC_ON"
         )
     }
 }
