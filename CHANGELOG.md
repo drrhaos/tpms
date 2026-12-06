@@ -10,6 +10,7 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 - New colour system and typography; dark, light or automatic appearance shared by the app and the widgets.
 - Car widget redrawn in the same style (road, x-ray car, tinted tyres, readings); the compact widget and the notification use the app's colours.
 - Notification small icon: the ISO TPMS telltale.
+- The floating mini panel can sit top centre (as before), top left/right or bottom left/right, so it does not cover a car launcher's buttons.
 - Two more home screen widgets for car launchers: a narrow column with the four wheels one under another (side panels, portrait screens) and a 1×1 status tile with the worst wheel's colour and pressure. When the launcher cannot pin widgets, the hint follows it: AGAMA (no third-party widgets) points to the mini panel, CarWebGuru to its desktop editor.
 
 ### Settings

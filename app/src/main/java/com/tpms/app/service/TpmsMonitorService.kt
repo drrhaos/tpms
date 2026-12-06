@@ -627,7 +627,11 @@ class TpmsMonitorService : Service() {
         }
         val snapshot = widgetSnapshotBuilder.build(this)
         withContext(Dispatchers.Main) {
-            floatingOverlayController.showOrUpdate(this@TpmsMonitorService, snapshot)
+            floatingOverlayController.showOrUpdate(
+                this@TpmsMonitorService,
+                snapshot,
+                settingsStore.floatingOverlayPosition.value
+            )
         }
     }
 

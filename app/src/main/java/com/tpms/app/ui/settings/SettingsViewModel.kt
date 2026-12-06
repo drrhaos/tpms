@@ -27,6 +27,7 @@ import com.tpms.app.domain.PressureTarget
 import com.tpms.app.domain.WheelAssignment
 import com.tpms.app.domain.WheelLayout
 import com.tpms.app.domain.model.DongleProtocolMode
+import com.tpms.app.domain.model.OverlayPosition
 import com.tpms.app.domain.model.PressureUnit
 import com.tpms.app.domain.model.SettingsUiMode
 import com.tpms.app.domain.model.TireSensor
@@ -326,6 +327,14 @@ class SettingsViewModel @Inject constructor(
                     .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
             )
         }
+    }
+
+    val floatingOverlayPosition: StateFlow<OverlayPosition> = settingsStore.floatingOverlayPosition
+
+    /** Where the mini panel sits; a shown panel moves at once. */
+    fun setFloatingOverlayPosition(position: OverlayPosition) {
+        floatingOverlayController.reposition(position)
+        viewModelScope.launch { settingsStore.setFloatingOverlayPosition(position) }
     }
 
     fun setFloatingOverlayEnabled(enabled: Boolean) {

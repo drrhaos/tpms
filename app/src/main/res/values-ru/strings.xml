@@ -377,4 +377,11 @@
     <string name="head_unit_step_dudu_autostart_hint">Настройки DUDU → Автозапуск приложений → TPMS Monitor: разрешите и первичный, и вторичный запуск.</string>
     <string name="head_unit_step_dudu_keep_in_memory">Не выгружать TPMS из памяти</string>
     <string name="head_unit_step_dudu_keep_in_memory_hint">В настройках лаунчера DUDU добавьте TPMS Monitor в список приложений, которые не надо выгружать из памяти.</string>
+    <string name="settings_floating_overlay_position">Где показывать мини-панель</string>
+    <string name="settings_floating_overlay_position_hint">Выберите место, где она не закрывает кнопки лаунчера</string>
+    <string name="overlay_position_top_center">Сверху по центру</string>
+    <string name="overlay_position_top_left">Сверху слева</string>
+    <string name="overlay_position_top_right">Сверху справа</string>
+    <string name="overlay_position_bottom_left">Снизу слева</string>
+    <string name="overlay_position_bottom_right">Снизу справа</string>
 </resources>

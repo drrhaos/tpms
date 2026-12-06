@@ -18,6 +18,7 @@ import com.tpms.app.domain.PressureTarget
 import com.tpms.app.domain.WheelLayout
 import com.tpms.app.domain.model.AlertThresholds
 import com.tpms.app.domain.model.DongleProtocolMode
+import com.tpms.app.domain.model.OverlayPosition
 import com.tpms.app.domain.model.PressureUnit
 import com.tpms.app.domain.model.SettingsUiMode
 import com.tpms.app.domain.model.WidgetThemeMode
@@ -108,6 +109,9 @@ class SettingsStore @Inject constructor(
     private val _floatingOverlayEnabled = MutableStateFlow(false)
     val floatingOverlayEnabled = _floatingOverlayEnabled.asStateFlow()
 
+    private val _floatingOverlayPosition = MutableStateFlow(OverlayPosition.DEFAULT)
+    val floatingOverlayPosition: StateFlow<OverlayPosition> = _floatingOverlayPosition.asStateFlow()
+
     private val _criticalAlertsFullscreen = MutableStateFlow(true)
     val criticalAlertsFullscreen = _criticalAlertsFullscreen.asStateFlow()
 
@@ -183,6 +187,7 @@ class SettingsStore @Inject constructor(
                 _onboardingComplete.value = prefs[KEY_ONBOARDING_COMPLETE] ?: false
                 _silentStartup.value = prefs[KEY_SILENT_STARTUP] ?: false
                 _floatingOverlayEnabled.value = prefs[KEY_FLOATING_OVERLAY] ?: false
+                _floatingOverlayPosition.value = OverlayPosition.fromName(prefs[KEY_FLOATING_OVERLAY_POSITION])
                 _criticalAlertsFullscreen.value = prefs[KEY_CRITICAL_ALERTS_FULLSCREEN] ?: true
                 _alertReminderMs.value = reminderOrDefault(prefs[KEY_ALERT_REMINDER_MS])
                 _alertSoundRoute.value = AlertSoundRoute.fromName(prefs[KEY_ALERT_SOUND_ROUTE])
@@ -298,6 +303,10 @@ class SettingsStore @Inject constructor(
         context.settingsDataStore.edit { it[KEY_FLOATING_OVERLAY] = enabled }
     }
 
+    suspend fun setFloatingOverlayPosition(position: OverlayPosition) {
+        context.settingsDataStore.edit { it[KEY_FLOATING_OVERLAY_POSITION] = position.name }
+    }
+
     suspend fun setCriticalAlertsFullscreen(enabled: Boolean) {
         context.settingsDataStore.edit { it[KEY_CRITICAL_ALERTS_FULLSCREEN] = enabled }
     }
@@ -395,6 +404,7 @@ class SettingsStore @Inject constructor(
         private val KEY_ONBOARDING_COMPLETE = booleanPreferencesKey("onboarding_complete")
         private val KEY_SILENT_STARTUP = booleanPreferencesKey("silent_startup")
         private val KEY_FLOATING_OVERLAY = booleanPreferencesKey("floating_overlay")
+        private val KEY_FLOATING_OVERLAY_POSITION = stringPreferencesKey("floating_overlay_position")
         private val KEY_CRITICAL_ALERTS_FULLSCREEN = booleanPreferencesKey("critical_alerts_fullscreen")
         private val KEY_ALERT_REMINDER_MS = longPreferencesKey("alert_reminder_ms")
         private val KEY_ALERT_SOUND_ROUTE = stringPreferencesKey("alert_sound_route")

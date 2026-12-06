@@ -32,6 +32,7 @@ import com.tpms.app.domain.AlertSoundRoute
 import com.tpms.app.domain.PressureTarget
 import com.tpms.app.domain.WheelLayout
 import com.tpms.app.domain.model.AlertLevel
+import com.tpms.app.domain.model.OverlayPosition
 import com.tpms.app.domain.model.PressureUnit
 import com.tpms.app.domain.model.WidgetThemeMode
 import com.tpms.app.startup.SetupStatus
@@ -58,6 +59,7 @@ fun SettingsScreen(
     val alertReminderMs by viewModel.alertReminderMs.collectAsState()
     val alertSoundRoute by viewModel.alertSoundRoute.collectAsState()
     val floatingOverlayEnabled by viewModel.floatingOverlayEnabled.collectAsState()
+    val floatingOverlayPosition by viewModel.floatingOverlayPosition.collectAsState()
     val themeMode by viewModel.themeMode.collectAsState()
     val language by viewModel.language.collectAsState()
     val context = LocalContext.current
@@ -216,6 +218,17 @@ fun SettingsScreen(
                 checked = floatingOverlayEnabled,
                 onCheckedChange = viewModel::setFloatingOverlayEnabled
             )
+            if (floatingOverlayEnabled) {
+                SettingsGroupDivider()
+                SettingsChoiceRow(
+                    label = stringResource(R.string.settings_floating_overlay_position),
+                    description = stringResource(R.string.settings_floating_overlay_position_hint),
+                    options = OverlayPosition.entries,
+                    selected = floatingOverlayPosition,
+                    optionLabel = { stringResource(it.labelRes()) },
+                    onSelect = viewModel::setFloatingOverlayPosition
+                )
+            }
         }
 
         if (problems == 0) systemSection(problems, onOpenSystemCheck)
@@ -318,6 +331,15 @@ fun RefreshSetupStatusOnResume(viewModel: SettingsViewModel) {
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
+}
+
+@StringRes
+private fun OverlayPosition.labelRes(): Int = when (this) {
+    OverlayPosition.TOP_CENTER -> R.string.overlay_position_top_center
+    OverlayPosition.TOP_LEFT -> R.string.overlay_position_top_left
+    OverlayPosition.TOP_RIGHT -> R.string.overlay_position_top_right
+    OverlayPosition.BOTTOM_LEFT -> R.string.overlay_position_bottom_left
+    OverlayPosition.BOTTOM_RIGHT -> R.string.overlay_position_bottom_right
 }
 
 @StringRes

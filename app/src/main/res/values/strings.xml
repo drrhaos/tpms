@@ -373,4 +373,11 @@
     <string name="head_unit_step_dudu_autostart_hint">DUDU settings → App auto start → TPMS Monitor: allow both the first and the second launch.</string>
     <string name="head_unit_step_dudu_keep_in_memory">Keep TPMS in memory</string>
     <string name="head_unit_step_dudu_keep_in_memory_hint">In the DUDU launcher settings, add TPMS Monitor to the list of apps it must not unload from memory.</string>
+    <string name="settings_floating_overlay_position">Where to show the mini panel</string>
+    <string name="settings_floating_overlay_position_hint">Pick a place where it does not cover the launcher\'s buttons</string>
+    <string name="overlay_position_top_center">Top centre</string>
+    <string name="overlay_position_top_left">Top left</string>
+    <string name="overlay_position_top_right">Top right</string>
+    <string name="overlay_position_bottom_left">Bottom left</string>
+    <string name="overlay_position_bottom_right">Bottom right</string>
 </resources>
