@@ -18,7 +18,9 @@ import kotlinx.coroutines.launch
 
 enum class WidgetLayoutKind {
     CAR,
-    COMPACT
+    COMPACT,
+    COLUMN,
+    STATUS
 }
 
 object TpmsWidgetUpdater {
@@ -28,7 +30,9 @@ object TpmsWidgetUpdater {
 
     val ALL_PROVIDERS: List<Pair<Class<*>, WidgetLayoutKind>> = listOf(
         TpmsWidget::class.java to WidgetLayoutKind.CAR,
-        TpmsWidgetCompact::class.java to WidgetLayoutKind.COMPACT
+        TpmsWidgetCompact::class.java to WidgetLayoutKind.COMPACT,
+        TpmsWidgetColumn::class.java to WidgetLayoutKind.COLUMN,
+        TpmsWidgetStatus::class.java to WidgetLayoutKind.STATUS
     )
 
     fun refreshWidgets(
@@ -66,8 +70,7 @@ object TpmsWidgetUpdater {
     fun pushUpdateAll(context: Context, snapshot: WidgetSnapshot) {
         try {
             val manager = AppWidgetManager.getInstance(context)
-            ALL_PROVIDERS.forEach { (_, layoutKind) ->
-                val providerClass = providerClassFor(layoutKind)
+            ALL_PROVIDERS.forEach { (providerClass, layoutKind) ->
                 val ids = manager.getAppWidgetIds(ComponentName(context, providerClass))
                 ids.forEach { id ->
                     pushUpdate(context, manager, layoutKind, id, snapshot)
@@ -92,6 +95,8 @@ object TpmsWidgetUpdater {
                     WidgetRemoteViews.forWidgetCar(context, snapshot, widthDp, heightDp)
                 }
                 WidgetLayoutKind.COMPACT -> WidgetRemoteViews.forWidgetCompact(context, snapshot)
+                WidgetLayoutKind.COLUMN -> WidgetRemoteViews.forWidgetColumn(context, snapshot)
+                WidgetLayoutKind.STATUS -> WidgetRemoteViews.forWidgetStatus(context, snapshot)
             }
             val intent = PendingIntent.getActivity(
                 context, 0,
@@ -131,9 +136,4 @@ object TpmsWidgetUpdater {
                 .getAppWidgetIds(ComponentName(context, providerClass))
                 .isNotEmpty()
         }
-
-    private fun providerClassFor(layoutKind: WidgetLayoutKind): Class<*> = when (layoutKind) {
-        WidgetLayoutKind.CAR -> TpmsWidget::class.java
-        WidgetLayoutKind.COMPACT -> TpmsWidgetCompact::class.java
-    }
 }

@@ -360,4 +360,9 @@
     <string name="head_unit_step_usb_default">Отметьте «Использовать по умолчанию» для донгла</string>
     <string name="head_unit_step_usb_default_hint">Когда система спрашивает доступ к USB-донглу, отметьте «Использовать по умолчанию для этого USB-устройства». Тогда магнитола сама откроет TPMS Monitor, когда найдёт донгл после сна.</string>
     <string name="onboarding_autostart_explanation_generic">Без этого мониторинг не переживёт сон магнитолы: прошивка закрывает приложение, и после включения зажигания давление не отслеживается, пока вы сами не откроете TPMS Monitor. Выполните шаги ниже — их можно доделать позже в «Проверке системы».</string>
+    <string name="widget_description_column">Колонка TPMS: четыре колеса друг под другом — для боковой панели или вертикального экрана</string>
+    <string name="widget_description_status">Значок TPMS: цвет худшего колеса и его давление</string>
+    <string name="widget_tile_ok">Норма</string>
+    <string name="widget_hint_agama">AGAMA не показывает виджеты других приложений. Включите «Мини-панель поверх приложений» в Настройки → Экран, а TPMS добавьте на одну из кнопок AGAMA.</string>
+    <string name="widget_hint_carwebguru">CarWebGuru: откройте редактирование стола, добавьте виджет Android и выберите TPMS Monitor.</string>
 </resources>

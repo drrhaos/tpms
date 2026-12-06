@@ -6,6 +6,7 @@ import android.content.Context
 import android.os.Build
 import android.widget.Toast
 import com.tpms.app.R
+import com.tpms.app.startup.HeadUnitSignalReader
 
 enum class WidgetPinResult {
     PINNED,
@@ -35,15 +36,19 @@ object TpmsWidgetHelper {
     fun showPinResultToast(context: Context, result: WidgetPinResult, isTeyesDevice: Boolean) {
         val message = when (result) {
             WidgetPinResult.PINNED -> R.string.widget_pin_success
-            WidgetPinResult.NOT_SUPPORTED -> {
-                if (isTeyesDevice) {
-                    R.string.settings_teyes_frontapp_hint
-                } else {
-                    R.string.widget_pin_manual_hint
-                }
+            WidgetPinResult.NOT_SUPPORTED -> when {
+                isTeyesDevice -> R.string.settings_teyes_frontapp_hint
+                else -> manualHint(CarLauncher.of(HeadUnitSignalReader.homePackage(context)))
             }
             WidgetPinResult.DECLINED -> R.string.widget_pin_failed
         }
         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+    }
+
+    /** What to do when the launcher cannot pin: its own way, or the mini panel where widgets are not hosted. */
+    internal fun manualHint(launcher: CarLauncher): Int = when (launcher) {
+        CarLauncher.AGAMA -> R.string.widget_hint_agama
+        CarLauncher.CARWEBGURU -> R.string.widget_hint_carwebguru
+        CarLauncher.OTHER -> R.string.widget_pin_manual_hint
     }
 }

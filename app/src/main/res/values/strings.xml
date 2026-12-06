@@ -356,4 +356,9 @@
     <string name="head_unit_step_usb_default">Tick “Use by default” for the dongle</string>
     <string name="head_unit_step_usb_default_hint">When the system asks for access to the USB dongle, tick “Use by default for this USB device”. The head unit then opens TPMS Monitor by itself when it finds the dongle after sleep.</string>
     <string name="onboarding_autostart_explanation_generic">Without this, monitoring will not survive the head unit\'s sleep: the firmware closes the app, and after you switch the ignition back on, tire pressure stays unmonitored until you open TPMS Monitor yourself. Do the steps below — you can finish them later in the System check.</string>
+    <string name="widget_description_column">TPMS column: the four wheels one under another — for a side panel or a portrait screen</string>
+    <string name="widget_description_status">TPMS tile: the worst wheel\'s colour and its pressure</string>
+    <string name="widget_tile_ok">Normal</string>
+    <string name="widget_hint_agama">AGAMA does not show other apps\' widgets. Turn on “Mini panel over other apps” in Settings → Display, and put TPMS on one of AGAMA\'s buttons.</string>
+    <string name="widget_hint_carwebguru">CarWebGuru: open the desktop editor, add an Android widget and pick TPMS Monitor.</string>
 </resources>

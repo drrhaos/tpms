@@ -40,6 +40,13 @@ internal object WidgetRemoteViews {
         )
     )
 
+    private val WIDGET_COLUMN_SLOTS = listOf(
+        TireViewIds(R.id.widget_column_fl_label, R.id.widget_column_fl_pressure, indicator = R.id.widget_column_fl_indicator),
+        TireViewIds(R.id.widget_column_fr_label, R.id.widget_column_fr_pressure, indicator = R.id.widget_column_fr_indicator),
+        TireViewIds(R.id.widget_column_rl_label, R.id.widget_column_rl_pressure, indicator = R.id.widget_column_rl_indicator),
+        TireViewIds(R.id.widget_column_rr_label, R.id.widget_column_rr_pressure, indicator = R.id.widget_column_rr_indicator)
+    )
+
     private val NOTIF_COLLAPSED_SLOTS = listOf(
         TireViewIds(R.id.notif_fl_label, R.id.notif_fl_pressure),
         TireViewIds(R.id.notif_fr_label, R.id.notif_fr_pressure),
@@ -85,6 +92,47 @@ internal object WidgetRemoteViews {
             showDetails = false,
             useLightTheme = snapshot.useLightTheme
         )
+        return views
+    }
+
+    fun forWidgetColumn(context: Context, snapshot: WidgetSnapshot): RemoteViews {
+        val views = RemoteViews(context.packageName, R.layout.widget_tpms_column)
+        applyTheme(views, snapshot.useLightTheme)
+        bindSnapshot(
+            context = context,
+            views = views,
+            snapshot = snapshot,
+            tireSlots = WIDGET_COLUMN_SLOTS,
+            statusId = R.id.widget_column_status,
+            unitId = R.id.widget_column_unit,
+            showIndicators = true,
+            showDetails = false,
+            useLightTheme = snapshot.useLightTheme
+        )
+        return views
+    }
+
+    /** The 1×1 tile ([WidgetStatusSummary]): a big dot, the main line and a small caption. */
+    fun forWidgetStatus(context: Context, snapshot: WidgetSnapshot): RemoteViews {
+        val views = RemoteViews(context.packageName, R.layout.widget_tpms_status)
+        applyTheme(views, snapshot.useLightTheme)
+        val palette = if (snapshot.useLightTheme) LightPalette else DarkPalette
+        val summary = WidgetStatusSummary.of(snapshot.tires)
+        val worst = summary.worst
+        val (main, caption) = when {
+            worst == null -> context.getString(R.string.value_em_dash) to snapshot.connectionStatus
+            summary.status == WidgetTireStatus.OK -> context.getString(R.string.widget_tile_ok) to snapshot.connectionStatus
+            else -> worst.pressureText to withStaleCaption(context, worst.label, worst)
+        }
+        views.setImageViewResource(R.id.widget_status_indicator, indicatorDrawable(summary.status))
+        views.setTextViewText(R.id.widget_status_main, main)
+        views.setTextColor(
+            R.id.widget_status_main,
+            (if (worst == null) palette.onSurfaceMuted else palette.onBackground).toArgb()
+        )
+        views.setTextViewText(R.id.widget_status_caption, caption)
+        views.setTextColor(R.id.widget_status_caption, palette.onSurfaceMuted.toArgb())
+        views.setContentDescription(R.id.widget_container, summaryLine(snapshot))
         return views
     }
 

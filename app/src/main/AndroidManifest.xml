@@ -32,6 +32,8 @@
         <package android:name="com.teyes.settings" />
         <package android:name="ru.fytmods.frontapp" />
         <package android:name="com.microntek.bootcontrol" />
+        <package android:name="altergames.carlauncher" />
+        <package android:name="com.softartstudio.carwebguru" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.HOME" />
@@ -161,6 +163,30 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/tpms_widget_compact_info" />
+        </receiver>
+
+        <receiver
+            android:name=".ui.widget.TpmsWidgetColumn"
+            android:exported="true"
+            android:permission="android.permission.BIND_APPWIDGET">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tpms_widget_column_info" />
+        </receiver>
+
+        <receiver
+            android:name=".ui.widget.TpmsWidgetStatus"
+            android:exported="true"
+            android:permission="android.permission.BIND_APPWIDGET">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tpms_widget_status_info" />
         </receiver>
 
     </application>
