@@ -4,6 +4,8 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 
 ## [Unreleased]
 
+## [1.1.6] — 2026-12-06
+
 ### Design
 - New main screen: an x-ray car on the road (rendered in Blender, `tools/car_render`), each tyre tinted by its state — green, amber, red, grey without data — with the running gear drawn in; pressure over temperature beside every wheel on its axle's line.
 - Alert banner with what to do ("Stop in a safe place and check the tyre"); the header shows the warning state and the recommended pressure.
@@ -14,13 +16,13 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 - Two more home screen widgets for car launchers: a narrow column with the four wheels one under another (side panels, portrait screens) and a 1×1 status tile with the worst wheel's colour and pressure. When the launcher cannot pin widgets, the hint follows it: AGAMA (no third-party widgets) points to the mini panel, CarWebGuru to its desktop editor.
 
 ### Settings
-- Restructured, autosaving settings without a Save button: Tyres, Sensors, Alerts, Display, System check, About.
-- Recommended pressure: one target pressure with a stepper, or "accept current pressures as the norm"; low / high alert limits follow it (80 % / 135 %). The old absolute low limit is migrated; settings export v4.
-- Sensors: swap the sensors of two wheels with one tap on the car picture (tyre rotation), or all four crosswise; per-wheel sensor choice by live pressure stays below.
-- Sensor calibration: a per-sensor pressure offset (up to ±1 bar) set against an accurate gauge; it follows the sensor through a tyre rotation, applies to alerts, history and widgets, and is included in settings export v5 and the diagnostic report.
+- Settings in plain words for any driver, autosaving without a Save button: Tyres (recommended pressure with the alert limits spelled out in your unit), Wheel sensors, Alert signal, Display, System check, About.
+- Recommended pressure: one target pressure with a stepper, or "tyres just inflated — use as the norm" (asks before it changes anything); low / high alert limits follow it (80 % / 135 %). The old absolute low limit is migrated; settings export v4.
+- Sensors: swap the sensors of two wheels with one tap on the car picture after a tyre rotation — along a side, across an axle or along a diagonal; below, each wheel shows its live pressure first and the sensor id in small print, and a sensor can be picked by its live pressure.
+- Reading correction (on its own screen): a per-sensor pressure offset (up to ±1 bar) set against an accurate gauge; it follows the sensor through a tyre rotation, applies to alerts, history and widgets, and is included in settings export v5 and the diagnostic report.
 - Language: System / English / Русский (Android 13+ also in the system "App language" page); the APK ships only English and Russian resources.
 - Expert options moved to a service menu, unlocked by tapping the version seven times.
-- System check (service, battery, notifications, Teyes steps) on its own screen.
+- System check (service, battery, notifications, alert window and sound, the head unit's own steps) on its own screen; Teyes steps numbered, each with its menu path.
 
 ### Alerts
 - Two alert levels: **Attention** (deviation, you can drive on — yellow) and **Fault** (do not drive — red). Fault: pressure below 65 % of the recommended, fast pressure loss (leak flag, −0.3 bar in 10 min, 0.4 bar below the other wheel of the axle), tyre at 100 °C (overheat limit + 15 °C), sensor lost, monitoring not working.
@@ -29,8 +31,8 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 - Alert windows never close by themselves: the red one only with «Got it», the yellow one only with «×»; alerts that cleared meanwhile stay as "back to normal" lines.
 - Alert notifications stay as long as the problem lasts (not swipeable; on Android 14+ a swiped one comes back silently); a fault has «Got it» in the notification and on the main screen.
 - Signals are the app's own sounds at the alarm volume, ducking music; the alert notification channel is silent (channel settings reset once).
-- Settings → Alerts → "Alert sound via": alarm, navigation or media; picking one plays the fault signal on it. Teyes defaults to media (the alarm stream may not reach the speakers there), other devices to alarm; System check shows the volume of the chosen one; settings export v7. The first signal no longer falls back to a beep while its sound is still loading.
-- Onboarding asks for "Display over other apps"; System check shows the alert window permission and the alarm volume; two test buttons in Settings → Alerts. Settings export v6 (reminder interval).
+- Settings → Alert signal → "Can't hear the signal?": pick alarm, navigation or media by ear — each plays the fault signal at once; volume and the system notification settings below. FYT head units (Teyes and others) default to media (the alarm stream may not reach the speakers there), other devices to alarm; System check shows the volume of the chosen one; settings export v7. The first signal no longer falls back to a beep while its sound is still loading.
+- Onboarding asks for "Display over other apps"; System check shows the alert window permission and the alarm volume; two test buttons in Settings → Alert signal ("Danger" and "Attention"). The reminder interval is chosen in a list ("in 5 minutes"); settings export v6.
 - One notification per wheel for real alerts only (low / high pressure, signal lost); each alert type rings once per episode, swiping keeps it hidden, "Mute 30 min" survives restarts; only live data rings.
 - Debounced alerts: hysteresis on clear, leak flag held 15 s, battery warning latched 10 min.
 - Alerts sound on the alarm stream (new "TPMS Alerts" channel; earlier custom channel settings are reset), category alarm; "Full-screen warning" now works: a ringing alert opens the app over the screen (needs "Display over other apps").
@@ -40,7 +42,7 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 - New: "Tyre pressure monitoring is not working" with sound when known wheels get no live data for 2 min with the screen on.
 - New: signal lost for an HID sensor silent 10 min while the others transmit, and for an AA55 sensor whose value stays frozen 45 min while the others change; low pressure when a wheel is 0.4 bar below the other wheel of its axle.
 - HID readings confirm within 3 min with a small tolerance, so a falling pressure is no longer held back.
-- Settings → Alerts → "Test alert"; System check verifies the alert channel sound. Widgets show the clock time of the data instead of "N min ago".
+- System check verifies the alert channel sound. Widgets show the clock time of the data instead of "N min ago".
 
 ### USB and background work
 - FYT head units of any brand (Joying, Mekede, FunRover, Ekiy, Isudar, NaviFly, ...) are recognised as FYT and no longer taken for a Teyes: they get the auto-start-after-sleep steps and the head unit checklist, without FrontApp for Teyes (which only works with the Teyes launcher); the alert sound defaults to the media stream on all of them.
@@ -54,6 +56,11 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 - Wheel placement by receiver label or HID id with per-wheel mapping; AA55 empty slots; stale-data indication per wheel and per connection.
 - Android 15: the monitoring service runs as a connected-device service, so it is no longer stopped after 6 hours a day.
 - Sensor history in the database is kept for 30 days instead of growing without limit.
+
+### Project
+- Contributing guide, code of conduct, security policy and accessibility statement; issue forms for bugs, head unit reports, feature requests and accessibility barriers; a pull request template.
+- README in English and Russian with live-looking screenshots.
+- The AA55 parser fuzz harness lives in `tools/aa55_fuzz`.
 
 ## [1.1.4a2] and earlier
 
