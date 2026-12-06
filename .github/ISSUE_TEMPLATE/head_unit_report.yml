@@ -7,7 +7,15 @@ body:
       value: |
         Most head unit platforms were never tested on real hardware, so a report from your car helps everyone with the same unit.
         The diagnostic report has a line that starts with `Head unit:` — that line matters most.
-        Settings → tap the version seven times → Service menu → turn on *Debug tools* → *Open debug console* → *Export full report*.
+
+        **Please record the event log before you report** — without it the report has no events:
+        1. Settings → tap **Version** seven times → **Service menu** → turn on **Record event log** (and **Debug tools**).
+        2. Use the head unit as usual: switch the ignition off, wait, switch it on.
+        3. Without closing the app: **Service menu → Open debug console → Share full** (or **Export full report**) and attach the file here.
+
+        The log keeps the last 500 events and only while the app runs — export it before the app is closed or the head unit sleeps. It holds device, dongle and sensor data, no personal data; look it over before posting.
+
+        If the head unit's firmware closed the app in sleep, the events before the sleep are gone — export right after waking anyway: the report still shows that the service was killed in sleep.
   - type: input
     id: unit
     attributes:
@@ -47,5 +55,6 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: Full diagnostic report (optional)
+      label: Full diagnostic report
+      description: Attach the exported file (drag it here), or paste it.
       render: text

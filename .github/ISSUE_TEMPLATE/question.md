@@ -12,3 +12,8 @@ labels: [question]
 **Device**
 
 <!-- Head unit or phone, Android version, app version (Settings → About). -->
+
+**Diagnostic report (if it is about how the app behaves)**
+
+<!-- Settings → tap Version seven times → Service menu → turn on "Record event log", repeat what you are asking about,
+     then Service menu → Open debug console → Share full, and attach the file. -->

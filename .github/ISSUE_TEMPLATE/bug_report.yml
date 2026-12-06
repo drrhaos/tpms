@@ -5,8 +5,15 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. The diagnostic report answers most questions at once:
-        Settings → tap the version seven times → Service menu → turn on *Debug tools* → *Open debug console* → *Export full report*.
+        Thanks for reporting.
+
+        **Please record the event log before you report** — without it the report has no events:
+        1. Settings → tap **Version** seven times → **Service menu** → turn on **Record event log** (and **Debug tools**).
+        2. Make the problem happen again.
+        3. Without closing the app: **Service menu → Open debug console → Share full** (or **Export full report**) and attach the file here.
+
+        The log keeps the last 500 events and only while the app runs — export it before the app is closed or the head unit sleeps. It holds device, dongle and sensor data, no personal data; look it over before posting.
+
         Security problems go through the [security policy](https://github.com/drrhaos/tpms/security/policy), not here.
   - type: textarea
     id: what
@@ -40,9 +47,19 @@ body:
     attributes:
       label: TPMS dongle
       description: Model or VID:PID (it is in the diagnostic report).
+  - type: dropdown
+    id: log-on
+    attributes:
+      label: Was "Record event log" on when the problem happened?
+      options:
+        - "Yes, and the report is attached"
+        - "No, the problem cannot be repeated"
+        - "No"
+    validations:
+      required: true
   - type: textarea
     id: report
     attributes:
       label: Diagnostic report
-      description: Paste the exported report or attach it as a file.
+      description: Attach the exported file (drag it here), or paste it.
       render: text

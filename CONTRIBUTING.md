@@ -4,7 +4,7 @@ Thanks for helping. TPMS Monitor watches tyre pressure while you drive, so the b
 
 ## Ways to help
 
-- **Report a bug** — use the *Bug report* issue form and attach the diagnostic report: Settings → tap the version seven times → Service menu → turn on *Debug tools* → *Open debug console* → *Export full report*.
+- **Report a bug** — use the *Bug report* issue form and attach the diagnostic report with the event log: Settings → tap **Version** seven times → **Service menu** → turn on **Record event log** (and **Debug tools**), make the problem happen again, then **Open debug console** → **Share full**. The log keeps the last 500 events in memory only, so export it before the app is closed or the head unit sleeps.
 - **Report a head unit** — the app recognises head unit platforms (FYT/Teyes, Topway, MediaTek, Qualcomm HCT, Microntek MTCD, Allwinner, ATOTO, DUDU) from what the device reports about itself. Most of them were never tested on real hardware. The *Head unit report* issue form asks for the diagnostic report's `Head unit:` line and whether monitoring survives the head unit's sleep — the most useful thing you can send.
 - **Suggest a feature** — use the *Feature request* form; describe the situation in the car, not only the solution.
 - **Send a pull request** — see below. For anything larger than a small fix, open an issue first so we agree on the approach.
