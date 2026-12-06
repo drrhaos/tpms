@@ -18,7 +18,13 @@ release.keystore
 # IDE (local editor settings)
 .vscode/
 
+# Kotlin compiler caches
+.kotlin/
+
 # Cursor / AI agent (local dev context, not for the repo)
+.claude/
+.kilo/
+.kilocode/
 AGENTS.md
 AGENT.md
 PLAN.md

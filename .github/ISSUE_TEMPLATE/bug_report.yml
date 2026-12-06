@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work as it should — a missed or false alert, a lost dongle, a wrong reading.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The diagnostic report answers most questions at once:
+        Settings → tap the version seven times → Service menu → turn on *Debug tools* → *Open debug console* → *Export full report*.
+        Security problems go through the [security policy](https://github.com/drrhaos/tpms/security/policy), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: Steps, or the situation in the car (after sleep, after a cold start, while driving, ...).
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings → About.
+      placeholder: "1.1.6"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Head unit or phone, Android version
+      placeholder: "Teyes CC3, Android 10"
+    validations:
+      required: true
+  - type: input
+    id: dongle
+    attributes:
+      label: TPMS dongle
+      description: Model or VID:PID (it is in the diagnostic report).
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report
+      description: Paste the exported report or attach it as a file.
+      render: text

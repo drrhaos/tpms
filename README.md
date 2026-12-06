@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-Android app for continuous tire pressure monitoring via generic USB TPMS dongles. Runs as a foreground service, supports home-screen widgets, and includes optional integration for [Teyes](https://teyes.cc/) car head units (CC3 and similar).
+Android app for continuous tire pressure monitoring via generic USB TPMS dongles. Runs as a foreground service, supports home-screen widgets, and knows the quirks of common car head units — [Teyes](https://teyes.cc/) and other FYT units, Topway, MediaTek, Qualcomm HCT, Microntek, Allwinner, ATOTO, DUDU.
 
 ![TPMS Monitor dashboard](screenshot/main_screen_en.png)
 
@@ -16,11 +16,11 @@ Android app for continuous tire pressure monitoring via generic USB TPMS dongles
 - **Recommended pressure** — set one target pressure (or accept the current pressures as the norm); low / high limits follow it (80 % / 135 %)
 - **Alerts** — low/high pressure, high temperature, low sensor battery, signal lost
 - **Sensors** — swap the sensors of two wheels with one tap after a tyre rotation, or pick a sensor per wheel by its live pressure; per-sensor calibration offset (±1 bar) against a reference gauge
-- **Widgets** — the same car scene as a home-screen widget, plus a compact widget (when the launcher supports pinning)
+- **Widgets** — the same car scene as a home-screen widget, a one-row strip, a narrow column for launcher side panels and portrait screens, and a 1×1 status tile; a floating mini panel over other apps for launchers that host no widgets (AGAMA), placed in the corner you choose
 - **Languages** — English and Russian, switchable in Settings (system default otherwise)
 - **History** — local Room database for sensor readings
 - **Diagnostics** — export logs and settings for troubleshooting
-- **Teyes integration** — extended onboarding, FrontApp launcher widgets, wake escalation, and USB sleep recovery
+- **Head units** — recognises the platform (FYT/Teyes, Topway, MediaTek, Qualcomm HCT, Microntek MTCD, Allwinner, ATOTO, DUDU) and shows its own numbered setup steps so monitoring survives the head unit's sleep; on Teyes, FrontApp launcher widgets; wake handling and USB sleep recovery everywhere
 
 ## Requirements
 
@@ -134,6 +134,10 @@ adb logcat -s TPMS_HID TPMS_RAW TPMS_WIDGET BootReceiver
 ### Teyes emulator profile
 
 See [tools/README.md](tools/README.md) for an AVD profile that approximates a Teyes CC3 head unit.
+
+## Contributing
+
+Bug reports, head unit reports and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md); report security problems as described in [SECURITY.md](SECURITY.md). Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ## License
 

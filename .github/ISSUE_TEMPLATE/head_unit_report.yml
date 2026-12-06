@@ -1,0 +1,51 @@
+name: Head unit report
+description: Tell us how TPMS Monitor works on your head unit — recognised platform, sleep, widgets.
+labels: [head unit]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Most head unit platforms were never tested on real hardware, so a report from your car helps everyone with the same unit.
+        The diagnostic report has a line that starts with `Head unit:` — that line matters most.
+        Settings → tap the version seven times → Service menu → turn on *Debug tools* → *Open debug console* → *Export full report*.
+  - type: input
+    id: unit
+    attributes:
+      label: Head unit
+      description: Brand and model as sold.
+      placeholder: "Joying 10.1\" UIS7862"
+    validations:
+      required: true
+  - type: textarea
+    id: headunit-line
+    attributes:
+      label: The "Head unit:" line from the diagnostic report
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: sleep
+    attributes:
+      label: Does monitoring come back by itself after the head unit slept (ignition off for an hour or more)?
+      options:
+        - "Yes, every time"
+        - "Sometimes"
+        - "No, I have to open the app"
+        - "Not tested yet"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Setup steps
+      description: Did the steps in Settings → System check match your head unit's menus? Which menu names were different?
+  - type: textarea
+    id: widgets
+    attributes:
+      label: Launcher and widgets
+      description: Which launcher you use, and whether the TPMS widgets or the mini panel show up.
+  - type: textarea
+    id: report
+    attributes:
+      label: Full diagnostic report (optional)
+      render: text
