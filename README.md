@@ -8,6 +8,14 @@ Android app for continuous tire pressure monitoring via generic USB TPMS dongles
 
 [![CI](https://github.com/drrhaos/tpms/actions/workflows/ci.yml/badge.svg)](https://github.com/drrhaos/tpms/actions/workflows/ci.yml)
 
+## Alerts
+
+Two levels, so it is clear at once whether you can drive on. *Attention* (a deviation — drive on, check the tyre soon): a yellow banner at the top and a short signal. *Danger* (stop safely): a red window over any app with a signal repeated until you tap «Got it». Examples below are from the Russian interface.
+
+| Attention — low pressure | Danger — fast pressure loss |
+|---|---|
+| ![Yellow attention banner over the main screen](screenshot/alert_attention.png) | ![Red danger window over the main screen](screenshot/alert_danger.png) |
+
 ## Features
 
 - **Vehicle status screen** — an x-ray car on the road, each tyre tinted by its state (green / amber / red / grey) with pressure and temperature beside it; alert banner with advice; dark, light or automatic appearance
