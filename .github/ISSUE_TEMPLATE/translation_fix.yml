@@ -1,0 +1,50 @@
+name: Translation fix
+description: A wrong, unclear or missing translation.
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Translations other than English and Russian were machine-assisted, so a native speaker's eye helps every driver who uses your language — alert texts above all.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Ukrainian
+        - German
+        - French
+        - Spanish
+        - Portuguese (Brazil)
+        - Italian
+        - Polish
+        - Turkish
+        - Arabic
+        - Vietnamese
+        - Indonesian
+        - Chinese (Simplified)
+        - Russian
+        - English
+        - Other / new language
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the app
+      placeholder: "Settings → Alert signal, or the red alert window"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Text now
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: Better text
+      description: Keep %1$s, %d and similar placeholders where they are. For head unit menus, use the names your head unit shows.
+    validations:
+      required: true

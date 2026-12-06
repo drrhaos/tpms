@@ -25,7 +25,7 @@ Two levels, so it is clear at once whether you can drive on. *Attention* (a devi
 - **Alerts** — low/high pressure, high temperature, low sensor battery, signal lost
 - **Sensors** — swap the sensors of two wheels with one tap after a tyre rotation, or pick a sensor per wheel by its live pressure; per-sensor calibration offset (±1 bar) against a reference gauge
 - **Widgets** — the same car scene as a home-screen widget, a one-row strip, a narrow column for launcher side panels and portrait screens, and a 1×1 status tile; a floating mini panel over other apps for launchers that host no widgets (AGAMA), placed in the corner you choose
-- **Languages** — English and Russian, switchable in Settings (system default otherwise)
+- **Languages** — English, Russian, Ukrainian, German, French, Spanish, Portuguese (Brazil), Italian, Polish, Turkish, Arabic, Vietnamese, Indonesian and Simplified Chinese; the system language by default or chosen in Settings. Translations other than English and Russian were machine-assisted and not yet checked by native speakers — corrections are welcome (*Translation fix* issue form)
 - **History** — local Room database for sensor readings
 - **Diagnostics** — export logs and settings for troubleshooting
 - **Head units** — recognises the platform (FYT/Teyes, Topway, MediaTek, Qualcomm HCT, Microntek MTCD, Allwinner, ATOTO, DUDU) and shows its own numbered setup steps so monitoring survives the head unit's sleep; on Teyes, FrontApp launcher widgets; wake handling and USB sleep recovery everywhere

@@ -39,6 +39,14 @@ adb logcat -s TPMS_HID TPMS_RAW TPMS_WIDGET BootReceiver AlertSound
 - **Both languages.** Every user-facing string goes to `values/strings.xml` (English) and `values-ru/strings.xml` (Russian). Write for any driver, including older people: plain words, no jargon, menu paths spelled out.
 - **No secrets or local files.** Never commit `local.properties`, keystores, `keystore.properties`, build output or editor/agent folders; `.gitignore` covers them.
 
+## Translations
+
+The app ships in English (`values/`) and Russian, Ukrainian, German, French, Spanish, Portuguese (Brazil), Italian, Polish, Turkish, Arabic, Vietnamese, Indonesian (`values-in/`) and Simplified Chinese (`values-zh-rCN/`). Only English and Russian were written by people who speak them; the rest were machine-assisted and need a native speaker's eye — above all the alert texts (`alert_*`, `notification_alert_*`), which a driver must understand at a glance.
+
+- **Fix a translation** — use the *Translation fix* issue form, or edit `app/src/main/res/values-<language>/strings.xml` directly and send a pull request. Keep placeholders (`%1$s`, `%d`) exactly as in English; use the menu names the head unit shows in that language.
+- **Add a language** — copy `values/strings.xml` to `values-<language>/`, translate it, and add the language to `res/xml/locales_config.xml`, `resourceConfigurations` in `app/build.gradle.kts` and `AppLanguage` (with its own name). Lint fails the build on any missing string.
+- **Right-to-left** — in Arabic the layout mirrors, except where a position means a wheel (the main screen, the wheel swap picture, the strip widget, notifications and the mini panel), which stay left-to-right.
+
 ## Commits and pull requests
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `feat(widgets): ...`, `fix(usb): ...`, `docs(readme): ...`, `chore: ...`. The subject says what changes for the user or the code; the body says why.
