@@ -82,4 +82,36 @@ class HeadUnitStepsTest {
             HeadUnitStep.entries.filter { it.fytFlag }.map { it.key }.toSet()
         )
     }
+
+    @Test
+    fun duduOnFyt_putsItsOwnStepsFirst_andAsksForThemInOnboarding() {
+        val profile = HeadUnitProfile(HeadUnitPlatform.FYT, isTeyes = false, hasDuduLauncher = true)
+        val steps = HeadUnitSteps.forProfile(profile)
+        assertEquals(listOf(HeadUnitStep.DUDU_AUTOSTART, HeadUnitStep.DUDU_KEEP_IN_MEMORY), steps.take(2))
+        assertEquals(
+            listOf(
+                HeadUnitStep.DUDU_AUTOSTART,
+                HeadUnitStep.DUDU_KEEP_IN_MEMORY,
+                HeadUnitStep.FYT_AUTO_START,
+                HeadUnitStep.FYT_AUTO_RUN_AWAKE
+            ),
+            HeadUnitSteps.forOnboarding(profile)
+        )
+        assertFalse(profile.isPlainFyt)
+    }
+
+    @Test
+    fun atotoOnQualcomm_addsShutdownAndAutostartBeforeThePlatform() {
+        val profile = HeadUnitProfile(HeadUnitPlatform.HCT, isTeyes = false, isAtoto = true)
+        val steps = HeadUnitSteps.forProfile(profile)
+        assertEquals(listOf(HeadUnitStep.ATOTO_SHUTDOWN, HeadUnitStep.ATOTO_NAV_AUTOSTART), steps.take(2))
+        assertEquals(HeadUnitStep.USB_DEFAULT, steps.last())
+    }
+
+    @Test
+    fun atotoOnUnknownPlatform_stillHasSteps() {
+        val profile = HeadUnitProfile(HeadUnitPlatform.OTHER, isTeyes = false, isAtoto = true)
+        assertTrue(profile.hasHeadUnitSteps)
+        assertEquals(listOf(HeadUnitStep.ATOTO_SHUTDOWN, HeadUnitStep.ATOTO_NAV_AUTOSTART), HeadUnitSteps.forProfile(profile))
+    }
 }

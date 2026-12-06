@@ -84,6 +84,16 @@ fun SystemCheckScreen(
                 ok = setupStatus.alertWindowAllowed,
                 onClick = viewModel::openOverlaySettings
             )
+            // The fallback of the red window: shown only when it is needed and refused (Android 14+).
+            if (!setupStatus.fullScreenFallbackOk) {
+                SettingsGroupDivider()
+                SettingsStatusRow(
+                    label = stringResource(R.string.settings_check_full_screen),
+                    description = stringResource(R.string.settings_check_full_screen_bad),
+                    ok = false,
+                    onClick = viewModel::openFullScreenIntentSettings
+                )
+            }
             SettingsGroupDivider()
             SettingsStatusRow(
                 label = stringResource(R.string.settings_check_alarm_volume),
@@ -114,7 +124,7 @@ fun SystemCheckScreen(
                     Text(
                         text = stringResource(
                             when {
-                                !profile.isFyt -> R.string.head_unit_killed_in_sleep
+                                !profile.isPlainFyt -> R.string.head_unit_killed_in_sleep
                                 checklist.autoRunAwake -> R.string.settings_teyes_killed_in_sleep
                                 else -> R.string.settings_teyes_killed_in_sleep_auto_run
                             }

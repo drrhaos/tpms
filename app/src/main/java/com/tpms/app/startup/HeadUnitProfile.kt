@@ -33,12 +33,20 @@ enum class HeadUnitPlatform {
 data class HeadUnitProfile(
     val platform: HeadUnitPlatform,
     val isTeyes: Boolean,
-    val hasDuraSpeed: Boolean = false
+    val hasDuraSpeed: Boolean = false,
+    /** ATOTO's own firmware layer (on FYT or Qualcomm): sleep/shutdown switch, one autostart app. */
+    val isAtoto: Boolean = false,
+    /** DUDU OS launcher (`com.dudu.autoui`, e.g. DUDU7 on FYT): its own autostart and keep-in-memory list. */
+    val hasDuduLauncher: Boolean = false
 ) {
     val isFyt: Boolean get() = platform == HeadUnitPlatform.FYT
 
+    /** FYT with nothing of a brand's own on top: its steps are numbered as on Teyes ("check step 1"). */
+    val isPlainFyt: Boolean get() = isFyt && !isAtoto && !hasDuduLauncher
+
     /** Something closes background apps: onboarding and the system check show its own steps ([HeadUnitSteps]). */
-    val hasHeadUnitSteps: Boolean get() = platform != HeadUnitPlatform.OTHER || hasDuraSpeed
+    val hasHeadUnitSteps: Boolean get() =
+        platform != HeadUnitPlatform.OTHER || hasDuraSpeed || isAtoto || hasDuduLauncher
 
     /** FrontApp for Teyes puts apps on the Teyes launcher; on other launchers it is no use. */
     val usesFrontApp: Boolean get() = isTeyes
@@ -80,10 +88,12 @@ object HeadUnitDetector {
 
     const val FYT_MS_PACKAGE = "com.syu.ms"
     const val MICRONTEK_BOOT_CONTROL = "com.microntek.bootcontrol"
+    const val DUDU_LAUNCHER = "com.dudu.autoui"
 
     /** Packages worth asking the package manager about by name (they are also declared in `<queries>`). */
     val KNOWN_PACKAGES = listOf(
-        FYT_MS_PACKAGE, "com.syu.canbus", "com.teyes.settings", "ru.fytmods.frontapp", MICRONTEK_BOOT_CONTROL
+        FYT_MS_PACKAGE, "com.syu.canbus", "com.teyes.settings", "ru.fytmods.frontapp", MICRONTEK_BOOT_CONTROL,
+        DUDU_LAUNCHER
     )
 
     const val FYT_KEEP_ALIVE_LIST = "/oem/app/pwctl_config.xml"
@@ -147,7 +157,13 @@ object HeadUnitDetector {
             else -> HeadUnitPlatform.OTHER
         }
 
-        return HeadUnitProfile(platform = platform, isTeyes = teyes, hasDuraSpeed = signals.duraSpeed)
+        return HeadUnitProfile(
+            platform = platform,
+            isTeyes = teyes,
+            hasDuraSpeed = signals.duraSpeed,
+            isAtoto = names.contains("atoto"),
+            hasDuduLauncher = signals.packages.any { it.startsWith("com.dudu.") }
+        )
     }
 
     /**
@@ -158,6 +174,8 @@ object HeadUnitDetector {
         "Head unit: platform=${profile.platform}" +
             (if (profile.isTeyes) " (Teyes)" else "") +
             (if (profile.hasDuraSpeed) " +DuraSpeed" else "") +
+            (if (profile.isAtoto) " +ATOTO" else "") +
+            (if (profile.hasDuduLauncher) " +DUDU" else "") +
             ", fytmanufacturer=${signals.fytManufacturer ?: "-"}" +
             ", board.platform=${signals.boardPlatform ?: "-"}" +
             ", files=${signals.files.sorted().joinToString().ifEmpty { "-" }}" +
@@ -166,5 +184,5 @@ object HeadUnitDetector {
 
     /** Prefixes the reader keeps from the visible installed packages. */
     val PACKAGE_PREFIXES: List<String> =
-        FYT_PACKAGE_PREFIXES + TEYES_PACKAGE_PREFIXES + listOf("ru.fytmods.", "com.microntek.")
+        FYT_PACKAGE_PREFIXES + TEYES_PACKAGE_PREFIXES + listOf("ru.fytmods.", "com.microntek.", "com.dudu.")
 }

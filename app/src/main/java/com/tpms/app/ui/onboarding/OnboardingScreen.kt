@@ -114,7 +114,7 @@ fun OnboardingScreen(
                     val done by viewModel.headUnitStepsDone.collectAsState()
                     AutoStartAfterSleepCard(
                         explanation = stringResource(
-                            if (viewModel.isFyt) R.string.onboarding_autostart_explanation
+                            if (viewModel.isPlainFyt) R.string.onboarding_autostart_explanation
                             else R.string.onboarding_autostart_explanation_generic
                         ),
                         steps = viewModel.headUnitSteps,

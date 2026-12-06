@@ -136,4 +136,20 @@ class HeadUnitDetectorTest {
         val profile = detect(HeadUnitSignals(packages = setOf("com.syu.ms"), files = setOf(HeadUnitDetector.HCT_MANAGER)))
         assertEquals(HeadUnitPlatform.FYT, profile.platform)
     }
+
+    @Test
+    fun atotoByBrand() {
+        val profile = detect(HeadUnitSignals(brand = "ATOTO", model = "S8G2"))
+        assertTrue(profile.isAtoto)
+        assertEquals(HeadUnitPlatform.OTHER, profile.platform)
+        assertTrue(profile.hasHeadUnitSteps)
+    }
+
+    @Test
+    fun duduLauncherOnFyt() {
+        val profile = detect(HeadUnitSignals(packages = setOf("com.syu.ms", "com.dudu.autoui")))
+        assertEquals(HeadUnitPlatform.FYT, profile.platform)
+        assertTrue(profile.hasDuduLauncher)
+        assertFalse(profile.isPlainFyt)
+    }
 }

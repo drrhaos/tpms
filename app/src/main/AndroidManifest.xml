@@ -32,6 +32,7 @@
         <package android:name="com.teyes.settings" />
         <package android:name="ru.fytmods.frontapp" />
         <package android:name="com.microntek.bootcontrol" />
+        <package android:name="com.dudu.autoui" />
         <package android:name="altergames.carlauncher" />
         <package android:name="com.softartstudio.carwebguru" />
         <intent>

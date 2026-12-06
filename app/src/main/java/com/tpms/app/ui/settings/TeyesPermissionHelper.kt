@@ -94,6 +94,18 @@ object TeyesPermissionHelper {
         showManualHint(context, R.string.settings_teyes_manual_overlay)
     }
 
+    /** Android 14+: the per-app "full-screen notifications" switch, else the app's notification settings. */
+    fun openFullScreenIntentSettings(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                Uri.parse("package:${context.packageName}")
+            )
+            if (tryStart(context, intent)) return
+        }
+        openNotificationSettings(context)
+    }
+
     /** Opens installed FrontApp or Play Store listing. */
     fun openFrontApp(context: Context): Boolean {
         val launch = context.packageManager.getLaunchIntentForPackage(FRONTAPP_PACKAGE)

@@ -24,6 +24,18 @@ enum class HeadUnitStep(val key: String, val fytFlag: Boolean = false) {
     /** MTCD: Microntek's BootControl app. */
     BOOT_CONTROL("boot_control"),
 
+    /** ATOTO: «Shutdown» instead of «Sleep» → a real boot after the ignition. */
+    ATOTO_SHUTDOWN("atoto_shutdown"),
+
+    /** ATOTO: the factory «auto start navigation» set to TPMS (only one app auto starts there). */
+    ATOTO_NAV_AUTOSTART("atoto_nav_autostart"),
+
+    /** DUDU OS: «auto start» with the first and the second launch allowed. */
+    DUDU_AUTOSTART("dudu_autostart"),
+
+    /** DUDU launcher: the list of apps it must not unload from memory. */
+    DUDU_KEEP_IN_MEMORY("dudu_keep_in_memory"),
+
     /** MediaTek DuraSpeed: allow the app or turn it off. */
     DURASPEED("duraspeed"),
 
@@ -74,19 +86,35 @@ object HeadUnitSteps {
             )
             HeadUnitPlatform.OTHER -> emptyList()
         }
-        return if (profile.hasDuraSpeed) platformSteps + HeadUnitStep.DURASPEED else platformSteps
+        // The brand's own layer comes first: it decides whether the app survives sleep at all.
+        val shellSteps = buildList {
+            if (profile.hasDuduLauncher) {
+                add(HeadUnitStep.DUDU_AUTOSTART)
+                add(HeadUnitStep.DUDU_KEEP_IN_MEMORY)
+            }
+            if (profile.isAtoto) {
+                add(HeadUnitStep.ATOTO_SHUTDOWN)
+                add(HeadUnitStep.ATOTO_NAV_AUTOSTART)
+            }
+        }
+        val duraSpeed = if (profile.hasDuraSpeed) listOf(HeadUnitStep.DURASPEED) else emptyList()
+        return shellSteps + platformSteps + duraSpeed
     }
 
     /**
-     * The steps shown in onboarding: on FYT the two auto start options (which one keeps apps alive in
-     * sleep depends on the firmware, the rest can wait for the system check); elsewhere all of them.
+     * The steps shown in onboarding: on FYT the auto start ones (the two FYT options — which one keeps
+     * apps alive in sleep depends on the firmware — and a brand layer's own); the battery, lock and boot
+     * steps wait for the system check. Elsewhere all of them.
      */
     fun forOnboarding(profile: HeadUnitProfile): List<HeadUnitStep> =
         if (profile.isFyt) {
-            listOf(HeadUnitStep.FYT_AUTO_START, HeadUnitStep.FYT_AUTO_RUN_AWAKE)
+            forProfile(profile).filter { it !in FYT_LATER }
         } else {
             forProfile(profile)
         }
+
+    /** FYT steps left for the system check: onboarding asks only for the auto start ones. */
+    private val FYT_LATER = setOf(HeadUnitStep.FYT_BATTERY, HeadUnitStep.FYT_LOCK, HeadUnitStep.FYT_BOOT)
 
     fun isComplete(profile: HeadUnitProfile, done: Set<String>): Boolean =
         forProfile(profile).all { it.key in done }

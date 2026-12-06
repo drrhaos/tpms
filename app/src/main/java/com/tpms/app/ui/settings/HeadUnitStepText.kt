@@ -21,6 +21,10 @@ internal fun HeadUnitStep.titleRes(): Int = when (this) {
     HeadUnitStep.DURASPEED -> R.string.head_unit_step_duraspeed
     HeadUnitStep.LAUNCHER_AUTOSTART -> R.string.head_unit_step_launcher_autostart
     HeadUnitStep.USB_DEFAULT -> R.string.head_unit_step_usb_default
+    HeadUnitStep.ATOTO_SHUTDOWN -> R.string.head_unit_step_atoto_shutdown
+    HeadUnitStep.ATOTO_NAV_AUTOSTART -> R.string.head_unit_step_atoto_nav_autostart
+    HeadUnitStep.DUDU_AUTOSTART -> R.string.head_unit_step_dudu_autostart
+    HeadUnitStep.DUDU_KEEP_IN_MEMORY -> R.string.head_unit_step_dudu_keep_in_memory
 }
 
 @StringRes
@@ -37,12 +41,18 @@ internal fun HeadUnitStep.hintRes(): Int = when (this) {
     HeadUnitStep.DURASPEED -> R.string.head_unit_step_duraspeed_hint
     HeadUnitStep.LAUNCHER_AUTOSTART -> R.string.head_unit_step_launcher_autostart_hint
     HeadUnitStep.USB_DEFAULT -> R.string.head_unit_step_usb_default_hint
+    HeadUnitStep.ATOTO_SHUTDOWN -> R.string.head_unit_step_atoto_shutdown_hint
+    HeadUnitStep.ATOTO_NAV_AUTOSTART -> R.string.head_unit_step_atoto_nav_autostart_hint
+    HeadUnitStep.DUDU_AUTOSTART -> R.string.head_unit_step_dudu_autostart_hint
+    HeadUnitStep.DUDU_KEEP_IN_MEMORY -> R.string.head_unit_step_dudu_keep_in_memory_hint
 }
 
 /** Section title of the head unit's steps in the system check. */
 @StringRes
 internal fun HeadUnitProfile.stepsTitleRes(): Int = when {
     isTeyes -> R.string.settings_teyes_permissions
+    hasDuduLauncher -> R.string.head_unit_title_dudu
+    isAtoto -> R.string.head_unit_title_atoto
     else -> when (platform) {
         HeadUnitPlatform.FYT -> R.string.settings_fyt_head_unit
         HeadUnitPlatform.MEDIATEK -> R.string.head_unit_title_mediatek

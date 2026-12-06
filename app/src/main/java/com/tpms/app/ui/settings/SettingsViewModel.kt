@@ -317,6 +317,8 @@ class SettingsViewModel @Inject constructor(
 
     fun openOverlaySettings() = TeyesPermissionHelper.openOverlaySettings(context)
 
+    fun openFullScreenIntentSettings() = TeyesPermissionHelper.openFullScreenIntentSettings(context)
+
     fun openSoundSettings() {
         runCatching {
             context.startActivity(

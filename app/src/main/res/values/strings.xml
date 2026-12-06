@@ -361,4 +361,16 @@
     <string name="widget_tile_ok">Normal</string>
     <string name="widget_hint_agama">AGAMA does not show other apps\' widgets. Turn on “Mini panel over other apps” in Settings → Display, and put TPMS on one of AGAMA\'s buttons.</string>
     <string name="widget_hint_carwebguru">CarWebGuru: open the desktop editor, add an Android widget and pick TPMS Monitor.</string>
+    <string name="settings_check_full_screen">Full-screen alert</string>
+    <string name="settings_check_full_screen_bad">Not allowed, and there is no window over other apps — a fault comes only as a notification. Allow full-screen notifications</string>
+    <string name="head_unit_title_atoto">ATOTO head unit</string>
+    <string name="head_unit_title_dudu">DUDU head unit</string>
+    <string name="head_unit_step_atoto_shutdown">Choose “Shutdown” instead of “Sleep”</string>
+    <string name="head_unit_step_atoto_shutdown_hint">Settings → General → what happens when the ignition is off: “Shutdown”. The head unit then boots afresh and starts TPMS Monitor by itself. It takes a little longer to start, but monitoring is not lost.</string>
+    <string name="head_unit_step_atoto_nav_autostart">Or make TPMS the auto start app</string>
+    <string name="head_unit_step_atoto_nav_autostart_hint">If you keep “Sleep”: in the ATOTO settings, set “Auto start navigation” to TPMS Monitor instead of a navigator. ATOTO auto starts only one app — you will then open the navigator yourself.</string>
+    <string name="head_unit_step_dudu_autostart">Turn on TPMS auto start in DUDU</string>
+    <string name="head_unit_step_dudu_autostart_hint">DUDU settings → App auto start → TPMS Monitor: allow both the first and the second launch.</string>
+    <string name="head_unit_step_dudu_keep_in_memory">Keep TPMS in memory</string>
+    <string name="head_unit_step_dudu_keep_in_memory_hint">In the DUDU launcher settings, add TPMS Monitor to the list of apps it must not unload from memory.</string>
 </resources>

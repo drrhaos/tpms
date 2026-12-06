@@ -51,8 +51,11 @@ class OnboardingViewModel @Inject constructor(
     /** A Teyes: its own wording, and the FrontApp step at the end. */
     val isTeyes: Boolean = profile.isTeyes
 
-    /** On FYT its own explanation and the hint about the remaining steps; elsewhere the generic ones. */
+    /** On FYT the hint about the steps left for the system check (battery, lock, boot). */
     val isFyt: Boolean = profile.isFyt
+
+    /** Plain FYT: the explanation about its two auto start options; with a brand layer, the generic one. */
+    val isPlainFyt: Boolean = profile.isPlainFyt
 
     /** The head unit steps asked for in onboarding ([HeadUnitSteps.forOnboarding]). */
     val headUnitSteps: List<HeadUnitStep> = HeadUnitSteps.forOnboarding(profile)

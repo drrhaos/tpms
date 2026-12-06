@@ -365,4 +365,16 @@
     <string name="widget_tile_ok">Норма</string>
     <string name="widget_hint_agama">AGAMA не показывает виджеты других приложений. Включите «Мини-панель поверх приложений» в Настройки → Экран, а TPMS добавьте на одну из кнопок AGAMA.</string>
     <string name="widget_hint_carwebguru">CarWebGuru: откройте редактирование стола, добавьте виджет Android и выберите TPMS Monitor.</string>
+    <string name="settings_check_full_screen">Тревога на весь экран</string>
+    <string name="settings_check_full_screen_bad">Запрещена, а окна поверх других нет — неисправность придёт только уведомлением. Разрешите полноэкранные уведомления</string>
+    <string name="head_unit_title_atoto">Магнитола ATOTO</string>
+    <string name="head_unit_title_dudu">Магнитола DUDU</string>
+    <string name="head_unit_step_atoto_shutdown">Выберите «Выключение» вместо «Сна»</string>
+    <string name="head_unit_step_atoto_shutdown_hint">Настройки → Общие → режим при выключении зажигания: «Shutdown / Выключение». Магнитола будет загружаться заново и сама запускать TPMS Monitor. Включается чуть дольше, зато мониторинг не теряется.</string>
+    <string name="head_unit_step_atoto_nav_autostart">Или сделайте TPMS приложением автозапуска</string>
+    <string name="head_unit_step_atoto_nav_autostart_hint">Если оставляете «Сон»: в настройках ATOTO «Автозапуск навигации» выберите TPMS Monitor вместо навигатора. Автозапуск у ATOTO только для одного приложения — навигатор тогда придётся открывать самому.</string>
+    <string name="head_unit_step_dudu_autostart">Включите автозапуск TPMS в DUDU</string>
+    <string name="head_unit_step_dudu_autostart_hint">Настройки DUDU → Автозапуск приложений → TPMS Monitor: разрешите и первичный, и вторичный запуск.</string>
+    <string name="head_unit_step_dudu_keep_in_memory">Не выгружать TPMS из памяти</string>
+    <string name="head_unit_step_dudu_keep_in_memory_hint">В настройках лаунчера DUDU добавьте TPMS Monitor в список приложений, которые не надо выгружать из памяти.</string>
 </resources>

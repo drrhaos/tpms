@@ -28,18 +28,27 @@ data class SetupStatus(
     val alertChannelLoud: Boolean,
     /** "Display over other apps": the red alert window can be drawn (wayfinder alerts 03). */
     val alertWindowAllowed: Boolean = true,
+    /**
+     * Android 14+ lets the app show a full-screen alert: the fallback when the red window cannot be
+     * drawn. Store installs have it revoked by default.
+     */
+    val fullScreenAllowed: Boolean = true,
     /** The stream that carries the alert signal ([alertSoundRoute]) is not at zero (wayfinder alerts 04). */
     val alarmVolumeOn: Boolean = true,
     val alertSoundRoute: AlertSoundRoute = AlertSoundRoute.ALARM,
     val serviceRunning: Boolean,
     val widgetActive: Boolean
 ) {
+    /** Only matters while the red window cannot be drawn: then the full-screen alert is the fallback. */
+    val fullScreenFallbackOk: Boolean = alertWindowAllowed || fullScreenAllowed
+
     val needsAttention: Boolean =
         !serviceRunning ||
             !batteryUnrestricted ||
             !notificationsEnabled ||
             !alertChannelLoud ||
             !alertWindowAllowed ||
+            !fullScreenFallbackOk ||
             !alarmVolumeOn ||
             (headUnitSteps && !checklistComplete)
 
@@ -64,11 +73,18 @@ class SetupStatusProvider @Inject constructor(
             notificationsEnabled = areNotificationsEnabled(context),
             alertChannelLoud = NotificationHelper.isAlertChannelLoud(context),
             alertWindowAllowed = android.provider.Settings.canDrawOverlays(context),
+            fullScreenAllowed = canUseFullScreenIntent(context),
             alarmVolumeOn = isAlertVolumeOn(context, route),
             alertSoundRoute = route,
             serviceRunning = ServiceRunningChecker.isRunning(context, TpmsMonitorService::class.java),
             widgetActive = TpmsWidgetUpdater.hasAnyActiveWidget(context)
         )
+    }
+
+    fun canUseFullScreenIntent(context: Context): Boolean {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return true
+        val manager = context.getSystemService(android.app.NotificationManager::class.java) ?: return true
+        return manager.canUseFullScreenIntent()
     }
 
     fun isAlertVolumeOn(context: Context, route: AlertSoundRoute): Boolean {
