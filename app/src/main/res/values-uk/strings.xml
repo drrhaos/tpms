@@ -368,4 +368,5 @@
     <string name="head_unit_title_topway">Магнітола Topway</string>
     <string name="head_unit_step_topway_no_sleep">Виберіть режим «Без сну»</string>
     <string name="head_unit_step_topway_no_sleep_hint">Налаштування → Загальні (General) → Сон (Sleep) → «Без сну» (No sleep). Тоді після ввімкнення запалювання магнітола завантажується заново й сама запускає TPMS Monitor. Вмикається трохи довше, зате моніторинг не губиться.</string>
+    <string name="onboarding_step_language">Виберіть мову застосунку. Її можна змінити пізніше в налаштуваннях.</string>
 </resources>

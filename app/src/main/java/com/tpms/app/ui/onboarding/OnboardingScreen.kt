@@ -26,13 +26,16 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.tpms.app.R
+import com.tpms.app.data.settings.AppLanguage
 import com.tpms.app.startup.HeadUnitStep
+import com.tpms.app.ui.settings.SettingsRadioRow
 import com.tpms.app.ui.settings.hintRes
 import com.tpms.app.ui.settings.titleRes
 
@@ -67,6 +70,7 @@ fun OnboardingScreen(
             )
             Text(
                 text = when (step) {
+                    OnboardingSteps.LANGUAGE -> stringResource(R.string.onboarding_step_language)
                     OnboardingSteps.USB -> stringResource(R.string.onboarding_step_usb)
                     OnboardingSteps.PERMISSIONS -> stringResource(R.string.onboarding_step_notifications)
                     OnboardingSteps.TEYES_PERMISSIONS -> stringResource(
@@ -78,6 +82,18 @@ fun OnboardingScreen(
             )
             Spacer(modifier = Modifier.height(8.dp))
             when (step) {
+                OnboardingSteps.LANGUAGE -> {
+                    val language by viewModel.language.collectAsState()
+                    val context = LocalContext.current
+                    LanguageChoice(
+                        selected = language,
+                        onSelect = { viewModel.setLanguage(it, context) }
+                    )
+                    OnboardingPrimaryAction(
+                        label = stringResource(R.string.onboarding_next),
+                        onClick = { viewModel.nextStep() }
+                    )
+                }
                 OnboardingSteps.USB -> {
                     Text(
                         text = stringResource(R.string.onboarding_usb_default_hint),
@@ -200,6 +216,29 @@ private fun AutoStartAfterSleepCard(
                     checked = step.key in done,
                     onCheckedChange = { onStepChange(step, it) },
                     description = stringResource(step.hintRes())
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The languages as radio lines, each under its own name so it can be found whatever the screen shows;
+ * "System" first and preselected until another is picked.
+ */
+@Composable
+private fun LanguageChoice(selected: AppLanguage, onSelect: (AppLanguage) -> Unit) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(vertical = 4.dp)) {
+            AppLanguage.entries.forEach { language ->
+                SettingsRadioRow(
+                    label = if (language == AppLanguage.SYSTEM) {
+                        stringResource(R.string.settings_language_system)
+                    } else {
+                        language.nativeName
+                    },
+                    selected = language == selected,
+                    onClick = { onSelect(language) }
                 )
             }
         }

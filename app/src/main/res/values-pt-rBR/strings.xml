@@ -366,4 +366,5 @@
     <string name="head_unit_title_topway">Central Topway</string>
     <string name="head_unit_step_topway_no_sleep">Escolha “Sem suspensão”</string>
     <string name="head_unit_step_topway_no_sleep_hint">Configurações → Geral → Suspensão → “Sem suspensão” (No sleep). A central reinicia depois de ligar a ignição e abre o TPMS Monitor sozinha. Demora um pouco mais para ligar, mas o monitoramento não se perde.</string>
+    <string name="onboarding_step_language">Escolha o idioma do app. Você pode mudá-lo depois nas Configurações.</string>
 </resources>

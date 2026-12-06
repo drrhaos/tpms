@@ -366,4 +366,5 @@
     <string name="head_unit_title_topway">Autoradio Topway</string>
     <string name="head_unit_step_topway_no_sleep">Scegli «Nessuna sospensione»</string>
     <string name="head_unit_step_topway_no_sleep_hint">Impostazioni → Generali → Sospensione → «Nessuna sospensione» (No sleep). L’autoradio si riavvia dopo l’accensione del quadro e avvia TPMS Monitor da sola. Si accende un po’ più lentamente, ma il monitoraggio non va perso.</string>
+    <string name="onboarding_step_language">Scegli la lingua dell’app. Potrai cambiarla più tardi nelle Impostazioni.</string>
 </resources>

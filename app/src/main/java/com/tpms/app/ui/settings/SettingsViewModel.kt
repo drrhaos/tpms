@@ -1,15 +1,11 @@
 package com.tpms.app.ui.settings
 
-import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.ContextWrapper
-import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tpms.app.R
-import com.tpms.app.TpmsApplication
 import com.tpms.app.data.persistence.ServiceHeartbeatStore
 import com.tpms.app.data.repository.TpmsRepository
 import com.tpms.app.data.settings.AppLanguage
@@ -26,13 +22,13 @@ import com.tpms.app.domain.PressureCalibration
 import com.tpms.app.domain.PressureTarget
 import com.tpms.app.domain.WheelAssignment
 import com.tpms.app.domain.WheelLayout
+import com.tpms.app.domain.model.AlertLevel
 import com.tpms.app.domain.model.DongleProtocolMode
 import com.tpms.app.domain.model.OverlayPosition
 import com.tpms.app.domain.model.PressureUnit
 import com.tpms.app.domain.model.SettingsUiMode
 import com.tpms.app.domain.model.TireSensor
 import com.tpms.app.domain.model.WidgetThemeMode
-import com.tpms.app.domain.model.AlertLevel
 import com.tpms.app.service.AlertCoordinator
 import com.tpms.app.service.AlertSoundPlayer
 import com.tpms.app.service.FloatingOverlayController
@@ -42,11 +38,13 @@ import com.tpms.app.startup.HeadUnitStep
 import com.tpms.app.startup.HeadUnitSupport
 import com.tpms.app.startup.SetupStatus
 import com.tpms.app.startup.SetupStatusProvider
+import com.tpms.app.ui.changeAppLanguage
 import com.tpms.app.ui.wheelPositionLabel
 import com.tpms.app.ui.widget.TpmsWidgetHelper
 import com.tpms.app.ui.widget.WidgetPinResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -55,7 +53,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Shared by the settings screens (main, sensors, system check, service menu). Every change is
@@ -358,25 +355,10 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Android 13+ re-localizes the whole process and recreates the activity itself; below that
-     * the channels, the activity and (via a service wake) the widgets are refreshed here.
-     */
     fun setLanguage(language: AppLanguage, activityContext: Context) {
         if (language == _language.value) return
         _language.value = language
-        AppLocale.set(context, language)
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            (context as? TpmsApplication)?.refreshNotificationChannels()
-            activityContext.findActivity()?.recreate()
-        }
-        TpmsMonitorService.wake(context)
-    }
-
-    private tailrec fun Context.findActivity(): Activity? = when (this) {
-        is Activity -> this
-        is ContextWrapper -> baseContext.findActivity()
-        else -> null
+        changeAppLanguage(context, language, activityContext)
     }
 
     fun pinWidgetToHome(): WidgetPinResult {

@@ -372,4 +372,5 @@
     <string name="head_unit_title_topway">شاشة Topway</string>
     <string name="head_unit_step_topway_no_sleep">اختر «بلا سكون»</string>
     <string name="head_unit_step_topway_no_sleep_hint">الإعدادات ← عام ← السكون ← «بلا سكون» (No sleep). عندها تُقلع الشاشة من جديد بعد تشغيل المحرك وتشغّل TPMS Monitor بنفسها. يستغرق التشغيل وقتًا أطول قليلًا، لكن المراقبة لا تضيع.</string>
+    <string name="onboarding_step_language">اختر لغة التطبيق. يمكنك تغييرها لاحقًا من الإعدادات.</string>
 </resources>

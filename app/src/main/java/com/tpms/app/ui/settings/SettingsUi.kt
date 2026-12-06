@@ -3,6 +3,8 @@ package com.tpms.app.ui.settings
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -447,7 +449,8 @@ fun <T> SettingsChoiceRow(
             onDismissRequest = { open = false },
             title = { Text(label) },
             text = {
-                Column {
+                // Fifteen languages do not fit a head unit's short screen: the list scrolls.
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     options.forEach { option ->
                         Row(
                             modifier = Modifier

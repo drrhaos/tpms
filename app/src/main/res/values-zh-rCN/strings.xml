@@ -362,4 +362,5 @@
     <string name="head_unit_title_topway">Topway 车机</string>
     <string name="head_unit_step_topway_no_sleep">选择“不休眠”</string>
     <string name="head_unit_step_topway_no_sleep_hint">设置 → 通用 → 休眠 → “不休眠”（No sleep）。这样点火后车机会重新开机并自动启动 TPMS Monitor。开机稍慢一些，但不会丢失监测。</string>
+    <string name="onboarding_step_language">选择应用语言。之后可以在设置中更改。</string>
 </resources>

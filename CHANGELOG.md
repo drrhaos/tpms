@@ -6,7 +6,8 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 
 ### Languages
 - Twelve more languages: Ukrainian, German, French, Spanish, Portuguese (Brazil), Italian, Polish, Turkish, Arabic, Vietnamese, Indonesian and Simplified Chinese. Machine-assisted, not yet reviewed by native speakers; a *Translation fix* issue form collects corrections.
-- Settings → Display → Language is now a list, each language under its own name; Android 13+ also shows them in the system "App language" page.
+- Onboarding starts with the language: every language under its own name, the system language preselected, so «Next» keeps it.
+- Settings → Display → Language is now a scrollable list, each language under its own name; Android 13+ also shows them in the system "App language" page.
 - Arabic is laid out right to left, except where a position means a wheel (main screen, wheel swap picture, strip widget, notifications, mini panel).
 
 ## [1.1.6] — 2026-12-06

@@ -362,4 +362,5 @@
     <string name="head_unit_title_topway">Màn hình Topway</string>
     <string name="head_unit_step_topway_no_sleep">Chọn “Không ngủ”</string>
     <string name="head_unit_step_topway_no_sleep_hint">Cài đặt → Chung → Ngủ → “Không ngủ” (No sleep). Khi đó màn hình xe khởi động lại từ đầu sau khi bật máy và tự chạy TPMS Monitor. Khởi động lâu hơn một chút, nhưng không mất việc giám sát.</string>
+    <string name="onboarding_step_language">Chọn ngôn ngữ của ứng dụng. Bạn có thể đổi sau trong Cài đặt.</string>
 </resources>

@@ -364,4 +364,5 @@
     <string name="head_unit_title_topway">Topway teyp</string>
     <string name="head_unit_step_topway_no_sleep">“Uyku yok”u seçin</string>
     <string name="head_unit_step_topway_no_sleep_hint">Ayarlar → Genel → Uyku → “Uyku yok” (No sleep). Teyp kontak açılınca baştan açılır ve TPMS Monitor’ü kendisi başlatır. Açılışı biraz uzun sürer ama izleme kaybolmaz.</string>
+    <string name="onboarding_step_language">Uygulamanın dilini seçin. Daha sonra Ayarlar’dan değiştirebilirsiniz.</string>
 </resources>

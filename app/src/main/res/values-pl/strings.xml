@@ -368,4 +368,5 @@
     <string name="head_unit_title_topway">Radio Topway</string>
     <string name="head_unit_step_topway_no_sleep">Wybierz „Bez uśpienia”</string>
     <string name="head_unit_step_topway_no_sleep_hint">Ustawienia → Ogólne → Uśpienie → „Bez uśpienia” (No sleep). Radio uruchomi się od nowa po włączeniu zapłonu i samo włączy TPMS Monitor. Start trwa trochę dłużej, ale monitorowanie nie ginie.</string>
+    <string name="onboarding_step_language">Wybierz język aplikacji. Możesz go później zmienić w Ustawieniach.</string>
 </resources>

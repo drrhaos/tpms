@@ -366,4 +366,5 @@
     <string name="head_unit_title_topway">Radio Topway</string>
     <string name="head_unit_step_topway_no_sleep">Elija «Sin suspensión»</string>
     <string name="head_unit_step_topway_no_sleep_hint">Ajustes → General → Suspensión → «Sin suspensión» (No sleep). La radio arrancará de nuevo al dar el contacto y abrirá TPMS Monitor por sí sola. Tarda un poco más en encenderse, pero la supervisión no se pierde.</string>
+    <string name="onboarding_step_language">Elija el idioma de la app. Puede cambiarlo más tarde en Ajustes.</string>
 </resources>

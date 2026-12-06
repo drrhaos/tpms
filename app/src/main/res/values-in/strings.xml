@@ -362,4 +362,5 @@
     <string name="head_unit_title_topway">Head unit Topway</string>
     <string name="head_unit_step_topway_no_sleep">Pilih “Tanpa tidur”</string>
     <string name="head_unit_step_topway_no_sleep_hint">Pengaturan → Umum → Tidur → “Tanpa tidur” (No sleep). Head unit akan menyala ulang dari awal setelah kunci kontak dinyalakan dan menjalankan TPMS Monitor sendiri. Menyalanya sedikit lebih lama, tetapi pemantauan tidak hilang.</string>
+    <string name="onboarding_step_language">Pilih bahasa aplikasi. Anda bisa mengubahnya nanti di Pengaturan.</string>
 </resources>
