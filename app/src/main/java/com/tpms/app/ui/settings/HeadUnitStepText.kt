@@ -15,6 +15,7 @@ internal fun HeadUnitStep.titleRes(): Int = when (this) {
     HeadUnitStep.FYT_LOCK -> R.string.settings_teyes_lock
     HeadUnitStep.FYT_BOOT -> R.string.settings_teyes_boot
     HeadUnitStep.QUICK_BOOT_OFF -> R.string.head_unit_step_quick_boot_off
+    HeadUnitStep.TOPWAY_NO_SLEEP -> R.string.head_unit_step_topway_no_sleep
     HeadUnitStep.SLEEP_WHITELIST -> R.string.head_unit_step_sleep_whitelist
     HeadUnitStep.HCT_WHITELIST -> R.string.head_unit_step_hct_whitelist
     HeadUnitStep.BOOT_CONTROL -> R.string.head_unit_step_boot_control
@@ -35,6 +36,7 @@ internal fun HeadUnitStep.hintRes(): Int = when (this) {
     HeadUnitStep.FYT_LOCK -> R.string.settings_teyes_lock_hint
     HeadUnitStep.FYT_BOOT -> R.string.settings_teyes_boot_hint
     HeadUnitStep.QUICK_BOOT_OFF -> R.string.head_unit_step_quick_boot_off_hint
+    HeadUnitStep.TOPWAY_NO_SLEEP -> R.string.head_unit_step_topway_no_sleep_hint
     HeadUnitStep.SLEEP_WHITELIST -> R.string.head_unit_step_sleep_whitelist_hint
     HeadUnitStep.HCT_WHITELIST -> R.string.head_unit_step_hct_whitelist_hint
     HeadUnitStep.BOOT_CONTROL -> R.string.head_unit_step_boot_control_hint
@@ -56,6 +58,7 @@ internal fun HeadUnitProfile.stepsTitleRes(): Int = when {
     else -> when (platform) {
         HeadUnitPlatform.FYT -> R.string.settings_fyt_head_unit
         HeadUnitPlatform.MEDIATEK -> R.string.head_unit_title_mediatek
+        HeadUnitPlatform.TOPWAY -> R.string.head_unit_title_topway
         HeadUnitPlatform.HCT -> R.string.head_unit_title_hct
         HeadUnitPlatform.MTCD -> R.string.head_unit_title_mtcd
         HeadUnitPlatform.ALLWINNER -> R.string.head_unit_title_allwinner

@@ -20,6 +20,7 @@ object HeadUnitSignalReader {
         model = Build.MODEL.orEmpty(),
         product = Build.PRODUCT.orEmpty(),
         device = Build.DEVICE.orEmpty(),
+        display = Build.DISPLAY.orEmpty(),
         packages = packages(context.packageManager),
         fytManufacturer = systemProperty("ro.build.fytmanufacturer"),
         boardPlatform = systemProperty("ro.board.platform"),

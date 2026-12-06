@@ -380,4 +380,7 @@
     <string name="overlay_position_top_right">Top right</string>
     <string name="overlay_position_bottom_left">Bottom left</string>
     <string name="overlay_position_bottom_right">Bottom right</string>
+    <string name="head_unit_title_topway">Topway head unit</string>
+    <string name="head_unit_step_topway_no_sleep">Choose “No sleep”</string>
+    <string name="head_unit_step_topway_no_sleep_hint">Settings → General → Sleep → “No sleep”. The head unit then boots afresh after the ignition and starts TPMS Monitor by itself. It takes a little longer to start, but monitoring is not lost.</string>
 </resources>

@@ -78,7 +78,7 @@ class HeadUnitDetectorTest {
         val signals = HeadUnitSignals(packages = setOf("com.syu.ms"), fytManufacturer = "116", boardPlatform = "ums512")
         val line = HeadUnitDetector.describe(signals, detect(signals), homePackage = "com.android.launcher3")
         assertEquals(
-            "Head unit: platform=FYT, fytmanufacturer=116, board.platform=ums512, files=-, " +
+            "Head unit: platform=FYT, fytmanufacturer=116, board.platform=ums512, display=-, files=-, " +
                 "packages=com.syu.ms, home=com.android.launcher3",
             line
         )
@@ -151,5 +151,24 @@ class HeadUnitDetectorTest {
         assertEquals(HeadUnitPlatform.FYT, profile.platform)
         assertTrue(profile.hasDuduLauncher)
         assertFalse(profile.isPlainFyt)
+    }
+
+    @Test
+    fun topwayBySystemVersion() {
+        val profile = detect(HeadUnitSignals(boardPlatform = "ums512", display = "TS10.2.2_20231207.185924_THEME1"))
+        assertEquals(HeadUnitPlatform.TOPWAY, profile.platform)
+        assertTrue(profile.hasHeadUnitSteps)
+        assertFalse("not FYT: FYT menus and the media default do not apply", profile.prefersMediaStream)
+    }
+
+    @Test
+    fun topwayByUiPackage() {
+        assertEquals(HeadUnitPlatform.TOPWAY, detect(HeadUnitSignals(packages = setOf("com.ts.MainUI"))).platform)
+    }
+
+    @Test
+    fun ts10OnlyInTheModelName_isNoVerdict() {
+        // Sellers put "TS10" in model names of other units too; only the firmware's version counts.
+        assertEquals(HeadUnitPlatform.OTHER, detect(HeadUnitSignals(model = "TS10 UIS7862")).platform)
     }
 }

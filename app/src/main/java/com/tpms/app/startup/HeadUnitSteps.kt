@@ -15,6 +15,9 @@ enum class HeadUnitStep(val key: String, val fytFlag: Boolean = false) {
     /** MediaTek: Quick Boot off → a real boot after the ignition, with `BOOT_COMPLETED`. */
     QUICK_BOOT_OFF("quick_boot_off"),
 
+    /** Topway: GENERAL → SLEEP → «No sleep»: every start is a real boot with `BOOT_COMPLETED`. */
+    TOPWAY_NO_SLEEP("topway_no_sleep"),
+
     /** MediaTek: «Whitelist of programs to run after sleep», on the firmwares that have it. */
     SLEEP_WHITELIST("sleep_whitelist"),
 
@@ -68,6 +71,11 @@ object HeadUnitSteps {
             HeadUnitPlatform.MEDIATEK -> listOf(
                 HeadUnitStep.QUICK_BOOT_OFF,
                 HeadUnitStep.SLEEP_WHITELIST,
+                HeadUnitStep.USB_DEFAULT
+            )
+            HeadUnitPlatform.TOPWAY -> listOf(
+                HeadUnitStep.TOPWAY_NO_SLEEP,
+                HeadUnitStep.LAUNCHER_AUTOSTART,
                 HeadUnitStep.USB_DEFAULT
             )
             HeadUnitPlatform.HCT -> listOf(

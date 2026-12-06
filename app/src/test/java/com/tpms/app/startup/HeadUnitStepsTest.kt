@@ -34,7 +34,13 @@ class HeadUnitStepsTest {
 
     @Test
     fun otherPlatforms_endWithUsbDefault_andShowAllInOnboarding() {
-        listOf(HeadUnitPlatform.MEDIATEK, HeadUnitPlatform.HCT, HeadUnitPlatform.MTCD, HeadUnitPlatform.ALLWINNER)
+        listOf(
+            HeadUnitPlatform.MEDIATEK,
+            HeadUnitPlatform.TOPWAY,
+            HeadUnitPlatform.HCT,
+            HeadUnitPlatform.MTCD,
+            HeadUnitPlatform.ALLWINNER
+        )
             .forEach { platform ->
                 val steps = HeadUnitSteps.forProfile(profile(platform))
                 assertEquals(platform.name, HeadUnitStep.USB_DEFAULT, steps.last())

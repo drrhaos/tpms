@@ -12,6 +12,12 @@ enum class HeadUnitPlatform {
     /** MediaTek / Autochips with the Reglink firmware: force-stops third-party apps ~22 s after ACC off. */
     MEDIATEK,
 
+    /**
+     * Topway TS9/TS10/TS18 (Ownice and many AliExpress units): system version «TS10.x.x_...»; on the
+     * same Unisoc chips as FYT, but another firmware — FYT apps do not run there.
+     */
+    TOPWAY,
+
     /** Qualcomm (QCM6125, SD665) with `HCTManagerService`: newer Dasaita, ATOTO, Eonon. */
     HCT,
 
@@ -69,6 +75,8 @@ data class HeadUnitSignals(
     val model: String = "",
     val product: String = "",
     val device: String = "",
+    /** `Build.DISPLAY` (`ro.build.display.id`): Topway writes «TS10.2.2_20231207...» there. */
+    val display: String = "",
     /** Installed packages among the ones the detector asks about (or visible with their prefixes). */
     val packages: Set<String> = emptySet(),
     /** `ro.build.fytmanufacturer`: set by every FYT firmware (1 = universal, 116 = Mekede, ...). */
@@ -127,6 +135,10 @@ object HeadUnitDetector {
 
     private val ALLWINNER_HINTS = listOf("allwinner", "sun8iw", "sun50iw")
 
+    /** Topway system versions («TS10.2.2_...») and its UI package (`com.ts.MainUI`, case varies). */
+    private val TOPWAY_DISPLAY = Regex("^ts(9|10|18)[._]", RegexOption.IGNORE_CASE)
+    private const val TOPWAY_UI_PACKAGE = "com.ts.mainui"
+
     fun detect(signals: HeadUnitSignals): HeadUnitProfile {
         val names = listOf(signals.manufacturer, signals.brand, signals.model, signals.product, signals.device)
             .joinToString(" ")
@@ -145,8 +157,11 @@ object HeadUnitDetector {
             FYT_NAME_HINTS.any { names.contains(it) }
 
         val hctService = HCT_MANAGER in signals.files
+        val topway = TOPWAY_DISPLAY.containsMatchIn(signals.display.trim()) ||
+            signals.packages.any { it.lowercase().startsWith(TOPWAY_UI_PACKAGE) }
         val platform = when {
             fyt -> HeadUnitPlatform.FYT
+            topway -> HeadUnitPlatform.TOPWAY
             hctService && QUALCOMM_BOARDS.any { board.startsWith(it) } -> HeadUnitPlatform.HCT
             MTC_MANAGER in signals.files || hctService || MICRONTEK_BOOT_CONTROL in signals.packages ->
                 HeadUnitPlatform.MTCD
@@ -178,11 +193,12 @@ object HeadUnitDetector {
             (if (profile.hasDuduLauncher) " +DUDU" else "") +
             ", fytmanufacturer=${signals.fytManufacturer ?: "-"}" +
             ", board.platform=${signals.boardPlatform ?: "-"}" +
+            ", display=${signals.display.ifBlank { "-" }}" +
             ", files=${signals.files.sorted().joinToString().ifEmpty { "-" }}" +
             ", packages=${signals.packages.sorted().joinToString().ifEmpty { "-" }}" +
             ", home=${homePackage ?: "-"}"
 
     /** Prefixes the reader keeps from the visible installed packages. */
     val PACKAGE_PREFIXES: List<String> =
-        FYT_PACKAGE_PREFIXES + TEYES_PACKAGE_PREFIXES + listOf("ru.fytmods.", "com.microntek.", "com.dudu.")
+        FYT_PACKAGE_PREFIXES + TEYES_PACKAGE_PREFIXES + listOf("ru.fytmods.", "com.microntek.", "com.dudu.", "com.ts.")
 }
