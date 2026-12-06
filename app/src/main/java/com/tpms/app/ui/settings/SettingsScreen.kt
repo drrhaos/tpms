@@ -198,7 +198,8 @@ fun SettingsScreen(
                 onSelect = viewModel::setThemeMode
             )
             SettingsGroupDivider()
-            SettingsSegmentedRow(
+            // Fifteen choices: a list in a dialog, not side-by-side buttons.
+            SettingsChoiceRow(
                 label = stringResource(R.string.settings_language),
                 options = AppLanguage.entries,
                 selected = language,
@@ -314,11 +315,8 @@ private fun WidgetThemeMode.appearanceLabel(): String = when (this) {
 
 /** Each language by its own name, so it can be found whatever the current one. */
 @Composable
-private fun AppLanguage.label(): String = when (this) {
-    AppLanguage.SYSTEM -> stringResource(R.string.settings_language_system)
-    AppLanguage.ENGLISH -> "English"
-    AppLanguage.RUSSIAN -> "Русский"
-}
+private fun AppLanguage.label(): String =
+    if (this == AppLanguage.SYSTEM) stringResource(R.string.settings_language_system) else nativeName
 
 /** Permissions can change in system settings while we are away: re-read them on every resume. */
 @Composable

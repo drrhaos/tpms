@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,6 +27,8 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -36,8 +39,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tpms.app.R
@@ -71,6 +74,23 @@ fun CarTopDown(
     muted: List<Boolean> = emptyList(),
     onWheelClick: (label: String, sensor: TireSensor?) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
+) {
+    // A corner is a wheel: in a right-to-left language (Arabic) the stage must not mirror, or the
+    // front-left reading would sit by the right wheel of the (unmirrored) car picture.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        CarStageContent(sensors, wheelLabels, pressureUnit, staleMinutes, muted, onWheelClick, modifier)
+    }
+}
+
+@Composable
+private fun CarStageContent(
+    sensors: List<TireSensor?>,
+    wheelLabels: List<String>,
+    pressureUnit: PressureUnit,
+    staleMinutes: List<Long?>,
+    muted: List<Boolean>,
+    onWheelClick: (label: String, sensor: TireSensor?) -> Unit,
+    modifier: Modifier
 ) {
     BoxWithConstraints(modifier = modifier) {
         if (maxWidth <= 0.dp || maxHeight <= 0.dp) return@BoxWithConstraints

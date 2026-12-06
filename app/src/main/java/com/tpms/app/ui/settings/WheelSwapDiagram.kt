@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,12 +35,14 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tpms.app.R
@@ -92,6 +95,19 @@ fun WheelSwapDiagram(
     unit: PressureUnit,
     onSwap: (String, String) -> Unit,
     modifier: Modifier = Modifier
+) {
+    // Left and right are the car's sides: the picture must not mirror in a right-to-left language.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        WheelSwapContent(wheels, unit, onSwap, modifier)
+    }
+}
+
+@Composable
+private fun WheelSwapContent(
+    wheels: Map<String, TireSensor>,
+    unit: PressureUnit,
+    onSwap: (String, String) -> Unit,
+    modifier: Modifier
 ) {
     BoxWithConstraints(modifier.fillMaxWidth().height(300.dp)) {
         val centre = Offset(maxWidth.value / 2f, maxHeight.value / 2f)
