@@ -1,7 +1,6 @@
 # Сигналы FYT/Teyes при ACC on/off и выходе из сна
 
-Исследование к тикету [12-teyes-acc-broadcasts](../wayfinder/stability/12-teyes-acc-broadcasts.md).
-Контекст: [wake-timeline](../wayfinder/stability/assets/wake-timeline.md) (баг B1: `SCREEN_ON` объявлен только в манифесте).
+Контекст: wake-timeline (баг B1: `SCREEN_ON` объявлен только в манифесте).
 
 Ограничения: железа нет, XDA (xdaforums.com) отдаёт 403 для прямого чтения, поэтому по XDA использованы
 поисковые выдержки. Первичными считаем исходники на GitHub (манифесты и код приложений, которые реально

@@ -48,7 +48,7 @@ data class MainUiState(
     val advancedMode: Boolean = false,
     val debugToolsEnabled: Boolean = false,
     val lastError: String? = null,
-    /** Connection-based "data outdated" (wayfinder 10); false when there are no readings at all. */
+    /** Connection-based "data outdated"; false when there are no readings at all. */
     val dataStale: Boolean = false,
     /** Minutes since the shown data was last confirmed live; null when unknown (no minutes shown). */
     val dataAgeMinutes: Long? = null,
@@ -68,7 +68,7 @@ class MainViewModel @Inject constructor(
     private val alertCoordinator: AlertCoordinator
 ) : AndroidViewModel(application) {
 
-    /** A fault waits for «Понятно»: the alert banner shows the button (wayfinder alerts 05). */
+    /** A fault waits for «Понятно»: the alert banner shows the button. */
     val faultUnacknowledged: StateFlow<Boolean> = alertCoordinator.faultUnacknowledged
 
     fun acknowledgeAlert() {

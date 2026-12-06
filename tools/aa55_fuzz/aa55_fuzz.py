@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fuzz harness for Aa55SerialProtocol (ticket stability/02-aa55-garbage-rate).
+"""Fuzz harness for Aa55SerialProtocol: how much line garbage the AA55 parser lets through.
 
 Faithful Python port of:
   - Aa55SerialProtocol.feed / extractFrame / isValidChecksum / checksum / parseFrame

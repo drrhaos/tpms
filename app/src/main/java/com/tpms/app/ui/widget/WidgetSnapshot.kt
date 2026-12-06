@@ -32,7 +32,7 @@ data class WidgetTireSlot(
     val batteryPercent: Int? = null,
     val isLowBattery: Boolean = false,
     val status: WidgetTireStatus,
-    /** Minutes for the "N min" caption of a stale wheel (wayfinder 10), null when fresh. */
+    /** Minutes for the "N min" caption of a stale wheel, null when fresh. */
     val staleMinutes: Long? = null,
     /** Stale wheel without an active alert: drawn grey; alert colours win over muting. */
     val muted: Boolean = false,

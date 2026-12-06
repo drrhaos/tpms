@@ -19,7 +19,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Plays the alert signals itself (wayfinder alerts 04): the notification channel's sound may stay
+ * Plays the alert signals itself: the notification channel's sound may stay
  * silent without the app knowing (stream at 0, rate limits, a silenced channel), so the alert
  * channel is silent and this player is the only sound.
  *

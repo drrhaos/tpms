@@ -26,14 +26,14 @@ data class SetupStatus(
     val notificationsEnabled: Boolean,
     /** The tyre alert channel is on and may pop up (importance HIGH or more). */
     val alertChannelLoud: Boolean,
-    /** "Display over other apps": the red alert window can be drawn (wayfinder alerts 03). */
+    /** "Display over other apps": the red alert window can be drawn. */
     val alertWindowAllowed: Boolean = true,
     /**
      * Android 14+ lets the app show a full-screen alert: the fallback when the red window cannot be
      * drawn. Store installs have it revoked by default.
      */
     val fullScreenAllowed: Boolean = true,
-    /** The stream that carries the alert signal ([alertSoundRoute]) is not at zero (wayfinder alerts 04). */
+    /** The stream that carries the alert signal ([alertSoundRoute]) is not at zero. */
     val alarmVolumeOn: Boolean = true,
     val alertSoundRoute: AlertSoundRoute = AlertSoundRoute.ALARM,
     val serviceRunning: Boolean,

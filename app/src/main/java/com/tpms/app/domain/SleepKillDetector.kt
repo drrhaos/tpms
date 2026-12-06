@@ -7,7 +7,7 @@ package com.tpms.app.domain
  *   non-null means that run ended without `onDestroy` (the process was killed).
  * @property runBootCount `Settings.Global.BOOT_COUNT` when that run started.
  * @property lastScreenOffMs / [lastScreenOnMs] the last `SCREEN_OFF` / `SCREEN_ON` any process saw.
- * @property lastProcessRestartMs when the app last killed itself on purpose (wayfinder 08).
+ * @property lastProcessRestartMs when the app last killed itself on purpose.
  */
 data class PreviousRun(
     val runStartedAtMs: Long?,

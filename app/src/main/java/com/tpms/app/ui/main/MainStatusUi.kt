@@ -57,7 +57,7 @@ fun mainStatusPresentation(uiState: MainUiState): Pair<String, Color> {
 }
 
 /**
- * Appends "data outdated" to [base] in every state (wayfinder 10); without a known age the minutes
+ * Appends "data outdated" to [base] in every state; without a known age the minutes
  * are left out rather than guessed. [MainUiState.dataStale] is never set when there is no data at
  * all (rule in [com.tpms.app.domain.SensorFreshness.isDataStale]).
  */

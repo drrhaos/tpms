@@ -186,7 +186,7 @@ class ServiceHeartbeatStore @Inject constructor(
         boundedBlocking("usbPermissionStats") { usbPermissionStats() }
 
     /**
-     * The alert presentation state (wayfinder alerts 05/08: episodes, "Понятно", next reminder,
+     * The alert presentation state (episodes, "Понятно", next reminder,
      * attention mute), as encoded by `AlertPresentation.encode`; persisted so a process kill /
      * START_STICKY restart in the middle of a trip remembers it. Read once per process on the main
      * thread, bounded: null on timeout or failure, "" when nothing is stored.

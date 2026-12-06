@@ -115,7 +115,7 @@ class SettingsStore @Inject constructor(
     private val _criticalAlertsFullscreen = MutableStateFlow(true)
     val criticalAlertsFullscreen = _criticalAlertsFullscreen.asStateFlow()
 
-    /** After "Понятно", the red window and signal come back after this long (wayfinder alerts 05). */
+    /** After "Понятно", the red window and signal come back after this long. */
     private val _alertReminderMs = MutableStateFlow(AlertPresentation.DEFAULT_REMINDER_MS)
     val alertReminderMs = _alertReminderMs.asStateFlow()
 
@@ -373,7 +373,7 @@ class SettingsStore @Inject constructor(
             prefs[KEY_DIAGNOSTIC_LOG] = imported.diagnosticLogEnabled
             prefs[KEY_DEBUG_TOOLS] = imported.debugToolsEnabled
             prefs[KEY_PRESSURE_OFFSETS] = PressureCalibration.encode(imported.pressureOffsets)
-            // All five slots: the SP mapping counts even with the spare hidden (wayfinder 11).
+            // All five slots: the SP mapping counts even with the spare hidden.
             WheelLayout.allSlots(showSpareWheel = true).forEach { slot ->
                 prefs[wheelMappingKey(slot)] = imported.wheelMapping[slot].orEmpty()
             }

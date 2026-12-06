@@ -26,7 +26,7 @@ data class UsbPermissionDecision(
 )
 
 /**
- * When the app asks for USB permission itself (wayfinder 14).
+ * When the app asks for USB permission itself.
  * - A dongle without permission is asked for automatically at most once per appearance: a new
  *   deviceName (re-enumeration gives a new one), or the dongle disappeared and came back. The
  *   service's scan and the attach paths (broadcast + activity) share this, so one attach shows one dialog.

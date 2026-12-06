@@ -49,7 +49,7 @@ enum class AlertType {
 }
 
 /**
- * How bad an alert is (wayfinder alerts 01): [ATTENTION] — a deviation, driving on is fine;
+ * How bad an alert is: [ATTENTION] — a deviation, driving on is fine;
  * [FAULT] — do not drive on (red window, repeating signal).
  */
 enum class AlertLevel { ATTENTION, FAULT }

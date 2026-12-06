@@ -53,7 +53,7 @@ class WidgetSnapshotBuilder @Inject constructor(
                 TpmsState.Connected(wheels.values.toList(), System.currentTimeMillis())
             else -> repository.state.value
         }
-        // Connection-based (wayfinder 10): minutes since the last valid frame, not newest sensor age.
+        // Connection-based: minutes since the last valid frame, not newest sensor age.
         val dataAgeSec = repository.dataAgeSec().takeIf { liveWheels.isNotEmpty() }
             ?: persistedAgeSec(persistedAtMs)
         // Persisted sensors not restored into the repository yet come from a snapshot: outdated.

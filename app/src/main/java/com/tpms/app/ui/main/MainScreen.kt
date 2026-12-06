@@ -280,7 +280,7 @@ private fun AlertBanner(wheel: String, type: AlertType, level: AlertLevel?, onAc
                 color = MaterialTheme.colorScheme.onBackground
             )
         }
-        // «Понятно» for an unacknowledged fault (wayfinder alerts 05: window, notification, main screen).
+        // «Понятно» for an unacknowledged fault (window, notification, main screen).
         if (onAcknowledge != null) {
             Button(
                 onClick = onAcknowledge,

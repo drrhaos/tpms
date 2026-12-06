@@ -45,7 +45,7 @@ fun AlertType.shortLabel(context: Context): String = when (this) {
     AlertType.PRESSURE_DROP -> context.getString(R.string.alert_short_drop)
 }
 
-/** Full sentence for the per-wheel alert notification (wayfinder 15). */
+/** Full sentence for the per-wheel alert notification. */
 fun AlertType.notificationText(context: Context): String = when (this) {
     AlertType.LOW_PRESSURE -> context.getString(R.string.notification_alert_low_pressure)
     AlertType.HIGH_PRESSURE -> context.getString(R.string.notification_alert_high_pressure)

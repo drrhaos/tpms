@@ -7,7 +7,7 @@ import com.tpms.app.domain.model.TireSensor
 /**
  * Alerts a single sensor cannot raise on its own, found by comparing it with the other wheels.
  * Pure; applied by the repository after [AlertEvaluator], and never over a wheel's own FAULT.
- * Both raise FAULT (wayfinder alerts 01).
+ * Both raise FAULT.
  *
  * - **Lost sensor** (SENSOR_LOST): the sensor's value has not changed for a long time while the
  *   other road wheels keep changing (the car is moving, so the receiver works and the sensors

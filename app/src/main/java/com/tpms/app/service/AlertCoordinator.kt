@@ -27,7 +27,7 @@ import javax.inject.Singleton
 import kotlin.math.roundToInt
 
 /**
- * Presents the alerts (wayfinder alerts 08): feeds the pure [AlertPresentation] with the wheels,
+ * Presents the alerts: feeds the pure [AlertPresentation] with the wheels,
  * the live flag, "monitoring not working", the screen and the user's actions, and executes its plan
  * through [AlertNotifier] (notifications), [AlertOverlayController] (red window, yellow banner) and
  * [AlertSoundPlayer] (signals). The only owner of the alert timers: one pending [recompute] at the
@@ -104,7 +104,7 @@ class AlertCoordinator @Inject constructor(
     }
 
     /**
-     * A new trip (wayfinder: TripBoundary): every active alert is presented and rings again; windows
+     * A new trip (TripBoundary): every active alert is presented and rings again; windows
      * still open stay open (only the user closes them).
      */
     fun onNewTrip() {
@@ -249,7 +249,7 @@ class AlertCoordinator @Inject constructor(
 
     private fun TireSensor.toWheelAlert(): AlertPresentation.WheelAlert? {
         val type = alertType ?: return null
-        // BATTERY_LOW stays on screen only (wayfinder alerts 01: no window, no signal).
+        // BATTERY_LOW stays on screen only (no window, no signal).
         if (type == AlertType.BATTERY_LOW) return null
         return AlertPresentation.WheelAlert(id, type, alertLevel ?: AlertLevel.ATTENTION, pressureKpa)
     }

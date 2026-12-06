@@ -18,7 +18,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Per-alert notifications (wayfinder alerts 02 / 05), executed for [AlertCoordinator]: one per
+ * Per-alert notifications, executed for [AlertCoordinator]: one per
  * wheel alert plus one for "monitoring not working", tag = alert key, shared id [NOTIF_ID], on the
  * silent [TpmsApplication.CHANNEL_ALERT] (the signal is [AlertSoundPlayer]'s).
  *

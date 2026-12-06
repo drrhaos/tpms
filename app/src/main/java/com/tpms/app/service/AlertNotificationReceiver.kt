@@ -9,7 +9,7 @@ import dagger.hilt.android.EntryPointAccessors
 
 /**
  * Delete intent of the alert notifications: on Android 14+ an ongoing notification can be swiped,
- * but an alert must stay as long as it lasts (wayfinder alerts 05), so [AlertCoordinator] puts it
+ * but an alert must stay as long as it lasts, so [AlertCoordinator] puts it
  * back at once, silently. Explicit intents only.
  */
 class AlertNotificationReceiver : BroadcastReceiver() {

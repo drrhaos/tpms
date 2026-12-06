@@ -58,7 +58,7 @@ class TpmsApplication : Application() {
             }
         )
         // Tyre alerts: heads-up without sound — the signal is played by AlertSoundPlayer, because a
-        // channel's sound can stay silent without the app knowing (wayfinder alerts 04). A channel's
+        // channel's sound can stay silent without the app knowing. A channel's
         // sound is fixed at creation, hence the new id; the old ones are deleted.
         LEGACY_ALERT_CHANNELS.forEach { manager.deleteNotificationChannel(it) }
         manager.createNotificationChannel(

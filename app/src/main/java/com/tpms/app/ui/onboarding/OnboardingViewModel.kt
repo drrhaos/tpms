@@ -85,7 +85,7 @@ class OnboardingViewModel @Inject constructor(
         TeyesPermissionHelper.openNotificationSettings(context)
     }
 
-    /** "Display over other apps" for the red alert window (wayfinder alerts 07). */
+    /** "Display over other apps" for the red alert window. */
     fun openOverlaySettings() {
         TeyesPermissionHelper.openOverlaySettings(context)
     }

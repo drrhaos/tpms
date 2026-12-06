@@ -12,7 +12,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * "Monitoring not working" (wayfinder alerts 01 / 05): tracks blind spells with
+ * "Monitoring not working": tracks blind spells with
  * [MonitoringHealthPolicy.nextBlind] — known wheels without live data for
  * [MonitoringHealthPolicy.DISCONNECT_ALERT_MS] with the screen on, counted from the later of the
  * spell's start and the last SCREEN_ON — and reports whether it is due. [AlertCoordinator] presents

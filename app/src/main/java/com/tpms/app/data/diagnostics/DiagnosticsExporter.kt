@@ -60,7 +60,7 @@ class DiagnosticsExporter @Inject constructor(
         appendLine("--- Wheel mapping ---")
         val slots = WheelLayout.allSlots(showSpareWheel)
         if (wheelMapping.values.any { it.isNotBlank() }) {
-            // All five slots: an SP mapping applies even with the spare hidden (wayfinder 11).
+            // All five slots: an SP mapping applies even with the spare hidden.
             WheelLayout.allSlots(showSpareWheel = true).forEach { slot ->
                 val hidden = if (slot !in slots) " (spare off)" else ""
                 appendLine("  $slot$hidden → ${wheelMapping[slot].orEmpty().ifBlank { "(auto)" }}")
@@ -108,7 +108,7 @@ class DiagnosticsExporter @Inject constructor(
         append(debugLog.eventsText())
     }
 
-    /** Many requests on a firmware that forgets "use by default" show up here (wayfinder 14). */
+    /** Many requests on a firmware that forgets "use by default" show up here. */
     private fun usbPermissionLine(): String {
         val stats = heartbeatStore.usbPermissionStatsBlocking() ?: return "usb_permission_requests: unavailable"
         val last = stats.lastRequestMs?.let { formatTime(it) } ?: "never"

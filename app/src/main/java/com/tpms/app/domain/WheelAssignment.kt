@@ -3,7 +3,7 @@ package com.tpms.app.domain
 import com.tpms.app.domain.model.TireSensor
 
 /**
- * Which seen sensor sits on which wheel (wayfinder 11). Pure: seen readings + per-slot mapping +
+ * Which seen sensor sits on which wheel. Pure: seen readings + per-slot mapping +
  * spare toggle + AA55 empty slots in, "slot label → sensor" out.
  *
  * - Default ("Авто") slot: AA55/Deelife receiver label `FL/FR/RL/RR/SP`, or HID id

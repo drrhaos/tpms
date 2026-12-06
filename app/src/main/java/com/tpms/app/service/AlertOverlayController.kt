@@ -28,7 +28,7 @@ import javax.inject.Singleton
 import kotlin.math.min
 
 /**
- * The alert windows over every app (wayfinder alerts 03 / 06), `TYPE_APPLICATION_OVERLAY`, needs
+ * The alert windows over every app, `TYPE_APPLICATION_OVERLAY`, needs
  * "display over other apps":
  * - **Red "Неисправность" window** — card in the middle over a dimmed screen: the first (worst) row
  *   in full (car with the wheel lit, value, detail, advice), the others compact; big «Понятно» and
@@ -378,7 +378,7 @@ class AlertOverlayController @Inject constructor(
     companion object {
         private const val FAULT_MAX_WIDTH_DP = 820
         private const val BANNER_WIDTH_DP = 620
-        // Alert windows are always dark (wayfinder alerts 06); colours from the app's status palette.
+        // Alert windows are always dark; colours from the app's status palette.
         private const val ALERT = 0xFFE5484D.toInt()
         private const val ALERT_LIGHT = 0xFFFF9A9D.toInt()
         private const val ALERT_DEEP = 0xFF8E1C21.toInt()

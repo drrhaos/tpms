@@ -10,7 +10,7 @@ import com.tpms.app.TpmsApplication
 import com.tpms.app.ui.main.MainActivity
 
 /**
- * "USB permission required" while a dongle is present without permission (wayfinder 14): quiet
+ * "USB permission required" while a dongle is present without permission: quiet
  * status channel, ongoing until [UsbPermissionRequester] dismisses it (granted / dongle gone), with
  * a "Request permission" action. Shown and dismissed only by [UsbPermissionRequester]. A swipe
  * (Android 14+) reports back through the delete intent so the next sync posts it again.

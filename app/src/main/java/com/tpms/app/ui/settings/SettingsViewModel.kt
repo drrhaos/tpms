@@ -140,7 +140,7 @@ class SettingsViewModel @Inject constructor(
     /**
      * Sensors offered by the wheel mapping: every seen sensor (on a wheel or not) with its last
      * reading, sorted by id, except placeholder readings of an empty AA55 slot, which are never
-     * admitted to a wheel (wayfinder 11).
+     * admitted to a wheel.
      */
     val mappableSensors: StateFlow<Map<String, TireSensor>> = repository.seenSensors
         .combine(repository.aa55EmptySlots) { seen, emptySlots ->

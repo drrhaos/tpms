@@ -4,7 +4,7 @@ import com.tpms.app.domain.model.DongleProtocol
 import com.tpms.app.domain.model.TireSensor
 
 /**
- * "Old data" is a state, not an alert (wayfinder 10).
+ * "Old data" is a state, not an alert.
  *
  * - Per wheel: only HID has an honest [TireSensor.timestamp]; a wheel is stale when its sensor has not
  *   transmitted for more than [HID_STALE_AFTER_MS]. AA55/Deelife receivers repeat their slot cache, so

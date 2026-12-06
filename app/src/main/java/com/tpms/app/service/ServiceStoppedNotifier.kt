@@ -11,7 +11,7 @@ import com.tpms.app.ui.main.MainActivity
 /**
  * "Monitoring stopped" notice after an unexpected service stop. A status message, not a tire alert:
  * it goes to [TpmsApplication.CHANNEL_STATUS], so the alert channel (whose sound "Configure alert
- * sound" in Settings opens) carries only per-wheel tire alerts (wayfinder 15).
+ * sound" in Settings opens) carries only per-wheel tire alerts.
  */
 object ServiceStoppedNotifier {
 

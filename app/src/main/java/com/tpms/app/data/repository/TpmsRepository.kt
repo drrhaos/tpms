@@ -98,7 +98,7 @@ class TpmsRepository @Inject constructor(
      * Wheels: slot label → the seen sensor [WheelAssignment.assign] places there (wheel mapping, spare
      * toggle, AA55 empty slots), in slot order; empty slots are absent. The single published placement:
      * main screen, widgets, notification, overlay, settings and diagnostics read it, none re-derives it.
-     * Only these sensors drive the state, alerts, history and the last-known snapshot (wayfinder 11).
+     * Only these sensors drive the state, alerts, history and the last-known snapshot.
      * Re-derived on every reading and on every change of its inputs.
      */
     private val _wheels = MutableStateFlow<Map<String, TireSensor>>(emptyMap())
@@ -225,7 +225,7 @@ class TpmsRepository @Inject constructor(
 
     fun disconnectedSinceMs(): Long? = disconnectedSinceMs
 
-    /** Inputs for the connection-based "data outdated" rule (wayfinder 10). */
+    /** Inputs for the connection-based "data outdated" rule. */
     fun connectionSnapshot(): SensorFreshness.ConnectionSnapshot {
         val session = activeSession
         return SensorFreshness.ConnectionSnapshot(

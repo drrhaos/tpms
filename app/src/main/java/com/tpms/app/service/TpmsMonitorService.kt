@@ -172,7 +172,7 @@ class TpmsMonitorService : Service() {
         runCatching { alertCoordinator.onServiceCreated() }
             .onFailure { debugLog.exception("Service", it, "alert coordinator start") }
         // Alerts follow the wheels and the session (live or not); the coordinator decides
-        // windows, signals and notifications (wayfinder alerts 05/08).
+        // windows, signals and notifications.
         serviceScope.launch(Dispatchers.Main) {
             merge(repository.wheels.map { }, repository.state.map { }).collect {
                 if (!destroyed) runCatching { alertCoordinator.update() }
@@ -350,7 +350,7 @@ class TpmsMonitorService : Service() {
                 // Before the search: a wake during findDongle/openSession must still cut the wait.
                 val searchSince = searchWakes.get()
                 val dongle = repository.findDongle()
-                // Without permission: asked once per dongle appearance, NO_PERMISSION + notification (wayfinder 14).
+                // Without permission: asked once per dongle appearance, NO_PERMISSION + notification.
                 runCatchingCancellable { usbPermissionRequester.onDongleScanned(dongle) }
                     .onFailure { debugLog.exception("Service", it, "permission policy") }
                 val session = if (dongle != null && repository.hasUsbPermission(dongle)) {

@@ -19,8 +19,7 @@ object AlertEvaluator {
     const val SAMPLE_EVERY_MS = 30_000L
 
     /**
-     * Decides the shown alert and its level for a confirmed reading and updates [memory]
-     * (wayfinder alerts 01).
+     * Decides the shown alert and its level for a confirmed reading and updates [memory].
      *
      * FAULT ("Неисправность"):
      * - SENSOR_LOST: the noSignal flag, at once; gone with the first reading without it. Such a

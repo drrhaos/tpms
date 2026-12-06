@@ -1,6 +1,5 @@
 # Протокол 55AA: байт статуса, коды шин, типы кадров
 
-Исследование к тикету [03-aa55-status-flags](../wayfinder/stability/03-aa55-status-flags.md).
 Сверяется с `app/src/main/java/com/tpms/app/data/usb/protocol/Aa55SerialProtocol.kt`, `DeelifeProtocol.kt`, `TpmsProtocolRouter.kt`.
 Дата: 2026-10-02.
 

@@ -6,7 +6,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * How alerts are presented over time (wayfinder alerts 05): the red "Неисправность" window, the
+ * How alerts are presented over time: the red "Неисправность" window, the
  * yellow "Внимание" banner, the signals and the per-alert notifications. Pure: the coordinator
  * feeds [step] with the current alerts and executes the returned [Plan]; [State] is persisted
  * ([encode] / [decode]) so a process restart in the middle of a trip remembers everything.

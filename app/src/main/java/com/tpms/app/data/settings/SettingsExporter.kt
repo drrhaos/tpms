@@ -62,7 +62,7 @@ object SettingsExporter {
         put("widget_theme_mode", widgetThemeMode.name)
         put("diagnostic_log_enabled", diagnosticLogEnabled)
         put("debug_tools_enabled", debugToolsEnabled)
-        // All five slots: an SP mapping applies even with the spare hidden (wayfinder 11).
+        // All five slots: an SP mapping applies even with the spare hidden.
         put("wheel_mapping", JSONObject().apply {
             WheelLayout.allSlots(showSpareWheel = true).forEach { slot ->
                 put(slot, wheelMapping[slot].orEmpty())

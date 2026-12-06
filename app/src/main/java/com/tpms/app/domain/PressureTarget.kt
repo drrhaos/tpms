@@ -16,7 +16,7 @@ object PressureTarget {
     const val MIN_KPA = 150f
     const val MAX_KPA = 450f
     const val LOW_RATIO = 0.80f
-    /** "Неисправность": critically low (wayfinder alerts 01). */
+    /** "Неисправность": critically low. */
     const val CRITICAL_LOW_RATIO = 0.65f
     const val HIGH_RATIO = 1.35f
 

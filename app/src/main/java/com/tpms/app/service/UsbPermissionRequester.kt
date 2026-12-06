@@ -20,7 +20,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Every USB permission request goes through here (wayfinder 14): the service's scan, the attach
+ * Every USB permission request goes through here: the service's scan, the attach
  * broadcast / activity, the header tap and the notification action. Applies [UsbPermissionPolicy]
  * atomically on the state in [TpmsRepository] (which publishes `UsbFault.NO_PERMISSION`), calls
  * `requestPermission` when the policy says so, counts requests for diagnostics and keeps the quiet

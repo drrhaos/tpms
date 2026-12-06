@@ -1,4 +1,4 @@
-"""Generates the alert signals in app/src/main/res/raw (wayfinder alerts 04): own sounds, no licence questions.
+"""Generates the alert signals in app/src/main/res/raw: own sounds, no licence questions.
 
 alert_fault.wav     — three 2.3 kHz pulses (150 ms on, 100 ms off), the "Неисправность" signal.
 alert_attention.wav — a soft two-tone chime (880 Hz then 660 Hz), the "Внимание" signal.
