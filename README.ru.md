@@ -4,9 +4,11 @@
 
 Android-приложение для постоянного контроля давления в шинах через обычные USB-приёмники TPMS. Работает как фоновая служба (foreground service), поддерживает виджеты на главном экране и учитывает особенности распространённых магнитол — [Teyes](https://teyes.cc/) и других FYT, Topway, MediaTek, Qualcomm HCT, Microntek, Allwinner, ATOTO, DUDU.
 
-![Главный экран TPMS Monitor](screenshot/main_screen.png)
+**[⬇ Скачать последнюю версию APK](https://github.com/drrhaos/tpms/releases/latest)** — Android 9+, USB-приёмник TPMS и USB-порт (магнитола или телефон с OTG).
 
-[![CI](https://github.com/drrhaos/tpms/actions/workflows/ci.yml/badge.svg)](https://github.com/drrhaos/tpms/actions/workflows/ci.yml)
+[![Download APK](https://img.shields.io/github/v/release/drrhaos/tpms?label=Download%20APK&logo=android&color=3DB46D)](https://github.com/drrhaos/tpms/releases/latest) [![Downloads](https://img.shields.io/github/downloads/drrhaos/tpms/total?label=downloads)](https://github.com/drrhaos/tpms/releases) [![CI](https://github.com/drrhaos/tpms/actions/workflows/ci.yml/badge.svg)](https://github.com/drrhaos/tpms/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/github/license/drrhaos/tpms)](LICENSE)
+
+![Главный экран TPMS Monitor](screenshot/main_screen.png)
 
 ## Тревоги
 

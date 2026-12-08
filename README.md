@@ -4,9 +4,11 @@
 
 Android app for continuous tire pressure monitoring via generic USB TPMS dongles. Runs as a foreground service, supports home-screen widgets, and knows the quirks of common car head units — [Teyes](https://teyes.cc/) and other FYT units, Topway, MediaTek, Qualcomm HCT, Microntek, Allwinner, ATOTO, DUDU.
 
-![TPMS Monitor dashboard](screenshot/main_screen_en.png)
+**[⬇ Download the latest APK](https://github.com/drrhaos/tpms/releases/latest)** — Android 9+, a USB TPMS dongle and a USB host port (head unit or phone with OTG).
 
-[![CI](https://github.com/drrhaos/tpms/actions/workflows/ci.yml/badge.svg)](https://github.com/drrhaos/tpms/actions/workflows/ci.yml)
+[![Download APK](https://img.shields.io/github/v/release/drrhaos/tpms?label=Download%20APK&logo=android&color=3DB46D)](https://github.com/drrhaos/tpms/releases/latest) [![Downloads](https://img.shields.io/github/downloads/drrhaos/tpms/total?label=downloads)](https://github.com/drrhaos/tpms/releases) [![CI](https://github.com/drrhaos/tpms/actions/workflows/ci.yml/badge.svg)](https://github.com/drrhaos/tpms/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/github/license/drrhaos/tpms)](LICENSE)
+
+![TPMS Monitor dashboard](screenshot/main_screen_en.png)
 
 ## Alerts
 

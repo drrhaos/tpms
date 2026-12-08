@@ -90,15 +90,36 @@ jobs:
           cp "$SRC" "$DEST"
           echo "path=$DEST" >> "$GITHUB_OUTPUT"
 
+      - name: Release notes from CHANGELOG
+        # The version's own section of CHANGELOG.md (`## [X.Y.Z] — date`) in plain words, under a
+        # short install guide; GitHub's list of commits is appended below it.
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          REPO="${{ github.repository }}"
+          SECTION=$(awk -v v="$VERSION" 'index($0, "## [" v "]") == 1 { f = 1; next } /^## \[/ { f = 0 } f' CHANGELOG.md)
+          {
+            echo "TPMS Monitor watches tyre pressure from a USB TPMS dongle on Android car head units and phones."
+            echo
+            echo "## Install"
+            echo
+            echo "1. Download the APK below."
+            echo "2. Allow installing unknown apps for your file manager or browser, open the APK."
+            echo "3. Plug in the TPMS dongle and follow the in-app setup. See the [README](https://github.com/$REPO#install)."
+            echo
+            echo "Head unit not recognised, or monitoring does not survive its sleep? Please send a [head unit report](https://github.com/$REPO/issues/new?template=head_unit_report.yml)."
+            echo
+            if [ -n "$SECTION" ]; then
+              echo "## What's new"
+              echo "$SECTION"
+            else
+              echo "See [CHANGELOG.md](https://github.com/$REPO/blob/main/CHANGELOG.md)."
+            fi
+          } > release_notes.md
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ steps.version.outputs.tag }}
           files: ${{ steps.apk.outputs.path }}
           generate_release_notes: true
-          body: |
-            ## Install
-
-            Download the APK below and install on your Android device (USB host + TPMS dongle required).
-
-            See [README](https://github.com/${{ github.repository }}#install) for setup and Teyes-specific instructions.
+          body_path: release_notes.md
