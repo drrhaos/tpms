@@ -41,7 +41,7 @@
     <string name="label_monitoring">Surveillance</string>
     <string name="label_alert">Alerte</string>
     <string name="label_warning">Attention</string>
-    <string name="label_lost">Signal perdu</string>
+    <string name="label_lost">PERDU</string>
     <string name="value_em_dash">—</string>
     <string name="value_no_data_pressure">-- %1$s</string>
     <string name="value_no_data_temp">--°C</string>
@@ -49,7 +49,7 @@
     <string name="alert_short_low">BASSE</string>
     <string name="alert_short_high">HAUTE</string>
     <string name="alert_short_lost">PERDU</string>
-    <string name="alert_short_high_temp">CHAUD</string>
+    <string name="alert_short_high_temp">SURCHAUFFE</string>
     <string name="alert_short_low_battery">PILE BASSE</string>
     <string name="alert_short_drop">FUITE</string>
     <string name="widget_no_data">Aucune donnée de capteur</string>
@@ -67,7 +67,7 @@
     <string name="widget_description_compact">Bandeau TPMS compact pour l’écran d’accueil</string>
     <string name="onboarding_title">Configuration rapide</string>
     <string name="onboarding_title_teyes">Configuration rapide pour Teyes</string>
-    <string name="onboarding_step_usb">Branchez l’adaptateur USB à l’autoradio, puis touchez Démarrer.</string>
+    <string name="onboarding_step_usb">Branchez l’adaptateur USB dans la voiture, puis touchez Démarrer.</string>
     <string name="onboarding_usb_default_hint">Dans la fenêtre du système, cochez « Utiliser par défaut pour ce périphérique USB ». Sinon, il faudra confirmer l’accès après chaque mise en veille.</string>
     <string name="onboarding_step_notifications">Autorisez les notifications pour que l’application puisse vous avertir d’un problème de pneu.</string>
     <string name="onboarding_step_teyes">Teyes ferme les applications en arrière-plan quand il se met en veille. Configurez TPMS Monitor pour qu’il continue de fonctionner.</string>
@@ -88,7 +88,7 @@
     <string name="detail_sensor_id">ID du capteur</string>
     <string name="detail_pressure">Pression</string>
     <string name="detail_temperature">Température</string>
-    <string name="detail_battery">Batterie</string>
+    <string name="detail_battery">Pile</string>
     <string name="detail_last_update">Dernière mise à jour</string>
     <string name="ui_error_logged">Erreur d’interface enregistrée : %1$s</string>
     <string name="title_settings">Réglages</string>
@@ -102,7 +102,7 @@
     <string name="settings_teyes_home_title">Écran d’accueil Teyes</string>
     <string name="settings_pressure_unit">Unité de pression</string>
     <string name="settings_dongle_protocol">Protocole du dongle</string>
-    <string name="settings_protocol_hint_modes">Auto : HID pour les dongles HID, Série pour les CH340. Deelife pour les modules MU7J/MU9F.</string>
+    <string name="settings_protocol_hint_modes">Auto : HID pour les dongles HID, Serial pour les CH340. Deelife pour les modules MU7J/MU9F.</string>
     <string name="settings_no_sensors">Aucun capteur pour l’instant — branchez le récepteur et attendez l’arrivée des données</string>
     <string name="settings_auto">Auto</string>
     <string name="settings_high_temp">Seuil de surchauffe des pneus</string>
@@ -146,7 +146,7 @@
     <string name="settings_critical_alerts_fullscreen_hint">Par-dessus la navigation et toute application. Si désactivé : seulement une notification et un son.</string>
     <string name="protocol_auto">Auto</string>
     <string name="protocol_hid">USB HID</string>
-    <string name="protocol_serial">Série 0x55AA</string>
+    <string name="protocol_serial">Serial 0x55AA</string>
     <string name="protocol_deelife">Deelife / MU7J</string>
     <string name="title_debug">Journal de débogage USB</string>
     <string name="debug_hint">Partagez ce journal pour diagnostiquer un problème de dongle (p. ex. 100-a1-xl-v01 / CH340).</string>
@@ -170,7 +170,7 @@
     <string name="alert_card_high">Pression élevée</string>
     <string name="alert_card_lost">Le capteur ne répond pas</string>
     <string name="alert_card_high_temp">Pneu en surchauffe</string>
-    <string name="alert_card_low_battery">Batterie du capteur faible</string>
+    <string name="alert_card_low_battery">Pile du capteur faible</string>
     <string name="alert_card_drop">Perte de pression rapide</string>
     <string name="cd_decrease">Diminuer</string>
     <string name="cd_increase">Augmenter</string>
@@ -201,7 +201,7 @@
     <string name="settings_appearance_dark">Sombre</string>
     <string name="settings_appearance_light">Clair</string>
     <string name="settings_sensor_calibration">Correction des capteurs</string>
-    <string name="settings_sensor_calibration_footer">Utile seulement si un capteur se trompe. Vérifiez le pneu avec un manomètre précis et corrigez de la différence (jusqu’à ±1 bar). La correction suit le capteur lors d’une permutation des pneus et s’applique dès sa prochaine mesure.</string>
+    <string name="settings_sensor_calibration_footer">Utile seulement si un capteur donne une valeur erronée. Vérifiez le pneu avec un manomètre précis et appliquez la différence en correction (jusqu’à ±1 bar). La correction suit le capteur lors d’une permutation des pneus et s’applique dès sa prochaine mesure.</string>
     <string name="settings_sensor_calibration_preview">Le capteur indique %1$s → affichage : %2$s %3$s</string>
     <string name="settings_language">Langue</string>
     <string name="settings_language_system">Système</string>
@@ -237,9 +237,9 @@
     <string name="settings_about_credits">Modèle 3D de voiture : « Generic Sedan Car » par MMC Works (CC BY 4.0).</string>
     <string name="alert_advice_low">Arrêtez-vous dans un endroit sûr et vérifiez le pneu</string>
     <string name="alert_advice_high">Rétablissez la pression recommandée</string>
-    <string name="alert_advice_lost">Le plus souvent, la batterie du capteur est à plat — vérifiez-la quand vous le pourrez</string>
+    <string name="alert_advice_lost">Le plus souvent, la pile du capteur est à plat — vérifiez-la quand vous le pourrez</string>
     <string name="alert_advice_high_temp">Le pneu surchauffe — ralentissez</string>
-    <string name="alert_advice_low_battery">Faites remplacer la batterie du capteur au prochain entretien</string>
+    <string name="alert_advice_low_battery">Faites remplacer la pile du capteur au prochain entretien</string>
     <string name="alert_advice_drop">Ralentissez, arrêtez-vous dans un endroit sûr et inspectez le pneu</string>
     <string name="alert_window_fault_title">DÉFAILLANCE D’UN PNEU</string>
     <string name="alert_window_fault_subtitle">Arrêtez-vous dans un endroit sûr</string>
@@ -262,7 +262,7 @@
     <string name="settings_alert_sound_route_media">Multimédia</string>
     <string name="settings_check_alert_window">Fenêtre d’alerte</string>
     <string name="settings_check_alert_window_ok">La fenêtre rouge peut s’afficher par-dessus toute application</string>
-    <string name="settings_check_alert_window_bad">Non autorisée — une défaillance n’apparaît qu’en notification. Autorisez « Afficher par-dessus les autres applications »</string>
+    <string name="settings_check_alert_window_bad">Non autorisée — une défaillance ne s’affiche qu’en notification. Autorisez « Afficher par-dessus les autres applications »</string>
     <string name="settings_check_alarm_volume">Volume du signal d’alerte</string>
     <string name="settings_check_alarm_volume_ok">Volume « %1$s » activé</string>
     <string name="settings_check_alarm_volume_bad">Volume « %1$s » à 0 — le signal d’alerte sera inaudible</string>
@@ -282,7 +282,7 @@
     <string name="settings_alert_sound_help_hint">Lecture actuelle via : %1$s</string>
     <string name="settings_alert_sound_try">Touchez pour écouter</string>
     <string name="settings_alert_sound_selected">Sélectionné — touchez pour réécouter</string>
-    <string name="settings_alert_sound_more">Toujours silencieux ?</string>
+    <string name="settings_alert_sound_more">Toujours aucun son ?</string>
     <string name="settings_alert_reminder_hint">Si le danger persiste</string>
     <string name="settings_sensor_auto_option">Détecter automatiquement</string>
     <string name="settings_sensor_auto_desc">Détecté par le récepteur · capteur %1$s</string>
@@ -370,7 +370,7 @@
     <string name="alert_advice_axle_gap">Vérifiez ce pneu et gonflez-le à la même pression que l’autre</string>
     <string name="alert_advice_slow_leak">Ce pneu a perdu beaucoup plus d’air que les autres cette semaine : vérifiez s’il y a un clou</string>
     <string name="alert_advice_hot_wheel">Un frein frotte peut-être ou un roulement est défectueux — vérifiez au prochain arrêt</string>
-    <string name="alert_advice_sensor_faulty">Les valeurs sautent puis reviennent — le capteur ou sa batterie est défaillant</string>
+    <string name="alert_advice_sensor_faulty">Les valeurs sautent puis reviennent — le capteur ou sa pile est défaillant</string>
     <string name="alert_advice_lost_fault">La pression baissait avant la perte du signal du capteur — arrêtez-vous et vérifiez le pneu</string>
     <string name="alert_window_do_not_repeat">Ne plus répéter</string>
     <string name="alert_window_mate_format">Autre roue : %1$s</string>
