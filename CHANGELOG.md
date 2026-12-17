@@ -6,6 +6,7 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 
 ### Fixed
 - Indonesian alerts now distinguish a pressure drop from a leak and explicitly flag low sensor batteries.
+- Indonesian settings now explain what happens when full-screen alerts are off and describe the sounds used in alert tests.
 
 ## [1.1.7a4] — 2026-12-15
 
