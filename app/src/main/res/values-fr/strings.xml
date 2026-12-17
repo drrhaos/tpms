@@ -240,7 +240,7 @@
     <string name="alert_advice_lost">Le plus souvent, la batterie du capteur est à plat — vérifiez-la quand vous le pourrez</string>
     <string name="alert_advice_high_temp">Le pneu surchauffe — ralentissez</string>
     <string name="alert_advice_low_battery">Faites remplacer la batterie du capteur au prochain entretien</string>
-    <string name="alert_advice_drop">Ralentissez, Arrêtez-vous dans un endroit sûr et inspectez le pneu</string>
+    <string name="alert_advice_drop">Ralentissez, arrêtez-vous dans un endroit sûr et inspectez le pneu</string>
     <string name="alert_window_fault_title">DÉFAILLANCE D’UN PNEU</string>
     <string name="alert_window_fault_subtitle">Arrêtez-vous dans un endroit sûr</string>
     <string name="alert_window_acknowledge">Compris</string>
@@ -369,7 +369,7 @@
     <string name="alert_card_sensor_faulty">Capteur défectueux</string>
     <string name="alert_advice_axle_gap">Vérifiez ce pneu et gonflez-le à la même pression que l’autre</string>
     <string name="alert_advice_slow_leak">Ce pneu a perdu beaucoup plus d’air que les autres cette semaine : vérifiez s’il y a un clou</string>
-    <string name="alert_advice_hot_wheel">un frein frotte peut-être ou un roulement est défectueux — vérifiez au prochain arrêt</string>
+    <string name="alert_advice_hot_wheel">Un frein frotte peut-être ou un roulement est défectueux — vérifiez au prochain arrêt</string>
     <string name="alert_advice_sensor_faulty">Les valeurs sautent puis reviennent — le capteur ou sa batterie est défaillant</string>
     <string name="alert_advice_lost_fault">La pression baissait avant la perte du signal du capteur — arrêtez-vous et vérifiez le pneu</string>
     <string name="alert_window_do_not_repeat">Ne plus répéter</string>
