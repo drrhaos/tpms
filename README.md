@@ -50,6 +50,20 @@ The app auto-detects common TPMS receivers:
 
 If you have multiple USB devices connected, set the preferred dongle VID:PID in Settings.
 
+## Compatibility reports
+
+Which head units, dongles and sensors TPMS Monitor has been run with, as reported by users. Please add yours — also when everything works — through one of two forms:
+
+- [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSenCBW48IBoT8Btg9mXImk0aPJg2nGYt0CYs9o2nG1766PJuA/viewform) — no account needed;
+- [GitHub issue form](https://github.com/drrhaos/tpms/issues/new?template=head_unit_report.yml) — GitHub account needed.
+
+In the app, **Settings → About → Report compatibility** offers both, each as a QR code to scan with your phone, already filled in with the head unit, Android version and dongle (nothing is sent until you submit it).
+
+No reports yet.
+
+| Head unit | Android | Dongle (protocol) | Sensors | Result | Date |
+|---|---|---|---|---|---|
+
 ## Install
 
 ### From GitHub Releases
@@ -147,12 +161,12 @@ See [tools/README.md](tools/README.md) for an AVD profile that approximates a Te
 
 ## Contributing
 
-Bug reports, head unit reports and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md); report security problems as described in [SECURITY.md](SECURITY.md). Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md).
+Bug reports, compatibility reports and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md); report security problems as described in [SECURITY.md](SECURITY.md). Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
 
-Car model: ["Generic Sedan Car"](https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5) by MMC Works, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); rendered images derived from it. Studio HDRI: "Studio Small 09" by Poly Haven (CC0).
+Car model: ["Generic Sedan Car"](https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5) by MMC Works, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); rendered images derived from it. Studio HDRI: "Studio Small 09" by Poly Haven (CC0). QR codes: [QR Code generator library](https://github.com/nayuki/QR-Code-generator) by Project Nayuki (MIT).
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.

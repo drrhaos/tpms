@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Reifenwarnungen sind ausgeblendet — stellen Sie die Kategorie „TPMS-Warnungen“ auf Einblenden</string>
     <string name="settings_section_about">Über die App</string>
     <string name="settings_version">Version</string>
+    <string name="settings_report_compatibility">Kompatibilität melden</string>
+    <string name="settings_report_compatibility_hint">Zeigt ein kurzes Formular zum Ausfüllen (QR-Code für das Handy). Es wird nichts automatisch gesendet.</string>
+    <string name="settings_report_compatibility_no_browser">Kein Browser gefunden – scannen Sie den QR-Code mit dem Handy.</string>
+    <string name="settings_report_compatibility_scan">Mit dem Handy scannen – das Formular öffnet sich bereits ausgefüllt. Geben Sie Ihre Sensoren an und beschreiben Sie, wie gut es funktioniert.</string>
+    <string name="settings_report_compatibility_open">Hier öffnen</string>
+    <string name="settings_report_compatibility_close">Schließen</string>
+    <string name="settings_report_compatibility_qr">QR-Code des Berichtsformulars</string>
+    <string name="settings_report_target_google_hint">Kein Konto nötig.</string>
+    <string name="settings_report_target_github_hint">Zum Senden ist ein GitHub-Konto nötig.</string>
     <string name="settings_service_menu">Servicemenü</string>
     <string name="settings_service_unlocked">Servicemenü freigeschaltet</string>
     <string name="settings_service_lock">Servicemenü ausblenden</string>
@@ -233,7 +242,7 @@
         <item quantity="one">%1$d Punkt braucht Aufmerksamkeit</item>
         <item quantity="other">%1$d Punkte brauchen Aufmerksamkeit</item>
     </plurals>
-    <string name="settings_about_credits">3D-Automodell: „Generic Sedan Car“ von MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">3D-Automodell: „Generic Sedan Car“ von MMC Works (CC BY 4.0). QR-Codes: QR Code generator library von Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Halten Sie an einer sicheren Stelle an und prüfen Sie den Reifen</string>
     <string name="alert_advice_high">Senken Sie den Druck auf den empfohlenen Wert</string>
     <string name="alert_advice_lost">Meist ist die Sensorbatterie leer — Sensor bei Gelegenheit prüfen</string>

@@ -242,6 +242,15 @@
     <string name="settings_check_alert_channel_bad">Тревоги по шинам скрыты — включите для категории «Оповещения TPMS» всплывание</string>
     <string name="settings_section_about">О приложении</string>
     <string name="settings_version">Версия</string>
+    <string name="settings_report_compatibility">Сообщить о совместимости</string>
+    <string name="settings_report_compatibility_hint">Короткая анкета — QR-код для телефона. Ничего не отправляется автоматически.</string>
+    <string name="settings_report_compatibility_no_browser">Браузер не найден — отсканируйте QR-код телефоном.</string>
+    <string name="settings_report_compatibility_scan">Отсканируйте телефоном — форма откроется уже заполненной. Укажите датчики и опишите, как всё работает.</string>
+    <string name="settings_report_compatibility_open">Открыть здесь</string>
+    <string name="settings_report_compatibility_close">Закрыть</string>
+    <string name="settings_report_compatibility_qr">QR-код формы отчёта</string>
+    <string name="settings_report_target_google_hint">Без регистрации.</string>
+    <string name="settings_report_target_github_hint">Чтобы отправить, нужен аккаунт GitHub.</string>
     <string name="settings_service_menu">Сервисное меню</string>
     <string name="settings_service_unlocked">Сервисное меню открыто</string>
     <string name="settings_service_lock">Скрыть сервисное меню</string>
@@ -254,7 +263,7 @@
         <item quantity="many">%1$d пунктов требуют внимания</item>
         <item quantity="other">%1$d пункта требуют внимания</item>
     </plurals>
-    <string name="settings_about_credits">3D-модель автомобиля: «Generic Sedan Car», MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">3D-модель автомобиля: «Generic Sedan Car», MMC Works (CC BY 4.0). QR-коды: QR Code generator library, Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Остановитесь в безопасном месте и проверьте шину</string>
     <string name="alert_advice_high">Снизьте давление до рекомендуемого</string>
     <string name="alert_advice_lost">Чаще всего села батарея датчика — проверьте датчик, когда будет удобно</string>

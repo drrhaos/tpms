@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Тривоги щодо шин приховано — увімкніть для категорії «Сповіщення TPMS» спливання</string>
     <string name="settings_section_about">Про застосунок</string>
     <string name="settings_version">Версія</string>
+    <string name="settings_report_compatibility">Повідомити про сумісність</string>
+    <string name="settings_report_compatibility_hint">Коротка анкета — QR-код для телефона. Нічого не надсилається автоматично.</string>
+    <string name="settings_report_compatibility_no_browser">Браузер не знайдено — відскануйте QR-код телефоном.</string>
+    <string name="settings_report_compatibility_scan">Відскануйте телефоном — форма відкриється вже заповненою. Вкажіть датчики й опишіть, як усе працює.</string>
+    <string name="settings_report_compatibility_open">Відкрити тут</string>
+    <string name="settings_report_compatibility_close">Закрити</string>
+    <string name="settings_report_compatibility_qr">QR-код форми звіту</string>
+    <string name="settings_report_target_google_hint">Без реєстрації.</string>
+    <string name="settings_report_target_github_hint">Щоб надіслати, потрібен обліковий запис GitHub.</string>
     <string name="settings_service_menu">Сервісне меню</string>
     <string name="settings_service_unlocked">Сервісне меню відкрито</string>
     <string name="settings_service_lock">Сховати сервісне меню</string>
@@ -235,7 +244,7 @@
         <item quantity="many">%1$d пунктів потребують уваги</item>
         <item quantity="other">%1$d пункту потребують уваги</item>
     </plurals>
-    <string name="settings_about_credits">3D-модель автомобіля: «Generic Sedan Car», MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">3D-модель автомобіля: «Generic Sedan Car», MMC Works (CC BY 4.0). QR-коди: QR Code generator library, Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Зупиніться в безпечному місці й перевірте шину</string>
     <string name="alert_advice_high">Знизьте тиск до норми</string>
     <string name="alert_advice_lost">Найчастіше сіла батарея датчика — перевірте датчик, коли буде зручно</string>

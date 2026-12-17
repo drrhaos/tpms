@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Peringatan ban tersembunyi — atur kategori “Peringatan TPMS” agar muncul di layar</string>
     <string name="settings_section_about">Tentang</string>
     <string name="settings_version">Versi</string>
+    <string name="settings_report_compatibility">Laporkan kompatibilitas</string>
+    <string name="settings_report_compatibility_hint">Menampilkan formulir singkat untuk diisi (kode QR untuk ponsel Anda). Tidak ada yang dikirim otomatis.</string>
+    <string name="settings_report_compatibility_no_browser">Browser tidak ditemukan — pindai kode QR dengan ponsel Anda.</string>
+    <string name="settings_report_compatibility_scan">Pindai dengan ponsel Anda — formulir terbuka dalam keadaan sudah terisi. Sebutkan sensor Anda dan jelaskan seberapa baik semuanya berfungsi.</string>
+    <string name="settings_report_compatibility_open">Buka di sini</string>
+    <string name="settings_report_compatibility_close">Tutup</string>
+    <string name="settings_report_compatibility_qr">Kode QR formulir laporan</string>
+    <string name="settings_report_target_google_hint">Tidak perlu akun.</string>
+    <string name="settings_report_target_github_hint">Perlu akun GitHub untuk mengirimnya.</string>
     <string name="settings_service_menu">Menu servis</string>
     <string name="settings_service_unlocked">Menu servis terbuka</string>
     <string name="settings_service_lock">Sembunyikan menu servis</string>
@@ -232,7 +241,7 @@
     <plurals name="settings_system_problems">
         <item quantity="other">%1$d item perlu perhatian</item>
     </plurals>
-    <string name="settings_about_credits">Model 3D mobil: “Generic Sedan Car” oleh MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">Model 3D mobil: “Generic Sedan Car” oleh MMC Works (CC BY 4.0). Kode QR: QR Code generator library oleh Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Berhenti di tempat aman dan periksa ban</string>
     <string name="alert_advice_high">Turunkan tekanan ke nilai yang disarankan</string>
     <string name="alert_advice_lost">Biasanya baterai sensor habis — periksa sensor saat sempat</string>

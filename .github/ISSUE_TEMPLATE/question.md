@@ -7,7 +7,7 @@ labels: [question]
 
 **Your question**
 
-<!-- What you want to know or do. For a bug or a head unit report, the other forms ask the right questions. -->
+<!-- What you want to know or do. For a bug or a compatibility report, the other forms ask the right questions. -->
 
 **Device**
 

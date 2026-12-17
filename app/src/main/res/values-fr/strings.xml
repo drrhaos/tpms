@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Les alertes de pneus sont masquées — activez l’affichage de la catégorie « Alertes TPMS »</string>
     <string name="settings_section_about">À propos</string>
     <string name="settings_version">Version</string>
+    <string name="settings_report_compatibility">Signaler la compatibilité</string>
+    <string name="settings_report_compatibility_hint">Affiche un court formulaire à remplir (code QR pour votre téléphone). Rien n’est envoyé automatiquement.</string>
+    <string name="settings_report_compatibility_no_browser">Aucun navigateur trouvé — scannez le code QR avec votre téléphone.</string>
+    <string name="settings_report_compatibility_scan">Scannez avec votre téléphone — le formulaire s’ouvre déjà rempli. Indiquez vos capteurs et décrivez comment tout fonctionne.</string>
+    <string name="settings_report_compatibility_open">Ouvrir ici</string>
+    <string name="settings_report_compatibility_close">Fermer</string>
+    <string name="settings_report_compatibility_qr">Code QR du formulaire de rapport</string>
+    <string name="settings_report_target_google_hint">Aucun compte nécessaire.</string>
+    <string name="settings_report_target_github_hint">Un compte GitHub est nécessaire pour l’envoyer.</string>
     <string name="settings_service_menu">Menu de service</string>
     <string name="settings_service_unlocked">Menu de service déverrouillé</string>
     <string name="settings_service_lock">Masquer le menu de service</string>
@@ -234,7 +243,7 @@
         <item quantity="other">%1$d éléments demandent votre attention</item>
         <item quantity="many">%1$d éléments demandent votre attention</item>
     </plurals>
-    <string name="settings_about_credits">Modèle 3D de voiture : « Generic Sedan Car » par MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">Modèle 3D de voiture : « Generic Sedan Car » par MMC Works (CC BY 4.0). Codes QR : QR Code generator library de Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Arrêtez-vous dans un endroit sûr et vérifiez le pneu</string>
     <string name="alert_advice_high">Rétablissez la pression recommandée</string>
     <string name="alert_advice_lost">Le plus souvent, la pile du capteur est à plat — vérifiez-la quand vous le pourrez</string>

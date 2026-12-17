@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">轮胎警报被隐藏 — 请把“TPMS 警报”类别设为弹出显示</string>
     <string name="settings_section_about">关于</string>
     <string name="settings_version">版本</string>
+    <string name="settings_report_compatibility">报告兼容性</string>
+    <string name="settings_report_compatibility_hint">显示一份待填写的简短表单（手机扫描二维码）。不会自动发送任何内容。</string>
+    <string name="settings_report_compatibility_no_browser">未找到浏览器——请用手机扫描二维码。</string>
+    <string name="settings_report_compatibility_scan">用手机扫描——表单打开时已填好。请写明您的传感器，并描述使用效果。</string>
+    <string name="settings_report_compatibility_open">在此打开</string>
+    <string name="settings_report_compatibility_close">关闭</string>
+    <string name="settings_report_compatibility_qr">报告表单的二维码</string>
+    <string name="settings_report_target_google_hint">无需账号。</string>
+    <string name="settings_report_target_github_hint">需要 GitHub 账号才能提交。</string>
     <string name="settings_service_menu">维修菜单</string>
     <string name="settings_service_unlocked">维修菜单已解锁</string>
     <string name="settings_service_lock">隐藏维修菜单</string>
@@ -232,7 +241,7 @@
     <plurals name="settings_system_problems">
         <item quantity="other">%1$d 项需要注意</item>
     </plurals>
-    <string name="settings_about_credits">汽车 3D 模型：MMC Works 的“Generic Sedan Car”（CC BY 4.0）。</string>
+    <string name="settings_about_credits">汽车 3D 模型：MMC Works 的“Generic Sedan Car”（CC BY 4.0）。二维码：Project Nayuki 的 QR Code generator library（MIT）。</string>
     <string name="alert_advice_low">请在安全处停车并检查轮胎</string>
     <string name="alert_advice_high">请把气压降到推荐值</string>
     <string name="alert_advice_lost">通常是传感器电池耗尽——方便时检查传感器</string>

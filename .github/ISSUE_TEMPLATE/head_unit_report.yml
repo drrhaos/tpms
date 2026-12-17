@@ -1,34 +1,67 @@
-name: Head unit report
-description: Tell us how TPMS Monitor works on your head unit — recognised platform, sleep, widgets.
+# Field ids title/unit/android/app/dongle/headunit-line are prefilled by installed app
+# versions (CompatibilityReportLink): never rename or remove them.
+name: Compatibility report
+description: Which head unit, dongle and sensors you use, and how well TPMS Monitor works with them.
+title: "Compatibility: "
 labels: [head unit]
 body:
   - type: markdown
     attributes:
       value: |
-        Most head unit platforms were never tested on real hardware, so a report from your car helps everyone with the same unit.
-        The diagnostic report has a line that starts with `Head unit:` — that line matters most.
+        Most head units, dongles and sensors were never tested on real hardware, so a report from your car helps everyone with the same setup — also when everything works.
 
-        **Please record the event log before you report** — without it the report has no events:
-        1. Settings → tap **Version** seven times → **Service menu** → turn on **Record event log** (and **Debug tools**).
-        2. Use the head unit as usual: switch the ignition off, wait, switch it on.
-        3. Without closing the app: **Service menu → Open debug console → Share full** (or **Export full report**) and attach the file here.
+        **Easiest way:** in the app, **Settings → About → Report compatibility** offers two forms, each as a QR code to scan with your phone and already filled in with the head unit, Android version and dongle: the [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSenCBW48IBoT8Btg9mXImk0aPJg2nGYt0CYs9o2nG1766PJuA/viewform) — no account needed — or this GitHub form, which needs a GitHub account.
 
-        The log keeps the last 500 events and only while the app runs — export it before the app is closed or the head unit sleeps. It holds device, dongle and sensor data, no personal data; look it over before posting.
-
-        If the head unit's firmware closed the app in sleep, the events before the sleep are gone — export right after waking anyway: the report still shows that the service was killed in sleep.
+        A diagnostic log is optional. If something does not work it helps a lot — see the last field.
   - type: input
     id: unit
     attributes:
       label: Head unit
-      description: Brand and model as sold.
+      description: Opened from the app, this holds what the device reports about itself — please correct it to the brand and model as sold (or phone / tablet model).
       placeholder: "Joying 10.1\" UIS7862"
     validations:
       required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: "10 (API 29)"
+  - type: input
+    id: app
+    attributes:
+      label: App version
+      description: Settings → About → Version.
+      placeholder: "1.1.7"
   - type: textarea
     id: headunit-line
     attributes:
-      label: The "Head unit:" line from the diagnostic report
+      label: Device information
+      description: Filled in when opened from the app. Otherwise, the lines from the diagnostic report starting with `Device:` and `Head unit:`.
       render: text
+  - type: input
+    id: dongle
+    attributes:
+      label: USB dongle
+      description: Brand / model or VID:PID as the app shows it, and the protocol (HID, Serial 0x55AA or Deelife) if you know it.
+      placeholder: "TPMS (1A86:7523), Serial 0x55AA"
+    validations:
+      required: true
+  - type: input
+    id: sensors
+    attributes:
+      label: Sensors
+      description: Brand or type, external (on the valve cap) or internal (inside the tyre), and how many.
+      placeholder: "4 external cap sensors from the dongle kit"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - "Works fully"
+        - "Works, with problems (describe below)"
+        - "Does not work"
     validations:
       required: true
   - type: dropdown
@@ -43,6 +76,11 @@ body:
     validations:
       required: true
   - type: textarea
+    id: problems
+    attributes:
+      label: What does not work
+      description: Wrong or missing wheels, values, alerts, the dongle not found, monitoring stopping — what you saw and when.
+  - type: textarea
     id: steps
     attributes:
       label: Setup steps
@@ -55,6 +93,12 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: Full diagnostic report
-      description: Attach the exported file (drag it here), or paste it.
+      label: Full diagnostic report (optional)
+      description: |
+        Helps a lot if something does not work. To record it:
+        1. Settings → tap **Version** seven times → **Service menu** → turn on **Record event log** (and **Debug tools**).
+        2. Use the head unit as usual: switch the ignition off, wait, switch it on.
+        3. Without closing the app: **Service menu → Open debug console → Share full** (or **Export full report**) and attach the file here (drag it in), or paste it.
+
+        The log keeps the last 500 events and only while the app runs — export it before the app is closed or the head unit sleeps. If the firmware closed the app in sleep, export right after waking anyway: the report still shows that the service was killed in sleep. It holds device, dongle and sensor data, no personal data; look it over before posting.
       render: text

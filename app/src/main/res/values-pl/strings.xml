@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Alerty opon są ukryte — ustaw kategorię „Alerty TPMS” tak, aby wyskakiwała</string>
     <string name="settings_section_about">O aplikacji</string>
     <string name="settings_version">Wersja</string>
+    <string name="settings_report_compatibility">Zgłoś zgodność</string>
+    <string name="settings_report_compatibility_hint">Pokazuje krótki formularz do wypełnienia (kod QR dla telefonu). Nic nie jest wysyłane automatycznie.</string>
+    <string name="settings_report_compatibility_no_browser">Nie znaleziono przeglądarki — zeskanuj kod QR telefonem.</string>
+    <string name="settings_report_compatibility_scan">Zeskanuj telefonem — formularz otworzy się już wypełniony. Podaj czujniki i opisz, jak wszystko działa.</string>
+    <string name="settings_report_compatibility_open">Otwórz tutaj</string>
+    <string name="settings_report_compatibility_close">Zamknij</string>
+    <string name="settings_report_compatibility_qr">Kod QR formularza zgłoszenia</string>
+    <string name="settings_report_target_google_hint">Konto nie jest potrzebne.</string>
+    <string name="settings_report_target_github_hint">Do wysłania potrzebne jest konto GitHub.</string>
     <string name="settings_service_menu">Menu serwisowe</string>
     <string name="settings_service_unlocked">Menu serwisowe odblokowane</string>
     <string name="settings_service_lock">Ukryj menu serwisowe</string>
@@ -235,7 +244,7 @@
         <item quantity="many">%1$d pozycji wymaga uwagi</item>
         <item quantity="other">%1$d pozycji wymaga uwagi</item>
     </plurals>
-    <string name="settings_about_credits">Model 3D samochodu: „Generic Sedan Car” autorstwa MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">Model 3D samochodu: „Generic Sedan Car” autorstwa MMC Works (CC BY 4.0). Kody QR: QR Code generator library, Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Zatrzymaj się w bezpiecznym miejscu i sprawdź oponę</string>
     <string name="alert_advice_high">Obniż ciśnienie do zalecanej wartości</string>
     <string name="alert_advice_lost">Najczęściej wyczerpała się bateria czujnika — sprawdź go, gdy będzie okazja</string>
