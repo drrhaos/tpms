@@ -4,11 +4,14 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 
 ## [Unreleased]
 
+## [1.1.7a5] — 2026-12-17
+
 ### Added
 - **Report compatibility** in Settings → About: a short form, filled in with the head unit, Android version and the connected dongle, shown as a QR code to scan with your phone (many head units have no browser) or opened here. Choose the Google Form (no account needed) or GitHub (GitHub account needed). You add the sensors and how well it works; nothing is sent until you submit it.
 
 ### Fixed
 - Indonesian alerts now distinguish a pressure drop from a leak and explicitly flag low sensor batteries.
+- French: the whole translation reviewed by a native speaker — clearer alerts and setup steps, “pile” for the sensor battery, a separate short label for an overheated tyre (SURCHAUFFE).
 
 ### Project
 - The *Head unit report* GitHub form is now a *Compatibility report* (head unit, Android and app version, dongle, sensors and the result; the diagnostic log is optional), the alternative to the Google Form for GitHub users.
