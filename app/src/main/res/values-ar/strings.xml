@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">تنبيهات الإطارات مخفية — اضبط فئة «تنبيهات TPMS» لتظهر على الشاشة</string>
     <string name="settings_section_about">حول التطبيق</string>
     <string name="settings_version">الإصدار</string>
+    <string name="settings_report_compatibility">الإبلاغ عن التوافق</string>
+    <string name="settings_report_compatibility_hint">يعرض نموذجًا قصيرًا لتعبئته (رمز QR لهاتفك). لا يُرسل أي شيء تلقائيًا.</string>
+    <string name="settings_report_compatibility_no_browser">لم يُعثر على متصفح — امسح رمز QR بهاتفك.</string>
+    <string name="settings_report_compatibility_scan">امسح الرمز بهاتفك — سيُفتح النموذج مملوءًا مسبقًا. حدّد الحساسات وصِف كيف يعمل كل شيء.</string>
+    <string name="settings_report_compatibility_open">افتح هنا</string>
+    <string name="settings_report_compatibility_close">إغلاق</string>
+    <string name="settings_report_compatibility_qr">رمز QR لنموذج التقرير</string>
+    <string name="settings_report_target_google_hint">لا حاجة إلى حساب.</string>
+    <string name="settings_report_target_github_hint">يلزم حساب GitHub لإرساله.</string>
     <string name="settings_service_menu">قائمة الخدمة</string>
     <string name="settings_service_unlocked">فُتحت قائمة الخدمة</string>
     <string name="settings_service_lock">إخفاء قائمة الخدمة</string>
@@ -237,7 +246,7 @@
         <item quantity="many">%1$d بندًا يحتاج إلى انتباه</item>
         <item quantity="other">%1$d بند يحتاج إلى انتباه</item>
     </plurals>
-    <string name="settings_about_credits">نموذج السيارة ثلاثي الأبعاد: «Generic Sedan Car» من MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">نموذج السيارة ثلاثي الأبعاد: «Generic Sedan Car» من MMC Works (CC BY 4.0). رموز QR: مكتبة QR Code generator من Project Nayuki ‏(MIT).</string>
     <string name="alert_advice_low">توقّف في مكان آمن وافحص الإطار</string>
     <string name="alert_advice_high">اخفض الضغط إلى القيمة الموصى بها</string>
     <string name="alert_advice_lost">غالبًا ما تكون بطارية الحساس فارغة — افحصه عندما تتمكن</string>

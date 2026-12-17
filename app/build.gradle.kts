@@ -114,6 +114,9 @@ dependencies {
 
     implementation(libs.datastore.preferences)
 
+    // QR code of the compatibility report link (pure Java, MIT).
+    implementation(libs.qrcodegen)
+
     testImplementation(libs.turbine)
     testImplementation(libs.mockk)
     testImplementation(libs.kotlinx.coroutines.test)

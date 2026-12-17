@@ -15,17 +15,8 @@ class DongleDetector @Inject constructor(
     private var lastLogSignature: String? = null
 
     fun findDongle(devices: Collection<UsbDevice>, preferredVidPid: String? = null): UsbDevice? {
-        val pool = if (!preferredVidPid.isNullOrBlank()) {
-            val preferred = devices.filter { UsbDeviceInfo.vidPid(it) == preferredVidPid }
-            if (preferred.isNotEmpty()) preferred else devices
-        } else {
-            devices
-        }
-        val candidates = pool.mapNotNull { device ->
-            val score = scoreDevice(device)
-            if (score > 0) device to score else null
-        }
-        if (candidates.isEmpty()) {
+        val best = bestCandidate(devices, preferredVidPid)
+        if (best == null) {
             val signature = "none:" + devices.map { UsbDeviceInfo.vidPid(it) }.sorted().joinToString(",")
             logOnce(signature) {
                 debugLog.usb(TAG, "No supported dongle among ${devices.size} USB device(s)")
@@ -35,12 +26,28 @@ class DongleDetector @Inject constructor(
             }
             return null
         }
-        val best = candidates.maxBy { it.second }.first
         val signature = "sel:${UsbDeviceInfo.vidPid(best)}"
         logOnce(signature) {
             debugLog.usb(TAG, "Selected dongle: ${UsbDeviceInfo.shortLabel(best)} (score=${scoreDevice(best)})")
         }
         return best
+    }
+
+    /**
+     * The dongle [findDongle] would pick, without logging: safe to call from outside the service loop
+     * (e.g. the settings screen), which must not touch the loop's log-once state.
+     */
+    fun bestCandidate(devices: Collection<UsbDevice>, preferredVidPid: String? = null): UsbDevice? {
+        val pool = if (!preferredVidPid.isNullOrBlank()) {
+            val preferred = devices.filter { UsbDeviceInfo.vidPid(it) == preferredVidPid }
+            if (preferred.isNotEmpty()) preferred else devices
+        } else {
+            devices
+        }
+        return pool.mapNotNull { device ->
+            val score = scoreDevice(device)
+            if (score > 0) device to score else null
+        }.maxByOrNull { it.second }?.first
     }
 
     private fun logOnce(signature: String, block: () -> Unit) {

@@ -1,11 +1,17 @@
 package com.tpms.app.ui.settings
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.net.Uri
+import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tpms.app.R
+import com.tpms.app.data.diagnostics.SystemDiagnostics
 import com.tpms.app.data.persistence.ServiceHeartbeatStore
 import com.tpms.app.data.repository.TpmsRepository
 import com.tpms.app.data.settings.AppLanguage
@@ -14,16 +20,19 @@ import com.tpms.app.data.settings.SettingsExporter
 import com.tpms.app.data.settings.SettingsLimits
 import com.tpms.app.data.settings.SettingsStore
 import com.tpms.app.data.settings.TeyesChecklist
+import com.tpms.app.data.usb.DongleDetector
 import com.tpms.app.data.usb.UsbConnection
 import com.tpms.app.data.usb.UsbDebugLog
 import com.tpms.app.data.usb.UsbDeviceInfo
 import com.tpms.app.domain.AlertPresentation
 import com.tpms.app.domain.AlertSoundRoute
+import com.tpms.app.domain.CompatibilityReportLink
 import com.tpms.app.domain.PressureCalibration
 import com.tpms.app.domain.PressureTarget
 import com.tpms.app.domain.WheelAssignment
 import com.tpms.app.domain.WheelLayout
 import com.tpms.app.domain.model.AlertLevel
+import com.tpms.app.domain.model.DongleProtocol
 import com.tpms.app.domain.model.DongleProtocolMode
 import com.tpms.app.domain.model.OverlayPosition
 import com.tpms.app.domain.model.PressureUnit
@@ -47,6 +56,8 @@ import com.tpms.app.ui.widget.WidgetPinResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -55,6 +66,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Shared by the settings screens (main, sensors, system check, service menu). Every change is
@@ -72,6 +84,8 @@ class SettingsViewModel @Inject constructor(
     private val floatingOverlayController: FloatingOverlayController,
     private val alertCoordinator: AlertCoordinator,
     private val alertSoundPlayer: AlertSoundPlayer,
+    private val systemDiagnostics: SystemDiagnostics,
+    private val dongleDetector: DongleDetector,
     heartbeatStore: ServiceHeartbeatStore
 ) : ViewModel() {
 
@@ -396,6 +410,108 @@ class SettingsViewModel @Inject constructor(
     val versionName: String = runCatching {
         context.packageManager.getPackageInfo(context.packageName, 0).versionName
     }.getOrNull().orEmpty()
+
+    /** The compatibility report dialog: the pre-filled link of each form, its QR code and the chosen form. */
+    data class CompatibilityReport(
+        val links: Map<CompatibilityReportLink.Target, String>,
+        /** A target is missing when its code could not be made; the dialog then offers only "Open here". */
+        val qrCodes: Map<CompatibilityReportLink.Target, Bitmap>,
+        val selected: CompatibilityReportLink.Target = CompatibilityReportLink.Target.GOOGLE_FORM,
+        /** "Open here" found no browser: the dialog asks to scan the code instead. */
+        val noBrowser: Boolean = false
+    ) {
+        val link: String get() = links.getValue(selected)
+        val qrCode: Bitmap? get() = qrCodes[selected]
+    }
+
+    private val _compatibilityReport = MutableStateFlow<CompatibilityReport?>(null)
+    val compatibilityReport: StateFlow<CompatibilityReport?> = _compatibilityReport.asStateFlow()
+
+    private var reportJob: Job? = null
+
+    /**
+     * Shows the compatibility report form, filled in with this device and its dongle, as a QR code for
+     * a phone (many head units have no browser) and a link to open here: the Google Form (no account
+     * needed) or the GitHub issue form (a GitHub account needed). The user answers
+     * the rest and submits it; nothing is sent by the app.
+     */
+    fun reportCompatibility() {
+        // A second tap while the dialog is being built would stack a second one.
+        if (reportJob?.isActive == true || _compatibilityReport.value != null) return
+        reportJob = viewModelScope.launch {
+            // Reads the head unit signals (files, packages) and the USB device list, draws the codes:
+            // off the main thread.
+            _compatibilityReport.value = withContext(Dispatchers.IO) {
+                val fields = compatibilityFields()
+                val links = CompatibilityReportLink.Target.entries.associateWith {
+                    CompatibilityReportLink.build(fields, it)
+                }
+                val qrCodes = links.mapNotNull { (target, link) ->
+                    runCatching { CompatibilityQrCode.bitmap(link) }.getOrNull()?.let { target to it }
+                }.toMap()
+                CompatibilityReport(links, qrCodes)
+            }
+        }
+    }
+
+    fun openCompatibilityReport() {
+        val report = _compatibilityReport.value ?: return
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(report.link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            context.startActivity(intent)
+            _compatibilityReport.value = null
+        } catch (_: ActivityNotFoundException) {
+            // Said in the dialog: a snackbar would sit behind it.
+            _compatibilityReport.value = report.copy(noBrowser = true)
+        }
+    }
+
+    fun selectCompatibilityTarget(target: CompatibilityReportLink.Target) {
+        val report = _compatibilityReport.value ?: return
+        _compatibilityReport.value = report.copy(selected = target, noBrowser = false)
+    }
+
+    fun closeCompatibilityReport() {
+        _compatibilityReport.value = null
+    }
+
+    private fun compatibilityFields(): CompatibilityReportLink.Fields {
+        val dongle = currentDongle()
+        return CompatibilityReportLink.Fields(
+            unit = CompatibilityReportLink.deviceName(Build.MANUFACTURER.orEmpty(), Build.MODEL.orEmpty()),
+            android = "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
+            appVersion = versionName,
+            techInfo = systemDiagnostics.compatibilityLines().joinToString("\n"),
+            dongle = dongle.label,
+            protocol = CompatibilityReportLink.protocolChoice(dongle.protocol)
+        )
+    }
+
+    private class DongleInfo(val label: String, val protocol: DongleProtocol?)
+
+    /**
+     * The open session's dongle with its protocol, else a supported dongle that is plugged in
+     * (protocol unknown until it is opened), else nothing for the user to fill in. No serial number.
+     */
+    private fun currentDongle(): DongleInfo = runCatching {
+        val session = repository.activeSession()?.takeIf { !it.isClosed }
+        val devices = usbConnection.listAllDevices()
+        val device = if (session != null) {
+            devices.firstOrNull { it.deviceName == session.deviceName }
+        } else {
+            // Not repository.findDongle(): that logs and shares the service loop's log-once state.
+            dongleDetector.bestCandidate(devices, settingsStore.preferredUsbVidPid.value)
+        }
+        val label = device?.let {
+            val name = listOfNotNull(it.manufacturerName, it.productName)
+                .map(String::trim)
+                .filter(String::isNotEmpty)
+                .distinct()
+                .joinToString(" ")
+            if (name.isEmpty()) UsbDeviceInfo.vidPid(it) else "$name (${UsbDeviceInfo.vidPid(it)})"
+        } ?: session?.vidPid
+        DongleInfo(label.orEmpty(), session?.protocol)
+    }.getOrDefault(DongleInfo("", null))
 
     /** Seven taps on the version unlock the service menu, as on Android's build number. */
     fun onVersionTapped() {

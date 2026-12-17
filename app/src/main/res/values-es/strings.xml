@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Las alertas de neumáticos están ocultas — configure la categoría «Alertas de TPMS» para que aparezca</string>
     <string name="settings_section_about">Acerca de</string>
     <string name="settings_version">Versión</string>
+    <string name="settings_report_compatibility">Informar de compatibilidad</string>
+    <string name="settings_report_compatibility_hint">Muestra un formulario breve para rellenar (código QR para su teléfono). No se envía nada automáticamente.</string>
+    <string name="settings_report_compatibility_no_browser">No se encontró ningún navegador: escanee el código QR con su teléfono.</string>
+    <string name="settings_report_compatibility_scan">Escanee con su teléfono: el formulario se abre ya rellenado. Indique sus sensores y describa qué tal funciona.</string>
+    <string name="settings_report_compatibility_open">Abrir aquí</string>
+    <string name="settings_report_compatibility_close">Cerrar</string>
+    <string name="settings_report_compatibility_qr">Código QR del formulario de informe</string>
+    <string name="settings_report_target_google_hint">No se necesita cuenta.</string>
+    <string name="settings_report_target_github_hint">Para enviarlo se necesita una cuenta de GitHub.</string>
     <string name="settings_service_menu">Menú de servicio</string>
     <string name="settings_service_unlocked">Menú de servicio desbloqueado</string>
     <string name="settings_service_lock">Ocultar menú de servicio</string>
@@ -234,7 +243,7 @@
         <item quantity="other">%1$d elementos requieren atención</item>
         <item quantity="many">%1$d elementos requieren atención</item>
     </plurals>
-    <string name="settings_about_credits">Modelo 3D del coche: «Generic Sedan Car» de MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">Modelo 3D del coche: «Generic Sedan Car» de MMC Works (CC BY 4.0). Códigos QR: QR Code generator library de Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Deténgase en un lugar seguro y revise el neumático</string>
     <string name="alert_advice_high">Baje la presión al valor recomendado</string>
     <string name="alert_advice_lost">Lo más habitual es que la batería del sensor esté agotada: revíselo cuando pueda</string>

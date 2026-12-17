@@ -68,6 +68,15 @@ class SystemDiagnostics @Inject constructor(
         )
     }.getOrElse { listOf("System info unavailable: ${it.message}") }
 
+    /**
+     * Device, "Head unit:" and build fingerprint lines for the compatibility report form; the app and
+     * Android versions have their own questions there. What the device says about itself, no sensor
+     * ids, location or account data.
+     */
+    fun compatibilityLines(): List<String> = runCatching {
+        listOf(deviceInfo(), headUnitInfo(), "Fingerprint: ${Build.FINGERPRINT}")
+    }.getOrElse { listOf("System info unavailable: ${it.message}") }
+
     private fun appInfo(): String {
         val pm = context.packageManager
         val pkg = context.packageName

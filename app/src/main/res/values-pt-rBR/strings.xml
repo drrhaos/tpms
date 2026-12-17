@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Os alertas dos pneus estão ocultos — configure a categoria “Alertas do TPMS” para aparecer na tela</string>
     <string name="settings_section_about">Sobre</string>
     <string name="settings_version">Versão</string>
+    <string name="settings_report_compatibility">Informar compatibilidade</string>
+    <string name="settings_report_compatibility_hint">Mostra um formulário curto para preencher (código QR para o celular). Nada é enviado automaticamente.</string>
+    <string name="settings_report_compatibility_no_browser">Nenhum navegador encontrado — escaneie o código QR com o celular.</string>
+    <string name="settings_report_compatibility_scan">Escaneie com o celular — o formulário abre já preenchido. Informe seus sensores e descreva como tudo funciona.</string>
+    <string name="settings_report_compatibility_open">Abrir aqui</string>
+    <string name="settings_report_compatibility_close">Fechar</string>
+    <string name="settings_report_compatibility_qr">Código QR do formulário de relatório</string>
+    <string name="settings_report_target_google_hint">Não precisa de conta.</string>
+    <string name="settings_report_target_github_hint">É preciso uma conta do GitHub para enviar.</string>
     <string name="settings_service_menu">Menu de serviço</string>
     <string name="settings_service_unlocked">Menu de serviço desbloqueado</string>
     <string name="settings_service_lock">Ocultar menu de serviço</string>
@@ -234,7 +243,7 @@
         <item quantity="other">%1$d itens precisam de atenção</item>
         <item quantity="many">%1$d itens precisam de atenção</item>
     </plurals>
-    <string name="settings_about_credits">Modelo 3D do carro: “Generic Sedan Car” de MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">Modelo 3D do carro: “Generic Sedan Car” de MMC Works (CC BY 4.0). Códigos QR: QR Code generator library, de Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Pare em um lugar seguro e verifique o pneu</string>
     <string name="alert_advice_high">Reduza a pressão ao valor recomendado</string>
     <string name="alert_advice_lost">Na maioria das vezes a bateria do sensor acabou — verifique quando puder</string>

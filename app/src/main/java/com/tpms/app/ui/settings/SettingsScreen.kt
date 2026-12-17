@@ -2,24 +2,38 @@ package com.tpms.app.ui.settings
 
 import android.widget.Toast
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -29,6 +43,7 @@ import com.tpms.app.R
 import com.tpms.app.data.settings.AppLanguage
 import com.tpms.app.domain.AlertPresentation
 import com.tpms.app.domain.AlertSoundRoute
+import com.tpms.app.domain.CompatibilityReportLink
 import com.tpms.app.domain.PressureTarget
 import com.tpms.app.domain.WheelLayout
 import com.tpms.app.domain.model.AlertLevel
@@ -68,6 +83,7 @@ fun SettingsScreen(
     val serviceMenuUnlocked by viewModel.serviceMenuUnlocked.collectAsState()
     val message by viewModel.message.collectAsState()
     val calibrationProposal by viewModel.calibrationProposalKpa.collectAsState()
+    val compatibilityReport by viewModel.compatibilityReport.collectAsState()
 
     RefreshSetupStatusOnResume(viewModel)
 
@@ -88,6 +104,15 @@ fun SettingsScreen(
                     Text(stringResource(android.R.string.cancel))
                 }
             }
+        )
+    }
+
+    compatibilityReport?.let { report ->
+        CompatibilityReportDialog(
+            report = report,
+            onSelect = viewModel::selectCompatibilityTarget,
+            onOpen = viewModel::openCompatibilityReport,
+            onClose = viewModel::closeCompatibilityReport
         )
     }
 
@@ -257,6 +282,12 @@ fun SettingsScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+            SettingsGroupDivider()
+            SettingsActionRow(
+                label = stringResource(R.string.settings_report_compatibility),
+                description = stringResource(R.string.settings_report_compatibility_hint),
+                onClick = viewModel::reportCompatibility
+            )
             if (serviceMenuUnlocked) {
                 SettingsGroupDivider()
                 SettingsNavigationRow(
@@ -267,6 +298,112 @@ fun SettingsScreen(
         }
     }
 }
+
+/** The pre-filled report form as a QR code for a phone, and a button to open it on this device. */
+@Composable
+private fun CompatibilityReportDialog(
+    report: SettingsViewModel.CompatibilityReport,
+    onSelect: (CompatibilityReportLink.Target) -> Unit,
+    onOpen: () -> Unit,
+    onClose: () -> Unit
+) {
+    val qrCode = remember(report.qrCode) { report.qrCode?.asImageBitmap() }
+    val qrSize = qrCode?.let { qrDisplaySize(it.width) }
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.settings_report_compatibility)) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                val targets = CompatibilityReportLink.Target.entries
+                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                    targets.forEachIndexed { index, target ->
+                        SegmentedButton(
+                            selected = target == report.selected,
+                            onClick = { onSelect(target) },
+                            shape = SegmentedButtonDefaults.itemShape(index, targets.size)
+                        ) {
+                            Text(stringResource(target.labelRes()), maxLines = 1)
+                        }
+                    }
+                }
+                Text(
+                    text = stringResource(report.selected.hintRes()),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 6.dp, bottom = 12.dp)
+                )
+                if (qrCode != null && qrSize != null) {
+                    // A small bitmap, one pixel per module: scaled up without smoothing so it stays sharp.
+                    Image(
+                        bitmap = qrCode,
+                        contentDescription = stringResource(R.string.settings_report_compatibility_qr),
+                        filterQuality = FilterQuality.None,
+                        modifier = Modifier.size(qrSize)
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_report_compatibility_scan),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
+                }
+                if (report.noBrowser) {
+                    Text(
+                        text = stringResource(R.string.settings_report_compatibility_no_browser),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onOpen) {
+                Text(stringResource(R.string.settings_report_compatibility_open))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onClose) {
+                Text(stringResource(R.string.settings_report_compatibility_close))
+            }
+        }
+    )
+}
+
+@StringRes
+private fun CompatibilityReportLink.Target.labelRes(): Int = when (this) {
+    CompatibilityReportLink.Target.GOOGLE_FORM -> R.string.settings_report_target_google
+    CompatibilityReportLink.Target.GITHUB -> R.string.settings_report_target_github
+}
+
+/** Under the selector: no account for the Google Form, a GitHub account for GitHub. */
+@StringRes
+private fun CompatibilityReportLink.Target.hintRes(): Int = when (this) {
+    CompatibilityReportLink.Target.GOOGLE_FORM -> R.string.settings_report_target_google_hint
+    CompatibilityReportLink.Target.GITHUB -> R.string.settings_report_target_github_hint
+}
+
+/**
+ * As large as the dialog allows (the screen's short side less room for the title, form selector,
+ * text and buttons, at most [QR_MAX_SIZE_DP]), in whole screen pixels per module so every module is
+ * equally wide.
+ */
+@Composable
+private fun qrDisplaySize(modules: Int): Dp {
+    val configuration = LocalConfiguration.current
+    val density = LocalDensity.current
+    val shortSideDp = minOf(configuration.screenWidthDp, configuration.screenHeightDp)
+    val availableDp = (shortSideDp - QR_DIALOG_CHROME_DP).coerceIn(QR_MIN_SIZE_DP, QR_MAX_SIZE_DP)
+    val availablePx = with(density) { availableDp.dp.roundToPx() }
+    val pixelsPerModule = (availablePx / modules.coerceAtLeast(1)).coerceAtLeast(1)
+    return with(density) { (pixelsPerModule * modules).toDp() }
+}
+
+private const val QR_DIALOG_CHROME_DP = 260
+private const val QR_MIN_SIZE_DP = 120
+private const val QR_MAX_SIZE_DP = 400
 
 private fun LazyListScope.systemSection(problems: Int, onOpenSystemCheck: () -> Unit) {
     settingsSection(title = null) {
