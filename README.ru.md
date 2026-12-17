@@ -50,6 +50,20 @@ Android-приложение для постоянного контроля да
 
 Если к устройству подключено несколько USB-устройств, укажите VID:PID нужного приёмника в настройках.
 
+## Отчёты о совместимости
+
+С какими магнитолами, приёмниками и датчиками работает TPMS Monitor — по отчётам пользователей. Пожалуйста, пришлите свой, даже если всё работает, — через одну из двух форм:
+
+- [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSenCBW48IBoT8Btg9mXImk0aPJg2nGYt0CYs9o2nG1766PJuA/viewform) — без регистрации;
+- [GitHub](https://github.com/drrhaos/tpms/issues/new?template=head_unit_report.yml) — нужен аккаунт GitHub.
+
+В приложении пункт **Настройки → О приложении → Сообщить о совместимости** предлагает обе, каждую QR-кодом для телефона, уже заполненной данными магнитолы, версии Android и приёмника (ничего не отправляется, пока вы сами не нажмёте кнопку).
+
+Отчётов пока нет.
+
+| Магнитола | Android | Приёмник (протокол) | Датчики | Результат | Дата |
+|---|---|---|---|---|---|
+
 ## Установка
 
 ### Из GitHub Releases
@@ -147,12 +161,12 @@ adb logcat -s TPMS_HID TPMS_RAW TPMS_WIDGET BootReceiver
 
 ## Участие в проекте
 
-Сообщения об ошибках, отчёты о магнитолах и pull request'ы приветствуются — см. [CONTRIBUTING.md](CONTRIBUTING.md) (на английском). Соблюдайте [Code of Conduct](CODE_OF_CONDUCT.md); об уязвимостях сообщайте, как описано в [SECURITY.md](SECURITY.md). Доступность: [ACCESSIBILITY.md](ACCESSIBILITY.md).
+Сообщения об ошибках, отчёты о совместимости и pull request'ы приветствуются — см. [CONTRIBUTING.md](CONTRIBUTING.md) (на английском). Соблюдайте [Code of Conduct](CODE_OF_CONDUCT.md); об уязвимостях сообщайте, как описано в [SECURITY.md](SECURITY.md). Доступность: [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ## Лицензия
 
 MIT — см. [LICENSE](LICENSE).
 
-Модель автомобиля: [«Generic Sedan Car»](https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5), автор MMC Works, лицензия [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); изображения сделаны на её основе. Студийный HDRI: «Studio Small 09», Poly Haven (CC0).
+Модель автомобиля: [«Generic Sedan Car»](https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5), автор MMC Works, лицензия [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); изображения сделаны на её основе. Студийный HDRI: «Studio Small 09», Poly Haven (CC0). QR-коды: [QR Code generator library](https://github.com/nayuki/QR-Code-generator), Project Nayuki (MIT).
 
 Изменения по версиям — в [CHANGELOG.md](CHANGELOG.md).
