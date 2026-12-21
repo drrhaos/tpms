@@ -4,6 +4,9 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 
 ## [Unreleased]
 
+### Fixed
+- Simplified Chinese: clearer tyre-monitoring, sensor-loss, low-battery and sensor-fault alerts; more natural head-unit setup steps; consistent “你” form of address (#14).
+
 ## [1.1.7a5] — 2026-12-17
 
 ### Added
