@@ -4,9 +4,12 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 
 ## [Unreleased]
 
+## [1.1.7a6] — 2026-12-22
+
 ### Fixed
 - Simplified Chinese: clearer tyre-monitoring, sensor-loss, low-battery and sensor-fault alerts; more natural head-unit setup steps; consistent “你” form of address (#14).
 - Indonesian settings now explain what happens when full-screen alerts are off and describe the sounds used in alert tests.
+- Polish: clearer short alert labels (low battery, high temperature, pressure drop, slow leak), alert advice and settings hints; menu names match the Polish Android wording.
 
 ## [1.1.7a5] — 2026-12-17
 
