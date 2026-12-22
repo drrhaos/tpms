@@ -126,7 +126,7 @@
     <string name="settings_teyes_manual_overlay">Buka: Pengaturan Teyes → Aplikasi → TPMS → Tampilkan di atas aplikasi lain.</string>
     <string name="settings_silent_startup">Mulai senyap saat dinyalakan</string>
     <string name="settings_floating_overlay">Panel mini di atas aplikasi lain</string>
-    <string name="settings_critical_alerts_fullscreen">Saat bahaya — jendela merah selayar penuh</string>
+    <string name="settings_critical_alerts_fullscreen">Tampilkan peringatan bahaya dalam layar penuh</string>
     <string name="settings_preferred_usb_dongle">Dongle USB pilihan</string>
     <string name="settings_stale_frame_timeout">Sambung ulang tanpa frame valid</string>
     <string name="settings_min_live_wheel_pressure">Tekanan min. roda aktif, kPa</string>
@@ -143,7 +143,7 @@
     <string name="settings_section_alerts">Sinyal peringatan</string>
     <string name="settings_floating_overlay_hint">Tekanan ban di atas navigasi dan aplikasi lain</string>
     <string name="settings_silent_startup_hint">Mulai di latar belakang tanpa membuka jendela aplikasi.</string>
-    <string name="settings_critical_alerts_fullscreen_hint">Di atas navigasi dan aplikasi apa pun. Jika mati — hanya notifikasi dan suara</string>
+    <string name="settings_critical_alerts_fullscreen_hint">Jendela merah muncul di atas aplikasi lain, termasuk navigasi. Jika opsi ini dinonaktifkan, Anda hanya menerima notifikasi dan mendengar bunyi peringatan.</string>
     <string name="protocol_auto">Otomatis</string>
     <string name="protocol_hid">USB HID</string>
     <string name="protocol_serial">Serial 0x55AA</string>
@@ -258,9 +258,9 @@
     <string name="alert_window_test_advice">Ini uji coba — tidak ada peringatan sungguhan</string>
     <string name="alert_window_drop_format">−%1$s dalam 10 mnt</string>
     <string name="settings_alert_test_fault">Uji peringatan “Bahaya”</string>
-    <string name="settings_alert_test_fault_hint">Jendela merah dan sinyal keras, seperti saat bahaya sungguhan</string>
+    <string name="settings_alert_test_fault_hint">Jendela merah dan bunyi nyaring seperti saat terjadi bahaya</string>
     <string name="settings_alert_test_attention">Uji peringatan “Perhatian”</string>
-    <string name="settings_alert_test_attention_hint">Strip kuning di atas layar dan sinyal pendek</string>
+    <string name="settings_alert_test_attention_hint">Pita kuning di bagian atas layar dan bunyi singkat</string>
     <string name="settings_alert_test_failed">Jendela tidak dapat ditampilkan — izinkan “Tampilkan di atas aplikasi lain” (Pemeriksaan sistem)</string>
     <string name="settings_alert_reminder">Ingatkan lagi setelah “Mengerti”</string>
     <string name="settings_alert_sound_route_hint">Ketuk pilihan satu per satu — masing-masing langsung memutar sinyal. Pilih yang terdengar jelas.</string>
@@ -342,7 +342,7 @@
     <string name="widget_hint_agama">AGAMA tidak menampilkan widget aplikasi lain. Aktifkan “Panel mini di atas aplikasi lain” di Pengaturan → Tampilan, lalu taruh TPMS di salah satu tombol AGAMA.</string>
     <string name="widget_hint_carwebguru">CarWebGuru: buka editor desktop, tambahkan widget Android, dan pilih TPMS Monitor.</string>
     <string name="settings_check_full_screen">Peringatan layar penuh</string>
-    <string name="settings_check_full_screen_bad">Tidak diizinkan, dan tidak ada jendela di atas aplikasi lain — kerusakan hanya datang sebagai notifikasi. Izinkan notifikasi layar penuh</string>
+    <string name="settings_check_full_screen_bad">Peringatan layar penuh dan tampilan di atas aplikasi lain tidak diizinkan. Masalah ban hanya dilaporkan lewat notifikasi. Izinkan notifikasi layar penuh.</string>
     <string name="head_unit_title_atoto">Head unit ATOTO</string>
     <string name="head_unit_title_dudu">Head unit DUDU</string>
     <string name="head_unit_step_atoto_shutdown">Pilih “Matikan” alih-alih “Tidur”</string>
