@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Lastik uyarıları gizli — “TPMS uyarıları” kategorisini ekranda açılacak şekilde ayarlayın</string>
     <string name="settings_section_about">Hakkında</string>
     <string name="settings_version">Sürüm</string>
+    <string name="settings_report_compatibility">Uyumluluk bildir</string>
+    <string name="settings_report_compatibility_hint">Doldurulacak kısa bir form gösterir (telefonunuz için QR kod). Hiçbir şey otomatik gönderilmez.</string>
+    <string name="settings_report_compatibility_no_browser">Tarayıcı bulunamadı — QR kodunu telefonunuzla tarayın.</string>
+    <string name="settings_report_compatibility_scan">Telefonunuzla tarayın — form önceden doldurulmuş olarak açılır. Sensörlerinizi belirtin ve her şeyin nasıl çalıştığını anlatın.</string>
+    <string name="settings_report_compatibility_open">Burada aç</string>
+    <string name="settings_report_compatibility_close">Kapat</string>
+    <string name="settings_report_compatibility_qr">Rapor formunun QR kodu</string>
+    <string name="settings_report_target_google_hint">Hesap gerekmez.</string>
+    <string name="settings_report_target_github_hint">Göndermek için bir GitHub hesabı gerekir.</string>
     <string name="settings_service_menu">Servis menüsü</string>
     <string name="settings_service_unlocked">Servis menüsü açıldı</string>
     <string name="settings_service_lock">Servis menüsünü gizle</string>
@@ -233,7 +242,7 @@
         <item quantity="one">%1$d öğe dikkat gerektiriyor</item>
         <item quantity="other">%1$d öğe dikkat gerektiriyor</item>
     </plurals>
-    <string name="settings_about_credits">Araç 3D modeli: MMC Works’ün “Generic Sedan Car” modeli (CC BY 4.0).</string>
+    <string name="settings_about_credits">Araç 3D modeli: MMC Works’ün “Generic Sedan Car” modeli (CC BY 4.0). QR kodlar: Project Nayuki tarafından QR Code generator library (MIT).</string>
     <string name="alert_advice_low">Güvenli bir yerde durun ve lastiği kontrol edin</string>
     <string name="alert_advice_high">Basıncı önerilen değere düşürün</string>
     <string name="alert_advice_lost">Çoğu zaman sensör pili bitmiştir — fırsat bulunca sensörü kontrol edin</string>

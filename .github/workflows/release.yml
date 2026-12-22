@@ -106,7 +106,7 @@ jobs:
             echo "2. Allow installing unknown apps for your file manager or browser, open the APK."
             echo "3. Plug in the TPMS dongle and follow the in-app setup. See the [README](https://github.com/$REPO#install)."
             echo
-            echo "Head unit not recognised, or monitoring does not survive its sleep? Please send a [head unit report](https://github.com/$REPO/issues/new?template=head_unit_report.yml)."
+            echo "Please tell us which head unit, dongle and sensors you use: [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSenCBW48IBoT8Btg9mXImk0aPJg2nGYt0CYs9o2nG1766PJuA/viewform) (no account needed) or [GitHub form](https://github.com/$REPO/issues/new?template=head_unit_report.yml) (GitHub account needed)."
             echo
             if [ -n "$SECTION" ]; then
               echo "## What's new"

@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Gli avvisi sugli pneumatici sono nascosti — imposta la categoria «Avvisi TPMS» perché compaia</string>
     <string name="settings_section_about">Informazioni</string>
     <string name="settings_version">Versione</string>
+    <string name="settings_report_compatibility">Segnala compatibilità</string>
+    <string name="settings_report_compatibility_hint">Mostra un breve modulo da compilare (codice QR per il telefono). Non viene inviato nulla automaticamente.</string>
+    <string name="settings_report_compatibility_no_browser">Nessun browser trovato: scansiona il codice QR con il telefono.</string>
+    <string name="settings_report_compatibility_scan">Scansiona con il telefono: il modulo si apre già compilato. Indica i sensori e descrivi come funziona tutto.</string>
+    <string name="settings_report_compatibility_open">Apri qui</string>
+    <string name="settings_report_compatibility_close">Chiudi</string>
+    <string name="settings_report_compatibility_qr">Codice QR del modulo di segnalazione</string>
+    <string name="settings_report_target_google_hint">Nessun account necessario.</string>
+    <string name="settings_report_target_github_hint">Per inviarlo serve un account GitHub.</string>
     <string name="settings_service_menu">Menu di servizio</string>
     <string name="settings_service_unlocked">Menu di servizio sbloccato</string>
     <string name="settings_service_lock">Nascondi menu di servizio</string>
@@ -234,7 +243,7 @@
         <item quantity="other">%1$d voci richiedono attenzione</item>
         <item quantity="many">%1$d voci richiedono attenzione</item>
     </plurals>
-    <string name="settings_about_credits">Modello 3D dell’auto: «Generic Sedan Car» di MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">Modello 3D dell’auto: «Generic Sedan Car» di MMC Works (CC BY 4.0). Codici QR: QR Code generator library di Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Fermati in un luogo sicuro e controlla lo pneumatico</string>
     <string name="alert_advice_high">Riduci la pressione al valore consigliato</string>
     <string name="alert_advice_lost">Più spesso la batteria del sensore è scarica: controllalo appena puoi</string>

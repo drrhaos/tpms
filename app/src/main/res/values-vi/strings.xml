@@ -223,6 +223,15 @@
     <string name="settings_check_alert_channel_bad">Cảnh báo lốp bị ẩn — hãy đặt danh mục “Cảnh báo TPMS” hiện lên màn hình</string>
     <string name="settings_section_about">Giới thiệu</string>
     <string name="settings_version">Phiên bản</string>
+    <string name="settings_report_compatibility">Báo cáo tương thích</string>
+    <string name="settings_report_compatibility_hint">Hiển thị một biểu mẫu ngắn để điền (mã QR cho điện thoại). Không có gì được gửi tự động.</string>
+    <string name="settings_report_compatibility_no_browser">Không tìm thấy trình duyệt — hãy quét mã QR bằng điện thoại.</string>
+    <string name="settings_report_compatibility_scan">Quét bằng điện thoại — biểu mẫu mở ra đã được điền sẵn. Ghi rõ cảm biến và mô tả mọi thứ hoạt động thế nào.</string>
+    <string name="settings_report_compatibility_open">Mở tại đây</string>
+    <string name="settings_report_compatibility_close">Đóng</string>
+    <string name="settings_report_compatibility_qr">Mã QR của biểu mẫu báo cáo</string>
+    <string name="settings_report_target_google_hint">Không cần tài khoản.</string>
+    <string name="settings_report_target_github_hint">Cần tài khoản GitHub để gửi.</string>
     <string name="settings_service_menu">Menu dịch vụ</string>
     <string name="settings_service_unlocked">Đã mở menu dịch vụ</string>
     <string name="settings_service_lock">Ẩn menu dịch vụ</string>
@@ -232,7 +241,7 @@
     <plurals name="settings_system_problems">
         <item quantity="other">%1$d mục cần chú ý</item>
     </plurals>
-    <string name="settings_about_credits">Mô hình 3D xe: “Generic Sedan Car” của MMC Works (CC BY 4.0).</string>
+    <string name="settings_about_credits">Mô hình 3D xe: “Generic Sedan Car” của MMC Works (CC BY 4.0). Mã QR: QR Code generator library của Project Nayuki (MIT).</string>
     <string name="alert_advice_low">Dừng ở nơi an toàn và kiểm tra lốp</string>
     <string name="alert_advice_high">Giảm áp suất về mức khuyến nghị</string>
     <string name="alert_advice_lost">Thường là pin cảm biến đã hết — kiểm tra cảm biến khi tiện</string>
