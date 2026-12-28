@@ -21,10 +21,10 @@
     <string name="notification_action_request_usb_permission">طلب الإذن</string>
     <string name="notification_usb_permission_body">المس «طلب الإذن» واسمح بالوصول إلى دونجل TPMS</string>
     <string name="notification_monitoring_blind_title">بيانات TPMS غير متاحة</string>
-    <string name="notification_monitoring_offline_title">مراقبة TPMS غير متصلة</string>
+    <string name="notification_monitoring_offline_title">مراقبة TPMS متوقفة</string>
     <string name="widget_status_stale_format">%1$s · بيانات الساعة %2$s</string>
     <string name="widget_status_live_format">%1$s · %2$s</string>
-    <string name="widget_status_stale_short">%1$s · قديمة</string>
+    <string name="widget_status_stale_short">%1$s · بيانات قديمة</string>
     <string name="wheel_stale_caption_format">%1$s · %2$d دقيقة</string>
     <string name="settings_teyes_auto_run_awake">شغّل البدء عند الاستيقاظ</string>
     <string name="settings_runtime_battery_ok">البطارية: بلا قيود</string>
@@ -40,7 +40,7 @@
     <string name="label_connecting">جارٍ الاتصال…</string>
     <string name="label_monitoring">المراقبة تعمل</string>
     <string name="label_alert">إنذار</string>
-    <string name="label_warning">انتباه</string>
+    <string name="label_warning">تحذير</string>
     <string name="label_lost">مفقود</string>
     <string name="value_em_dash">—</string>
     <string name="value_no_data_pressure">-- %1$s</string>
@@ -49,8 +49,8 @@
     <string name="alert_short_low">منخفض</string>
     <string name="alert_short_high">مرتفع</string>
     <string name="alert_short_lost">مفقود</string>
-    <string name="alert_short_high_temp">ساخن</string>
-    <string name="alert_short_low_battery">بطارية</string>
+    <string name="alert_short_high_temp">حرارة مرتفعة</string>
+    <string name="alert_short_low_battery">بطارية ضعيفة</string>
     <string name="alert_short_drop">تسرّب</string>
     <string name="widget_no_data">لا توجد بيانات من الحساسات</string>
     <string name="widget_description">لوحة TPMS (السيارة من الأعلى)</string>
@@ -76,7 +76,7 @@
     <string name="onboarding_open_notifications">السماح بالإشعارات</string>
     <string name="onboarding_open_teyes_settings">فتح إعدادات Teyes</string>
     <string name="onboarding_autostart_title">البدء التلقائي بعد السكون</string>
-    <string name="onboarding_autostart_explanation">من دون ذلك لن تصمد المراقبة بعد سكون شاشة السيارة: عند إعادة تشغيل المحرك لا يُراقَب ضغط الإطارات حتى تفتح التطبيق بنفسك. في إعدادات الشاشة فعّل الخيارين أدناه لـ TPMS Monitor: يختلف بحسب البرنامج الثابت أيّهما يُبقي التطبيقات تعمل أثناء السكون.</string>
+    <string name="onboarding_autostart_explanation">من دون ذلك لن تصمد المراقبة بعد سكون شاشة السيارة: عند إعادة تشغيل المحرك يبقى ضغط الإطارات دون مراقبة حتى تفتح التطبيق بنفسك. في إعدادات الشاشة فعّل الخيارين أدناه لـ TPMS Monitor: يختلف بحسب البرنامج الثابت أيّهما يُبقي التطبيقات تعمل أثناء السكون.</string>
     <string name="onboarding_teyes_more">في الإعدادات نفسها: البطارية ← بلا قيود، وثبّت TPMS Monitor في التطبيقات الحديثة. يمكنك إكمال ذلك لاحقًا من الإعدادات.</string>
     <string name="onboarding_open_frontapp">فتح FrontApp for Teyes</string>
     <string name="onboarding_next">متابعة</string>
@@ -105,7 +105,7 @@
     <string name="settings_protocol_hint_modes">تلقائي: HID لدونجلات HID، وSerial لـ CH340. Deelife لوحدات MU7J/MU9F.</string>
     <string name="settings_no_sensors">لا توجد حساسات بعد — صِل المستقبل وانتظر البيانات</string>
     <string name="settings_auto">تلقائي</string>
-    <string name="settings_high_temp">حدّ سخونة الإطار</string>
+    <string name="settings_high_temp">حدّ ارتفاع حرارة الإطار</string>
     <string name="settings_alert_sound_configure">إعدادات إشعارات النظام</string>
     <string name="settings_alert_sound_configure_hint">أهمية إشعارات التنبيه وصوتها</string>
     <string name="settings_teyes_permissions">شاشة Teyes</string>
@@ -169,7 +169,7 @@
     <string name="alert_card_low">ضغط منخفض</string>
     <string name="alert_card_high">ضغط مرتفع</string>
     <string name="alert_card_lost">الحساس لا يستجيب</string>
-    <string name="alert_card_high_temp">سخونة الإطار</string>
+    <string name="alert_card_high_temp">ارتفاع حرارة الإطار</string>
     <string name="alert_card_low_battery">بطارية الحساس</string>
     <string name="alert_card_drop">فقدان سريع للضغط</string>
     <string name="cd_decrease">إنقاص</string>
@@ -186,12 +186,12 @@
     <string name="value_seconds_format">%1$d ث</string>
     <string name="settings_section_tyres">الإطارات</string>
     <string name="settings_target_pressure">الضغط الموصى به</string>
-    <string name="settings_calibrate">نُفخت الإطارات للتو — اعتمادها كقيمة مرجعية</string>
+    <string name="settings_calibrate">نُفخت الإطارات للتو — اعتماد الضغط الحالي موصى به</string>
     <string name="settings_calibrate_hint">المس بعد النفخ والإطارات باردة</string>
     <string name="settings_calibrate_done">الموصى به: %1$s %2$s</string>
     <string name="settings_calibrate_missing">تلزم قراءات العجلات الأربع — انتظر حتى ترسل الحساسات</string>
     <string name="settings_calibrate_too_low">أحد الإطارات منخفض جدًا — انفخ الإطارات أولًا</string>
-    <string name="settings_calibrate_uneven">الضغوط متفاوتة جدًا — سوِّها ثم أعد المحاولة</string>
+    <string name="settings_calibrate_uneven">ضغوط الإطارات متفاوتة جدًا — اضبطها ثم أعد المحاولة</string>
     <string name="settings_sensors">الحساسات</string>
     <string name="settings_sensors_value">%1$d من %2$d</string>
     <string name="settings_sensors_footer">غالبًا لا حاجة لتغيير شيء — المستقبل يعرف مكان كل حساس. إن اختلطت العجلات، أخرج قليلًا من هواء أحد الإطارات: سينخفض ضغط حساسه في القائمة.</string>
@@ -250,7 +250,7 @@
     <string name="alert_advice_low">توقّف في مكان آمن وافحص الإطار</string>
     <string name="alert_advice_high">اخفض الضغط إلى القيمة الموصى بها</string>
     <string name="alert_advice_lost">غالبًا ما تكون بطارية الحساس فارغة — افحصه عندما تتمكن</string>
-    <string name="alert_advice_high_temp">الإطار يسخن — خفّف السرعة</string>
+    <string name="alert_advice_high_temp">حرارة الإطار مرتفعة — خفّف السرعة</string>
     <string name="alert_advice_low_battery">استبدل بطارية الحساس في الصيانة القادمة</string>
     <string name="alert_advice_drop">خفّف السرعة وتوقّف في مكان آمن وافحص الإطار</string>
     <string name="alert_window_fault_title">عطل في الإطار</string>
@@ -285,7 +285,7 @@
     <string name="alert_window_resolved">عاد طبيعيًا</string>
     <string name="settings_target_pressure_hint">على الملصق في إطار باب السائق</string>
     <string name="settings_target_limits">«انتباه» إذا كان الضغط أقل من %1$s أو أعلى من %2$s.\n«خطر» إذا كان أقل من %3$s.</string>
-    <string name="settings_calibrate_confirm_title">اعتماد %1$s كقيمة مرجعية؟</string>
+    <string name="settings_calibrate_confirm_title">اعتماد %1$s ضغطًا موصى به؟</string>
     <string name="settings_calibrate_confirm_text">فقط إذا كانت كل الإطارات منفوخة بشكل صحيح ولم تسخن بعد على الطريق.</string>
     <string name="settings_calibrate_confirm_ok">اعتماد</string>
     <string name="settings_sensors_row">حساسات العجلات</string>
@@ -394,5 +394,5 @@
     <string name="main_new_sensor_hint">تم العثور على حساس جديد: %1$s. خصصه لعجلة</string>
     <string name="main_new_sensor_action">تخصيص</string>
     <string name="service_aa55_ack_title">مستقبل 55AA: تأكيد الإطارات (تجربة)</string>
-    <string name="service_aa55_ack_summary">يرسل تأكيدًا بعد كل إطار للإطار. إذا توقف المستقبل عن تكرار القيم القديمة، يُكتشف الحساس الصامت خلال دقائق. يعرض سجل الأحداث عدد الإطارات في الدقيقة لكل عجلة. أعد توصيل المستقبل بعد التبديل.</string>
+    <string name="service_aa55_ack_summary">يرسل تأكيدًا بعد كل إطار بيانات من حساس إطار. إذا توقف المستقبل عن تكرار القيم القديمة، يُكتشف الحساس الصامت خلال دقائق. يعرض سجل الأحداث عدد إطارات البيانات في الدقيقة لكل عجلة. أعد توصيل المستقبل بعد التبديل.</string>
 </resources>
