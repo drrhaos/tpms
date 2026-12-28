@@ -4,8 +4,11 @@ All notable changes to TPMS Monitor. Versions follow the release tags (`vX.Y.Z`)
 
 ## [Unreleased]
 
+## [1.1.7a7] — 2026-12-28
+
 ### Fixed
 - Arabic: clearer short alert labels (warning, low battery, high temperature), unambiguous data-frame wording in the 55AA experiment, and natural recommended-pressure phrasing (#11).
+- Turkish: tyre rotation is no longer worded as replacing the tyres in the wheel sensor settings (#10).
 
 ## [1.1.7a6] — 2026-12-22
 
