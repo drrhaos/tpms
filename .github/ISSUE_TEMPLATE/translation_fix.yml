@@ -48,3 +48,21 @@ body:
       description: Keep %1$s, %d and similar placeholders where they are. For head unit menus, use the names your head unit shows.
     validations:
       required: true
+  - type: dropdown
+    id: speaker
+    attributes:
+      label: How well do you speak this language?
+      options:
+        - Native speaker
+        - Fluent
+        - Good, not fluent
+    validations:
+      required: true
+  - type: checkboxes
+    id: human-review
+    attributes:
+      label: Human review
+      description: An AI tool may help you draft the text, but a person has to check it.
+      options:
+        - label: I read the text myself in the app or next to the English source, and I stand behind the better text above.
+          required: true
