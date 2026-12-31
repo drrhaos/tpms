@@ -24,7 +24,7 @@
 - [ ] No AI tool was used, **or** I name the tool and what it did here:
 - [ ] I am a person, I read the whole change myself and I will answer review comments myself
 
-<!-- Translations only: -->
+<!-- Translations only. AI is welcome, but only someone who speaks the language natively knows how it really sounds, so a person checks every change. -->
 
 - [ ] I read every changed string myself, in context, and I speak this language (native / fluent — say which):
 

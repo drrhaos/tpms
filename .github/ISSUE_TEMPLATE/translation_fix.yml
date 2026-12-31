@@ -6,6 +6,8 @@ body:
     attributes:
       value: |
         Thank you. Translations other than English and Russian were machine-assisted, so a native speaker's eye helps every driver who uses your language — alert texts above all.
+
+        We are happy for you to use AI. But a language is more than words: only someone who speaks it natively knows what a driver expects to read. Please read the text yourself before you send it.
   - type: dropdown
     id: language
     attributes:

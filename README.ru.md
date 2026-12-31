@@ -163,6 +163,8 @@ adb logcat -s TPMS_HID TPMS_RAW TPMS_WIDGET BootReceiver
 
 Сообщения об ошибках, отчёты о совместимости и pull request'ы приветствуются — см. [CONTRIBUTING.md](CONTRIBUTING.md) (на английском). Соблюдайте [Code of Conduct](CODE_OF_CONDUCT.md); об уязвимостях сообщайте, как описано в [SECURITY.md](SECURITY.md). Доступность: [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
+Мы не против ИИ. Но язык — это не только слова: только носитель знает, что водитель ожидает прочитать и как на самом деле называются пункты меню. Поэтому каждое изменение перевода проверяет человек, который говорит на этом языке.
+
 ## Лицензия
 
 MIT — см. [LICENSE](LICENSE).
