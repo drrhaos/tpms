@@ -163,6 +163,8 @@ See [tools/README.md](tools/README.md) for an AVD profile that approximates a Te
 
 Bug reports, compatibility reports and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md); report security problems as described in [SECURITY.md](SECURITY.md). Accessibility: [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
+We are happy for you to use AI. But a language is more than words: only someone who speaks it natively knows what a driver expects to read and how the menus are really called. That is why every translation change is checked by a person who speaks the language.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

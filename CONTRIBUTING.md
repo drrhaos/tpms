@@ -43,14 +43,16 @@ adb logcat -s TPMS_HID TPMS_RAW TPMS_WIDGET BootReceiver AlertSound
 
 The app ships in English (`values/`) and Russian, Ukrainian, German, French, Spanish, Portuguese (Brazil), Italian, Polish, Turkish, Arabic, Vietnamese, Indonesian (`values-in/`) and Simplified Chinese (`values-zh-rCN/`). Only English and Russian were written by people who speak them; the rest were machine-assisted and need a native speaker's eye — above all the alert texts (`alert_*`), which a driver must understand at a glance.
 
+> **We are happy for you to use AI.** But a language is more than words: only someone who speaks it natively knows what a driver expects to read on a warning, what sounds natural and what is too long or too formal, and what the head unit menus are really called. That is why every translation change is checked by a person who speaks the language.
+
 - **Fix a translation** — use the *Translation fix* issue form, or edit `app/src/main/res/values-<language>/strings.xml` directly and send a pull request. Keep placeholders (`%1$s`, `%d`) exactly as in English; use the menu names the head unit shows in that language.
 - **Add a language** — copy `values/strings.xml` to `values-<language>/`, translate it, and add the language to `res/xml/locales_config.xml`, `resourceConfigurations` in `app/build.gradle.kts` and `AppLanguage` (with its own name). Lint fails the build on any missing string.
 - **Right-to-left** — in Arabic the layout mirrors, except where a position means a wheel (the main screen, the wheel swap picture, the strip widget, notifications and the mini panel), which stay left-to-right.
-- **A person who speaks the language checks it** — a translation pull request is merged only when a person who reads the language well confirms in the pull request that they read every changed string themselves in context, and says which language they speak and how well. An AI tool may draft the text, but its check against the English source is not a review: the open translation issues ask for a person's eye, and we would rather keep machine wording marked as unreviewed than mark it reviewed by mistake.
+- **A person who speaks the language checks it** — a translation pull request is merged when the person who read every changed string in context confirms it in the pull request and says how well they speak the language. An AI tool comparing the strings with English is a useful first pass, not a review: we would rather keep machine wording marked as unreviewed than mark it reviewed by mistake.
 
 ## AI-assisted contributions
 
-AI tools are welcome as helpers, as long as a person stays responsible for the change.
+We are happy for you to use AI tools, as long as a person stays responsible for the change. For a translation that person has to speak the language — see *Translations* above.
 
 - **Say so.** If an AI tool wrote or drafted any part of a pull request or issue, say which tool and which part in the description.
 - **A person opens it and answers for it.** The account that opens the pull request belongs to a person who has read the whole change, can explain it, and answers review comments themselves.
