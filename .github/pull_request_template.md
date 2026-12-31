@@ -16,3 +16,16 @@
 - [ ] `CHANGELOG.md` updated under *Unreleased* for anything a user would notice
 - [ ] README (English and Russian) updated if documented behaviour changed
 - [ ] No secrets, keystores, `local.properties` or build output
+
+## AI and human review
+
+<!-- See "AI-assisted contributions" in CONTRIBUTING.md. -->
+
+- [ ] No AI tool was used, **or** I name the tool and what it did here:
+- [ ] I am a person, I read the whole change myself and I will answer review comments myself
+
+<!-- Translations only: -->
+
+- [ ] I read every changed string myself, in context, and I speak this language (native / fluent — say which):
+
+<!-- Translation pull requests are merged only with the last box ticked by the person who did that review. -->
